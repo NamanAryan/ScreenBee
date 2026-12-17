@@ -1,0 +1,96 @@
+import SwiftUI
+
+struct SettingsView: View {
+    @Environment(Library.self) private var library
+    @State private var showImporter = false
+    @State private var pending: Backup?
+    @State private var message: String?
+    @AppStorage("appearance") private var appearance: Appearance = .light
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    ScreenHeader(title: "Settings", subtitle: "Backups and the small print.")
+                        .padding(.top, 10)
+                    VStack(alignment: .leading, spacing: 24) {
+                        EditorGroup("Appearance") {
+                            SketchSegmented(options: Appearance.allCases, selection: $appearance, label: \.label)
+                            Text("Widgets follow their own mode, set in each widget’s Style tab.")
+                                .appFont(13, relativeTo: .caption)
+                                .foregroundStyle(Palette.ink2)
+                                .padding(.horizontal, 4)
+                        }
+                        FormSection("Backup", footer: "One file with every setup and photo. Save it to Files, AirDrop it to your Mac, keep it anywhere.") {
+                            ShareLink(item: BackupExport(setups: library.setups), preview: SharePreview("ScreenBee backup")) {
+                                rowLabel("Export backup", "square.and.arrow.up")
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(library.setups.isEmpty)
+                            .opacity(library.setups.isEmpty ? 0.45 : 1)
+                            FormButtonRow(title: "Import backup", systemImage: "square.and.arrow.down") { showImporter = true }
+                        }
+                        FormSection("On this iPhone") {
+                            FormRow("Setups") { Text("\(library.setups.count)") }
+                            FormRow("Photos") { Text("\(library.photoCount)") }
+                        }
+                        FormSection("About", footer: "Everything stays on this iPhone. ScreenBee has no servers and no account.") {
+                            FormRow("Version") { Text(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–") }
+                            Text("Sample flower photo by Vultilion, CC BY 2.0, via scikit-learn sample images. Shantell Sans, Instrument Serif, Nunito and JetBrains Mono fonts under the SIL Open Font License 1.1.")
+                                .appFont(13)
+                                .foregroundStyle(Palette.ink2)
+                                .padding(16)
+                        }
+                    }
+                    .padding(.horizontal, 20)
+                    .padding(.top, 24)
+                    .padding(.bottom, 28)
+                }
+            }
+            .background(Palette.canvas)
+            .toolbar(.hidden, for: .navigationBar)
+            .fileImporter(isPresented: $showImporter, allowedContentTypes: [.json]) { result in
+                do {
+                    pending = try Backup.read(result.get())
+                } catch {
+                    message = "That file isn’t a ScreenBee backup."
+                }
+            }
+            .confirmationDialog(
+                "Import \(pending?.setups.count ?? 0) setups?",
+                isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }),
+                titleVisibility: .visible
+            ) {
+                Button("Add to my setups") { apply(replace: false) }
+                Button("Replace everything", role: .destructive) { apply(replace: true) }
+                Button("Cancel", role: .cancel) { pending = nil }
+            } message: {
+                Text("Replacing deletes setups that aren’t in the backup.")
+            }
+            .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
+                Button("OK") {}
+            }
+        }
+    }
+
+    private func rowLabel(_ title: String, _ icon: String) -> some View {
+        HStack(spacing: 8) {
+            Image(systemName: icon)
+            Text(title)
+            Spacer()
+        }
+        .appFont(16, .medium)
+        .foregroundStyle(Palette.actionText)
+        .padding(.horizontal, 16)
+        .frame(minHeight: 48)
+        .contentShape(Rectangle())
+    }
+
+    private func apply(replace: Bool) {
+        guard let backup = pending else { return }
+        backup.restoreFiles()
+        if replace { library.replaceAll(backup.setups) } else { library.merge(backup.setups) }
+        message = "Imported \(backup.setups.count) setups."
+        pending = nil
+    }
+}

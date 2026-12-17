@@ -1,0 +1,172 @@
+import SwiftUI
+import WidgetKit
+
+struct QuoteItem: Codable, Hashable, Identifiable, Sendable {
+    var id = UUID()
+    var text = ""
+    var author = ""
+
+    init(text: String = "", author: String = "") {
+        self.text = text
+        self.author = author
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = (try? c.decode(UUID.self, forKey: .id)) ?? UUID()
+        text = (try? c.decode(String.self, forKey: .text)) ?? ""
+        author = (try? c.decode(String.self, forKey: .author)) ?? ""
+    }
+}
+
+struct QuoteConfig: Codable, Hashable, Sendable {
+    static let fallback = QuoteItem(text: "Give good things time.")
+
+    var quotes: [QuoteItem] = [QuoteConfig.fallback]
+    var rotation = Rotation()
+
+    init() {}
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        quotes = (try? c.decode(LenientArray<QuoteItem>.self, forKey: .quotes).values) ?? []
+        rotation = (try? c.decode(Rotation.self, forKey: .rotation)) ?? Rotation()
+    }
+
+    var nonEmpty: [QuoteItem] { quotes.filter { !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } }
+}
+
+enum QuotePlugin: WidgetPlugin {
+    static let info = PluginInfo(
+        kind: "quote",
+        title: "Quote",
+        blurb: "A line for your day",
+        detail: "A favourite line or note,\nrotating through your day.",
+        symbol: "quote.opening",
+        families: [.systemSmall, .systemMedium, .systemLarge],
+        defaultTheme: .sage
+    )
+
+    static var defaultConfig: QuoteConfig { QuoteConfig() }
+
+    static var sampleSetup: Setup { setup(name: "Morning notes", config: QuoteConfig(), style: SetupStyle(theme: .sage)) }
+
+    static func content(_ config: QuoteConfig, ctx: RenderContext) -> QuoteView { QuoteView(config: config, ctx: ctx) }
+
+    static func editor(_ config: Binding<QuoteConfig>) -> QuoteEditor { QuoteEditor(config: config) }
+
+    static func summary(_ config: QuoteConfig) -> String? {
+        let n = config.nonEmpty.count
+        return n == 1 ? "1 quote" : "\(n) quotes"
+    }
+
+    static func refreshDates(_ config: QuoteConfig, setupID: UUID, now: Date) -> [Date] {
+        Rotator.refreshDates(config.rotation, count: config.nonEmpty.count, now: now, setupID: setupID)
+    }
+}
+
+struct QuoteView: View {
+    let config: QuoteConfig
+    let ctx: RenderContext
+
+    private var face: SetupStyle.Typeface { ctx.look.face }
+
+    private var textSize: CGFloat {
+        let base: CGFloat = switch face {
+        case .serif: 22
+        case .mono: 17
+        case .rounded, .hand: 21
+        case .system: 20
+        }
+        return switch ctx.family {
+        case .systemSmall: base
+        case .systemLarge: base * 1.6
+        default: base * 1.35
+        }
+    }
+
+    private var lines: Int { ctx.family == .systemLarge ? 8 : ctx.family == .systemSmall ? 4 : 3 }
+
+    var body: some View {
+        let quotes = config.nonEmpty.isEmpty ? [QuoteConfig.fallback] : config.nonEmpty
+        let q = quotes[Rotator.index(count: quotes.count, rotation: config.rotation, setupID: ctx.setupID, now: ctx.now)]
+        let attribution = q.author.isEmpty ? ctx.name : "— \(q.author)"
+        let markSize: CGFloat = face == .serif ? 56 : 40
+
+        VStack(alignment: .leading, spacing: 0) {
+            HStack(alignment: .top) {
+                Text("\u{201C}")
+                    .font(ctx.look.sketch ? AppFonts.hand(markSize * 1.2, weight: 800) : face.font(markSize))
+                    .fontWeight(.bold)
+                    .foregroundStyle(ctx.look.accent)
+                    .background {
+                        // Off-register ink print behind the mark, like the logo.
+                        if ctx.look.sketch {
+                            Text("\u{201C}").font(AppFonts.hand(markSize * 1.2, weight: 800))
+                                .foregroundStyle(ctx.look.ink.opacity(0.9)).offset(x: 2.5, y: 2.5)
+                        }
+                    }
+                    .frame(height: face == .serif ? 30 : 24, alignment: .top)
+                    .accessibilityHidden(true)
+                Spacer()
+                if quotes.count > 1 && ctx.showsBackground {
+                    NextButton(setupID: ctx.setupID, foreground: ctx.look.ink2, fill: ctx.look.ink.opacity(0.07), sketch: ctx.look.sketch, ink: ctx.look.ink)
+                }
+            }
+            Text(q.text)
+                .font(face.font(textSize))
+                .tracking(-0.3)
+                .lineSpacing(textSize * 0.08)
+                .foregroundStyle(ctx.look.ink)
+                .lineLimit(lines)
+                .minimumScaleFactor(0.6)
+                .padding(.top, 8)
+            Spacer(minLength: 4)
+            HStack(spacing: 6) {
+                if ctx.look.sketch {
+                    Squiggle().stroke(ctx.look.accent, style: StrokeStyle(lineWidth: 2.2, lineCap: .round)).frame(width: 18, height: 5)
+                }
+                Text(attribution)
+                    .font(face == .hand ? AppFonts.hand(ctx.family == .systemLarge ? 14 : 12, weight: 600)
+                          : .system(size: ctx.family == .systemLarge ? 13 : 11, weight: .semibold))
+                    .foregroundStyle(ctx.look.ink2)
+                    .lineLimit(1)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+}
+
+struct QuoteEditor: View {
+    @Binding var config: QuoteConfig
+
+    var body: some View {
+        FormSection("Quotes", footer: "The widget shows the author, or the setup name when there is none.") {
+            ForEach($config.quotes) { $quote in
+                HStack(alignment: .top, spacing: 10) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        TextField("Quote or note", text: $quote.text, axis: .vertical)
+                            .appFont(16)
+                            .foregroundStyle(Palette.ink)
+                        TextField("Author (optional)", text: $quote.author)
+                            .appFont(13)
+                            .foregroundStyle(Palette.ink2)
+                    }
+                    if config.quotes.count > 1 {
+                        Button {
+                            config.quotes.removeAll { $0.id == quote.id }
+                        } label: {
+                            Image(systemName: "minus.circle.fill").font(.system(size: 18)).foregroundStyle(.red.opacity(0.85))
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Delete quote")
+                    }
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 11)
+            }
+            FormButtonRow(title: "Add quote", systemImage: "plus") { config.quotes.append(QuoteItem()) }
+        }
+        RotationEditor(rotation: $config.rotation, items: "quotes")
+    }
+}

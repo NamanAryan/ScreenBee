@@ -1,0 +1,52 @@
+name: ScreenBee
+options:
+  bundleIdPrefix: com.namanaryan
+  deploymentTarget:
+    iOS: "18.0"
+settings:
+  base:
+    DEVELOPMENT_TEAM: XZH6FF4GHU
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  ScreenBee:
+    type: application
+    platform: iOS
+    sources: [ScreenBee, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.namanaryan.screenbee
+        INFOPLIST_KEY_CFBundleDisplayName: ScreenBee
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        GENERATE_INFOPLIST_FILE: YES
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_ENTITLEMENTS: ScreenBee/ScreenBee.entitlements
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "ScreenBee shows your events in its Calendar widget. Nothing leaves your phone."
+    info:
+      path: ScreenBee/Info.plist
+      properties:
+        CFBundleURLTypes:
+          - CFBundleURLName: com.namanaryan.screenbee
+            CFBundleURLSchemes: [screenbee]
+    dependencies:
+      - target: ScreenBeeWidgets
+  ScreenBeeWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [ScreenBeeWidgets, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.namanaryan.screenbee.widgets
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: ScreenBee Widgets
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_ENTITLEMENTS: ScreenBeeWidgets/ScreenBeeWidgets.entitlements
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "ScreenBee shows your events in its Calendar widget. Nothing leaves your phone."
+    info:
+      path: ScreenBeeWidgets/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
