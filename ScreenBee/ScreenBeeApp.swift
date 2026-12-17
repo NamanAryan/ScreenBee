@@ -4,6 +4,7 @@ import SwiftUI
 struct ScreenBeeApp: App {
     @State private var library = Library()
     @State private var state = AppState()
+    @State private var calendar = CalendarModel()
 
     init() { _ = AppFonts.registered }
 
@@ -12,8 +13,15 @@ struct ScreenBeeApp: App {
             RootView()
                 .environment(library)
                 .environment(state)
+                .environment(calendar)
+                .onAppear { LocalAlerts.schedule(calendar.local) }
         }
     }
+}
+
+enum WidgetsRoute: Hashable {
+    case edit(UUID)
+    case calendar(CalendarRoute)
 }
 
 enum AppTab: String, CaseIterable, Identifiable {
@@ -42,8 +50,8 @@ final class AppState {
     var tab: AppTab = .gallery
     /// Kinds: the Gallery pushes a new draft editor.
     var galleryPath: [String] = []
-    /// Setup ids: My Widgets pushes the editor.
-    var widgetsPath: [UUID] = []
+    /// My Widgets pushes an editor or a calendar.
+    var widgetsPath: [WidgetsRoute] = []
 
     /// Editors own the whole screen, so the tab bar hides.
     var showsTabBar: Bool {

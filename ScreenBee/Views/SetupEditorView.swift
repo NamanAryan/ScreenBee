@@ -35,6 +35,7 @@ struct SetupEditorView: View {
     var body: some View {
         VStack(spacing: 0) {
             topBar
+            ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     PreviewStage(setup: setup, families: info?.families ?? [.systemSmall], family: $family)
@@ -42,7 +43,9 @@ struct SetupEditorView: View {
                     Group {
                         switch tab {
                         case .content: contentTab
-                        case .style: StyleTab(style: $setup.style, allowsPhoto: info?.photoBackground ?? false)
+                        case .style:
+                            StyleTab(style: $setup.style, allowsPhoto: info?.photoBackground ?? false)
+                            if let plugin { plugin.anyStyleEditor($setup).id("pluginStyle") }
                         case .layout: layoutTab
                         }
                     }
@@ -55,6 +58,15 @@ struct SetupEditorView: View {
                 .animation(.spring(response: 0.35, dampingFraction: 0.85), value: tab)
             }
             .scrollDismissesKeyboard(.interactively)
+            #if DEBUG
+            .task {
+                // Dev only: `-sbEditorScroll 1` scrolls to the widget's own Style controls.
+                guard UserDefaults.standard.bool(forKey: "sbEditorScroll") else { return }
+                try? await Task.sleep(for: .milliseconds(600))
+                proxy.scrollTo("pluginStyle", anchor: .top)
+            }
+            #endif
+            }
         }
         .background(Palette.canvas)
         .toolbar(.hidden, for: .navigationBar)
@@ -209,13 +221,15 @@ private struct StyleTab: View {
                 get: { style.finish },
                 set: { new in
                     style.finish = new
-                    // Hand-drawn reads best with the hand typeface.
-                    if new == .sketch && style.typeface == .system { style.typeface = .hand }
+                    // Each look has its own fonts: keep the pick inside the new look's set.
+                    if style.typeface.isPlayful != (new == .sketch) {
+                        style.typeface = SetupStyle.Typeface.options(for: new)[0]
+                    }
                 }
             ), label: \.label)
         }
         EditorGroup("Mode") {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 6), spacing: 8) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 7), count: 7), spacing: 10) {
                 ForEach(Array(SetupStyle.Theme.allCases.enumerated()), id: \.element) { i, theme in
                     themeTile(theme, seed: UInt64(i) &+ 70)
                 }
@@ -268,8 +282,8 @@ private struct StyleTab: View {
             }
         }
         EditorGroup("Typeface") {
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 5), spacing: 10) {
-                ForEach(Array(SetupStyle.Typeface.allCases.enumerated()), id: \.element) { i, face in
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 4), spacing: 10) {
+                ForEach(Array(SetupStyle.Typeface.options(for: style.finish).enumerated()), id: \.element) { i, face in
                     let on = style.typeface == face
                     Button {
                         withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) { style.typeface = face }
@@ -316,10 +330,10 @@ private struct StyleTab: View {
                         look(theme).background
                     }
                 }
-                .frame(height: 48)
-                .clipShape(SketchRect(radius: 13, seed: seed))
-                .overlay(SketchRect(radius: 13, seed: seed).stroke(Palette.ink, lineWidth: 1.4))
-                .drawOnRing(on, radius: 13, seed: seed &+ 1)
+                .frame(height: 40)
+                .clipShape(SketchRect(radius: 11, seed: seed))
+                .overlay(SketchRect(radius: 11, seed: seed).stroke(Palette.ink, lineWidth: 1.4))
+                .drawOnRing(on, radius: 11, inset: -3, seed: seed &+ 1)
                 .scaleEffect(on ? 1.06 : 1)
                 Text(theme.label)
                     .appFont(11, on ? .bold : .medium)

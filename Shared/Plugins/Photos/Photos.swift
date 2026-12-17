@@ -101,7 +101,7 @@ struct PhotoView: View {
                     HStack(spacing: 6) {
                         Image(systemName: "photo").font(.system(size: 11, weight: .semibold))
                         Text(ctx.name)
-                            .font(ctx.look.face == .hand ? AppFonts.hand(15, weight: 700) : .system(size: 13, weight: .semibold))
+                            .font(ctx.look.face.isPlayful ? ctx.look.face.words(15, weight: 700) : .system(size: 13, weight: .semibold))
                             .lineLimit(1)
                     }
                     .foregroundStyle(.white)

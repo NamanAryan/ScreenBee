@@ -75,7 +75,9 @@ struct QuoteView: View {
         let base: CGFloat = switch face {
         case .serif: 22
         case .mono: 17
-        case .rounded, .hand: 21
+        case .rounded, .hand, .print: 21
+        case .pencil: 22
+        case .scribble: 24
         case .system: 20
         }
         return switch ctx.family {
@@ -127,7 +129,7 @@ struct QuoteView: View {
                     Squiggle().stroke(ctx.look.accent, style: StrokeStyle(lineWidth: 2.2, lineCap: .round)).frame(width: 18, height: 5)
                 }
                 Text(attribution)
-                    .font(face == .hand ? AppFonts.hand(ctx.family == .systemLarge ? 14 : 12, weight: 600)
+                    .font(face.isPlayful ? face.words(ctx.family == .systemLarge ? 14 : 12, weight: 600)
                           : .system(size: ctx.family == .systemLarge ? 13 : 11, weight: .semibold))
                     .foregroundStyle(ctx.look.ink2)
                     .lineLimit(1)
@@ -139,6 +141,9 @@ struct QuoteView: View {
 
 struct QuoteEditor: View {
     @Binding var config: QuoteConfig
+    @State private var finding = false
+    @State private var note: String?
+    @State private var added = 0
 
     var body: some View {
         FormSection("Quotes", footer: "The widget shows the author, or the setup name when there is none.") {
@@ -165,8 +170,63 @@ struct QuoteEditor: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 11)
             }
-            FormButtonRow(title: "Add quote", systemImage: "plus") { config.quotes.append(QuoteItem()) }
+            FormButtonRow(title: "Add your own", systemImage: "plus") {
+                withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) { config.quotes.append(QuoteItem()) }
+            }
+            Button(action: findQuote) {
+                HStack(spacing: 8) {
+                    Image(systemName: "dice.fill")
+                        .symbolEffect(.bounce, value: added)
+                    Text(finding ? "Finding a quote…" : "Get a random quote")
+                    Spacer()
+                    if finding { ProgressView() }
+                }
+                .appFont(16, .medium)
+                .foregroundStyle(Palette.actionText)
+                .padding(.horizontal, 16)
+                .frame(minHeight: 48)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(finding)
+            FormToggleRow("Shuffle", isOn: Binding(
+                get: { config.rotation.order != .inOrder },
+                set: { config.rotation.order = $0 ? .shuffled : .inOrder }
+            ))
+        }
+        .sensoryFeedback(.success, trigger: added)
+        #if DEBUG
+        .onAppear {
+            // Dev only: `-sbRandomQuote 1` presses the button for screenshots.
+            if UserDefaults.standard.bool(forKey: "sbRandomQuote") && !finding { findQuote() }
+        }
+        #endif
+        if let note {
+            Text(note)
+                .appFont(13, relativeTo: .caption)
+                .foregroundStyle(Palette.ink2)
+                .padding(.horizontal, 6)
+                .transition(.opacity)
         }
         RotationEditor(rotation: $config.rotation, items: "quotes")
+    }
+
+    private func findQuote() {
+        finding = true
+        note = nil
+        Task {
+            let (quote, source) = await QuoteLibrary.random(avoiding: config.quotes)
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.8)) {
+                // Replace a single blank quote instead of leaving it behind.
+                if config.quotes.count == 1, config.quotes[0].text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    config.quotes[0] = quote
+                } else {
+                    config.quotes.append(quote)
+                }
+                note = source == .builtIn ? "Couldn’t reach the internet, so here’s one from ScreenBee’s own collection." : nil
+            }
+            added += 1
+            finding = false
+        }
     }
 }

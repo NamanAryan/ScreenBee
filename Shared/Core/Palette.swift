@@ -113,6 +113,8 @@ struct WidgetLook: Sendable {
     /// Hand-drawn finish: ink outlines and wobbly shapes, like the app.
     var sketch: Bool
     var scheme: ColorScheme?
+    /// Some widgets let you fade their background.
+    var backgroundOpacity: Double = 1
 
     // Older names used by widget views.
     var accentInk: Color { accent }
@@ -127,6 +129,16 @@ struct WidgetLook: Sendable {
         let well: Color, line: Color, dark: Bool
     }
 
+    private static func light(_ solid: String, ink: String, ink2: String) -> ThemeColors {
+        ThemeColors(solid: solid, top: solid, bottom: solid, ink: ink, ink2: ink2,
+                    well: .white.opacity(0.55), line: RGB(hex: ink).color.opacity(0.14), dark: false)
+    }
+
+    private static func dark(_ solid: String, ink: String, ink2: String) -> ThemeColors {
+        ThemeColors(solid: solid, top: solid, bottom: solid, ink: ink, ink2: ink2,
+                    well: .white.opacity(0.12), line: .white.opacity(0.18), dark: true)
+    }
+
     private static func colors(_ t: SetupStyle.Theme) -> ThemeColors {
         let inkLine = RGB(hex: "#1E1B16").color
         switch t {
@@ -135,6 +147,14 @@ struct WidgetLook: Sendable {
         case .ink: return ThemeColors(solid: "#1F1E1B", top: "#2B2A26", bottom: "#161513", ink: "#F4EFE4", ink2: "#ABA597", well: .white.opacity(0.09), line: .white.opacity(0.15), dark: true)
         case .sage: return ThemeColors(solid: "#E3EDDD", top: "#EEF4EA", bottom: "#D3E3CB", ink: "#1F2A22", ink2: "#52625A", well: .white.opacity(0.55), line: RGB(hex: "#1F2A22").color.opacity(0.15), dark: false)
         case .mist: return ThemeColors(solid: "#E8EFF4", top: "#F1F5F8", bottom: "#D6E3EC", ink: "#1B2128", ink2: "#5A6571", well: .white.opacity(0.55), line: RGB(hex: "#1B2128").color.opacity(0.13), dark: false)
+        case .peach: return light("#FFE3CF", ink: "#2B1A10", ink2: "#77482A")
+        case .lilac: return light("#E9E0FA", ink: "#221A33", ink2: "#5B4D77")
+        case .sky: return light("#DCEBFB", ink: "#13233A", ink2: "#475C77")
+        case .mint: return light("#D8F3E6", ink: "#12291F", ink2: "#40665A")
+        case .bubblegum: return light("#FFD6E8", ink: "#331423", ink2: "#7A4460")
+        case .cherry: return dark("#A82830", ink: "#FFFFFF", ink2: "#FFEAEA")
+        case .navy: return dark("#1C2541", ink: "#F1F4FA", ink2: "#A9B4CC")
+        case .cocoa: return dark("#3B2A22", ink: "#F6EDE6", ink2: "#D6C4B8")
         }
     }
 
@@ -206,6 +226,10 @@ struct WidgetBackground: View {
     var maxPixel: CGFloat = 1100
 
     var body: some View {
+        fill.opacity(look.backgroundOpacity)
+    }
+
+    @ViewBuilder private var fill: some View {
         if let name = look.photo, let image = PhotoStore.load(name, maxPixel: maxPixel) {
             ZStack {
                 Color.black
@@ -227,7 +251,8 @@ struct WidgetBackground: View {
 enum AppFonts {
     /// Registers the bundled fonts once per process (app and widget extension).
     static let registered: Void = {
-        for name in ["InstrumentSerif-Regular", "Nunito", "JetBrainsMono-SemiBold", "ShantellSans"] {
+        for name in ["InstrumentSerif-Regular", "Nunito", "JetBrainsMono-SemiBold", "ShantellSans",
+                     "Gaegu-Bold", "Caveat", "PatrickHand-Regular"] {
             if let url = Bundle.main.url(forResource: name, withExtension: "ttf") {
                 CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
             }
@@ -254,6 +279,9 @@ extension SetupStyle.Typeface {
         switch self {
         case .system: return .system(size: size, weight: .bold)
         case .hand: return AppFonts.hand(size, weight: 700)
+        case .pencil: return .custom("Gaegu-Bold", fixedSize: size * 1.12)
+        case .scribble: return .custom("CaveatRoman-Bold", fixedSize: size * 1.22)
+        case .print: return .custom("PatrickHand-Regular", fixedSize: size * 1.08)
         case .serif: return .custom("InstrumentSerif-Regular", fixedSize: size)
         case .rounded: return .custom("Nunito-ExtraBold", fixedSize: size)
         case .mono: return .custom("JetBrainsMono-SemiBold", fixedSize: size)
@@ -264,9 +292,14 @@ extension SetupStyle.Typeface {
     var numberScale: CGFloat {
         switch self {
         case .serif: 1.2
-        case .system, .rounded, .hand: 1
+        case .system, .rounded, .hand, .pencil, .scribble, .print: 1
         case .mono: 0.86
         }
+    }
+
+    /// Small words (labels, dates) in this face; `weight` only matters for Marker.
+    func words(_ size: CGFloat, weight: CGFloat = 600) -> Font {
+        self == .hand ? AppFonts.hand(size, weight: weight) : font(size)
     }
 }
 

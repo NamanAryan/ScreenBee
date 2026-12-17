@@ -51,6 +51,7 @@ protocol WidgetPlugin {
     associatedtype Content: View
     associatedtype Editor: View
     associatedtype LayoutEditor: View = EmptyView
+    associatedtype StyleEditor: View = EmptyView
 
     static var info: PluginInfo { get }
     /// Starting point for a new draft.
@@ -61,6 +62,12 @@ protocol WidgetPlugin {
     @MainActor static func editor(_ config: Binding<Config>) -> Editor
     /// Extra controls for the editor's Layout tab.
     @MainActor static func layoutEditor(_ config: Binding<Config>) -> LayoutEditor
+    /// Extra controls at the end of the editor's Style tab.
+    @MainActor static func styleEditor(_ config: Binding<Config>) -> StyleEditor
+    /// 0…1, how solid the widget background is drawn.
+    static func backgroundOpacity(_ config: Config) -> Double
+    /// Where tapping the widget goes. Nil: the setup's editor.
+    static func widgetURL(_ config: Config, setupID: UUID) -> URL?
     /// Short detail for the My Widgets row, e.g. "12 quotes".
     static func summary(_ config: Config) -> String?
     /// Times the widget should redraw (first one = now). After the last one the widget reloads.
@@ -75,11 +82,27 @@ extension WidgetPlugin where LayoutEditor == EmptyView {
     @MainActor static func layoutEditor(_ config: Binding<Config>) -> EmptyView { EmptyView() }
 }
 
+extension WidgetPlugin where StyleEditor == EmptyView {
+    @MainActor static func styleEditor(_ config: Binding<Config>) -> EmptyView { EmptyView() }
+}
+
 extension WidgetPlugin {
     static func files(_ config: Config) -> [String] { [] }
     static func isValid(_ config: Config) -> Bool { true }
     static var sampleSetup: Setup { newSetup() }
     static func summary(_ config: Config) -> String? { nil }
+    static func backgroundOpacity(_ config: Config) -> Double { 1 }
+    static func widgetURL(_ config: Config, setupID: UUID) -> URL? { nil }
+
+    static func anyBackgroundOpacity(_ setup: Setup) -> Double { backgroundOpacity(config(of: setup)) }
+    static func anyWidgetURL(_ setup: Setup) -> URL? { widgetURL(config(of: setup), setupID: setup.id) }
+
+    @MainActor static func anyStyleEditor(_ setup: Binding<Setup>) -> AnyView {
+        AnyView(styleEditor(Binding(
+            get: { Self.config(of: setup.wrappedValue) },
+            set: { setup.wrappedValue.setConfig($0) }
+        )))
+    }
 
     static func config(of setup: Setup) -> Config { setup.config(Config.self) ?? defaultConfig }
 
@@ -170,9 +193,11 @@ struct SetupContent: View {
 
     static func look(for setup: Setup, showsBackground: Bool = true) -> WidgetLook {
         // Without a background (StandBy), fall back to system colours.
-        .make(style: setup.style,
-              allowPhoto: Plugins.plugin(for: setup.kind)?.info.photoBackground ?? false,
-              system: !showsBackground)
+        var look = WidgetLook.make(style: setup.style,
+                                   allowPhoto: Plugins.plugin(for: setup.kind)?.info.photoBackground ?? false,
+                                   system: !showsBackground)
+        look.backgroundOpacity = Plugins.plugin(for: setup.kind)?.anyBackgroundOpacity(setup) ?? 1
+        return look
     }
 
     var body: some View {

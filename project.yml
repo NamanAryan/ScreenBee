@@ -24,7 +24,7 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_ENTITLEMENTS: ScreenBee/ScreenBee.entitlements
-        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "ScreenBee shows your events in its Calendar widget. Nothing leaves your phone."
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "ScreenBee shows events from the calendars you pick in its Calendar widget, and adds events you create to the calendar you choose. Your calendar accounts handle syncing; ScreenBee uploads nothing."
     info:
       path: ScreenBee/Info.plist
       properties:
@@ -33,6 +33,20 @@ targets:
             CFBundleURLSchemes: [screenbee]
     dependencies:
       - target: ScreenBeeWidgets
+    scheme:
+      testTargets: [ScreenBeeTests]
+  ScreenBeeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [ScreenBeeTests]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.namanaryan.screenbee.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ScreenBee.app/ScreenBee"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+    dependencies:
+      - target: ScreenBee
   ScreenBeeWidgets:
     type: app-extension
     platform: iOS
@@ -44,7 +58,7 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: ScreenBee Widgets
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_ENTITLEMENTS: ScreenBeeWidgets/ScreenBeeWidgets.entitlements
-        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "ScreenBee shows your events in its Calendar widget. Nothing leaves your phone."
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "ScreenBee shows events from the calendars you pick in its Calendar widget. Your calendar accounts handle syncing; ScreenBee uploads nothing."
     info:
       path: ScreenBeeWidgets/Info.plist
       properties:

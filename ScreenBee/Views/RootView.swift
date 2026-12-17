@@ -1,3 +1,4 @@
+import EventKit
 import SwiftUI
 
 /// How the app itself looks; widgets have their own themes.
@@ -18,6 +19,7 @@ enum Appearance: String, CaseIterable, Identifiable {
 struct RootView: View {
     @Environment(AppState.self) private var state
     @Environment(Library.self) private var library
+    @Environment(CalendarModel.self) private var calendarModel
     @AppStorage("appearance") private var appearance: Appearance = .light
     @State private var debugMatrix: String?
 
@@ -104,7 +106,18 @@ struct RootView: View {
         case "setup":
             state.tab = .widgets
             if let arg, let id = UUID(uuidString: arg), library.setups.contains(where: { $0.id == id }) {
-                state.widgetsPath = [id]
+                state.widgetsPath = [.edit(id)]
+            } else {
+                state.widgetsPath = []
+            }
+        case "calendar":
+            // screenbee://calendar/<id>?day=yyyy-MM-dd&event=<id>&agenda=1
+            state.tab = .widgets
+            let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
+            func q(_ n: String) -> String? { items.first { $0.name == n }?.value }
+            if let arg, let id = UUID(uuidString: arg), library.setups.contains(where: { $0.id == id }) {
+                state.widgetsPath = [.calendar(CalendarRoute(setupID: id, day: q("day").flatMap { DayKey.date($0) },
+                                                             event: q("event"), agenda: q("agenda") == "1"))]
             } else {
                 state.widgetsPath = []
             }
@@ -125,6 +138,29 @@ struct RootView: View {
         if let kind = d.string(forKey: "sbDetail") { state.galleryPath = [kind] }
         debugMatrix = d.string(forKey: "sbMatrix")
         if d.bool(forKey: "sbSeedEvents") { DebugEvents.seed() }
+        if d.bool(forKey: "sbSeedLocal") { DebugEvents.seedLocal(); calendarModel.debugReload() }
+        if d.bool(forKey: "sbTestSave") {
+            // Dev only: saves one event into the default iPhone calendar through the app's normal save path.
+            Task {
+                let store = EKEventStore()
+                guard let target = store.defaultCalendarForNewEvents?.calendarIdentifier else { print("SBTEST no default calendar"); return }
+                var draft = EventDraft(day: DayKey.date("2026-12-17")!, destination: .phone(target))
+                draft.title = "ScreenBee sync test"
+                draft.location = "Home"
+                draft.alerts = [15]
+                do { try calendarModel.save(draft, original: nil, scope: .thisEvent); print("SBTEST saved") }
+                catch { print("SBTEST failed \(error.localizedDescription)") }
+            }
+        }
+        if let link = d.string(forKey: "sbOpen").flatMap(URL.init(string:)) { open(link) }
+        // `-sbSeedSetups 1` adds one sample of each widget; `-sbCalendar yyyy-MM-dd[,agenda]` opens the first calendar.
+        if d.bool(forKey: "sbSeedSetups") && library.setups.isEmpty {
+            for info in Plugins.infos { library.save(Plugins.sample(for: info.kind)) }
+        }
+        if let arg = d.string(forKey: "sbCalendar"), let id = library.setups.first(where: { $0.kind == "calendar" })?.id {
+            let parts = arg.split(separator: ",").map(String.init)
+            open(DeepLink.calendar(id, day: DayKey.date(parts[0]), agenda: parts.contains("agenda")))
+        }
     }
     #endif
 
@@ -304,6 +340,49 @@ enum DebugEvents {
         add("Dinner w/ Riya", day: 9, hour: 19)
         add("Gym", day: 9, hour: 7)
         add("New Year", day: 16)
+    }
+
+    /// Dev only: ScreenBee-only events, including a crowded day and a weekend span.
+    static func seedLocal() {
+        let store = LocalEventStore.shared
+        guard !store.load().contains(where: { $0.notes == "sb-seed" }) else { return }
+        let cal = Calendar.current
+        let month = cal.dateInterval(of: .month, for: .now)!.start
+        func day(_ n: Int) -> Date { cal.date(byAdding: .day, value: n - 1, to: month)! }
+        var all: [LocalEvent] = []
+        func add(_ title: String, _ d: Int, hour: Int? = nil, days: Int = 1) {
+            var e = LocalEvent()
+            e.title = title
+            e.notes = "sb-seed"
+            if let hour {
+                e.start = day(d).addingTimeInterval(Double(hour) * 3600)
+                e.end = e.start.addingTimeInterval(7200)
+            } else {
+                e.isAllDay = true
+                e.start = day(d)
+                e.end = cal.date(byAdding: .day, value: days, to: e.start)!
+            }
+            all.append(e)
+        }
+        add("⚽ Football", 2, hour: 20)
+        add("🏕️ Camping", 2, days: 2)
+        // A Saturday–Sunday span in this month.
+        if let sat = (1...7).first(where: { cal.component(.weekday, from: day($0)) == 7 }) {
+            add("🎡 Weekend trip", sat + 7, days: 2)
+        }
+        add("🎁 Wrap gifts", 24)
+        add("🎄 Christmas Eve dinner", 24, hour: 19)
+        add("Call grandma", 24, hour: 11)
+        add("Church", 24, hour: 22)
+        add("Board games", 24, hour: 15)
+        var gym = LocalEvent()
+        gym.title = "🏋️ Gym"
+        gym.notes = "sb-seed"
+        gym.start = day(1).addingTimeInterval(7 * 3600)
+        gym.end = gym.start.addingTimeInterval(3600)
+        gym.repeatRule = .weekly
+        all.append(gym)
+        try? store.save(store.load() + all)
     }
 }
 #endif

@@ -28,15 +28,20 @@ struct MyWidgetsView: View {
             }
             .background(Palette.canvas)
             .toolbar(.hidden, for: .navigationBar)
-            .navigationDestination(for: UUID.self) { id in
-                if let setup = library.setups.first(where: { $0.id == id }) {
-                    SetupEditorView(setup: setup, isNew: false, backTitle: "My Widgets")
+            .navigationDestination(for: WidgetsRoute.self) { route in
+                switch route {
+                case .edit(let id):
+                    if let setup = library.setups.first(where: { $0.id == id }) {
+                        SetupEditorView(setup: setup, isNew: false, backTitle: state.widgetsPath.count > 1 ? "Calendar" : "My Widgets")
+                    }
+                case .calendar(let r):
+                    CalendarScreen(route: r)
                 }
             }
             #if DEBUG
             .onAppear {
                 // Dev only: `-sbEditOne 1` opens the first setup for screenshots.
-                if UserDefaults.standard.bool(forKey: "sbEditOne"), let id = library.setups.first?.id { state.widgetsPath = [id] }
+                if UserDefaults.standard.bool(forKey: "sbEditOne"), let id = library.setups.first?.id { state.widgetsPath = [.edit(id)] }
             }
             #endif
         }
@@ -53,7 +58,7 @@ struct MyWidgetsView: View {
                 .listRowSeparator(.hidden)
 
             ForEach(library.setups) { setup in
-                Button { state.widgetsPath.append(setup.id) } label: { row(setup) }
+                Button { state.widgetsPath.append(primaryRoute(setup)) } label: { row(setup) }
                     .buttonStyle(SquishStyle(scale: 0.97))
                     .listRowInsets(EdgeInsets(top: 7, leading: 22, bottom: 7, trailing: 24))
                     .listRowBackground(Color.clear)
@@ -65,6 +70,9 @@ struct MyWidgetsView: View {
                         }
                     }
                     .contextMenu {
+                        if setup.kind == CalendarPlugin.info.kind {
+                            Button("Customize widget", systemImage: "slider.horizontal.3") { state.widgetsPath.append(.edit(setup.id)) }
+                        }
                         Button("Duplicate", systemImage: "plus.square.on.square") { library.duplicate(setup) }
                         Button("Delete", systemImage: "trash", role: .destructive) { library.delete([setup.id]) }
                     }
@@ -93,6 +101,11 @@ struct MyWidgetsView: View {
         .animation(.default, value: library.setups)
     }
 
+    /// Calendar setups open the calendar; Customize is in its top bar and the context menu.
+    private func primaryRoute(_ setup: Setup) -> WidgetsRoute {
+        setup.kind == CalendarPlugin.info.kind ? .calendar(CalendarRoute(setupID: setup.id)) : .edit(setup.id)
+    }
+
     private func row(_ setup: Setup) -> some View {
         let plugin = Plugins.plugin(for: setup.kind)
         let detail = [plugin?.info.title ?? setup.kind, plugin?.anySummary(setup)].compactMap { $0 }.joined(separator: " · ")
@@ -111,7 +124,7 @@ struct MyWidgetsView: View {
         .sketchCard(radius: 18, seed: setup.id.uuidString.utf8.reduce(7) { $0 &* 31 &+ UInt64($1) })
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityHint("Edit setup")
+        .accessibilityHint(setup.kind == CalendarPlugin.info.kind ? "Open calendar" : "Edit setup")
     }
 
     private var emptyState: some View {

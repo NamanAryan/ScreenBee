@@ -229,7 +229,7 @@ struct CountdownView: View {
 
     /// Words in the widget: hand font when the typeface is Hand, else SF.
     private func text(_ size: CGFloat, _ weight: Font.Weight = .semibold) -> Font {
-        face == .hand ? AppFonts.hand(size, weight: weight == .bold ? 750 : 600) : .system(size: size, weight: weight)
+        face.isPlayful ? face.words(size, weight: weight == .bold ? 750 : 600) : .system(size: size, weight: weight)
     }
 
     private func shape(_ radius: CGFloat, _ s: UInt64) -> AnyShape {
@@ -258,7 +258,7 @@ struct CountdownView: View {
         let today = r.days == 0
         return Text(r.hero)
             .font(face.font(today ? size * 0.55 : size))
-            .tracking(face == .hand ? 0 : -size * 0.035)
+            .tracking(face.isPlayful ? 0 : -size * 0.035)
             .foregroundStyle(look.ink)
             .lineLimit(1)
             .minimumScaleFactor(0.4)

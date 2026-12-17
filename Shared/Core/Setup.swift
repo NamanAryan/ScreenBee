@@ -46,12 +46,15 @@ struct SetupStyle: Codable, Hashable, Sendable {
     enum Theme: String, Codable, CaseIterable, Identifiable, Sendable {
         // Raw values are stored: never rename. Paper = "Light", Ink = "Dark" in the UI.
         case auto, paper, ink, honey, sage, mist
+        case peach, lilac, sky, mint, bubblegum, cherry, navy, cocoa
         var id: String { rawValue }
         var label: String {
             switch self {
             case .auto: "Auto"
             case .paper: "Light"
             case .ink: "Dark"
+            case .navy: "Night"
+            case .bubblegum: "Candy"
             default: rawValue.capitalized
             }
         }
@@ -75,14 +78,23 @@ struct SetupStyle: Codable, Hashable, Sendable {
     }
 
     enum Typeface: String, Codable, CaseIterable, Identifiable, Sendable {
-        case system, hand, rounded, serif, mono
+        // Hand-drawn faces first, then clean ones.
+        case hand, pencil, scribble, print
+        case system, rounded, serif, mono
         var id: String { rawValue }
         var label: String {
             switch self {
-            case .system: "Clean"
-            case .hand: "Hand"
+            case .system: "SF Pro"
+            case .hand: "Marker"
             default: rawValue.capitalized
             }
+        }
+
+        /// Hand-lettered faces belong to the Hand-drawn look; the rest to Clean.
+        var isPlayful: Bool { [.hand, .pencil, .scribble, .print].contains(self) }
+
+        static func options(for finish: Finish) -> [Typeface] {
+            allCases.filter { $0.isPlayful == (finish == .sketch) }
         }
     }
 

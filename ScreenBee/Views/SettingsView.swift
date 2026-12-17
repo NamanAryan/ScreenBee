@@ -2,6 +2,8 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(Library.self) private var library
+    @Environment(CalendarModel.self) private var calendar
+    @Environment(\.openURL) private var openURL
     @State private var showImporter = false
     @State private var pending: Backup?
     @State private var message: String?
@@ -21,6 +23,7 @@ struct SettingsView: View {
                                 .foregroundStyle(Palette.ink2)
                                 .padding(.horizontal, 4)
                         }
+                        calendarSection
                         FormSection("Backup", footer: "One file with every setup and photo. Save it to Files, AirDrop it to your Mac, keep it anywhere.") {
                             ShareLink(item: BackupExport(setups: library.setups), preview: SharePreview("ScreenBee backup")) {
                                 rowLabel("Export backup", "square.and.arrow.up")
@@ -34,9 +37,9 @@ struct SettingsView: View {
                             FormRow("Setups") { Text("\(library.setups.count)") }
                             FormRow("Photos") { Text("\(library.photoCount)") }
                         }
-                        FormSection("About", footer: "Everything stays on this iPhone. ScreenBee has no servers and no account.") {
+                        FormSection("About", footer: "Your widgets and photos stay on this iPhone. ScreenBee has no account. “Get a random quote” looks one up online, and sends nothing about you.") {
                             FormRow("Version") { Text(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–") }
-                            Text("Sample flower photo by Vultilion, CC BY 2.0, via scikit-learn sample images. Shantell Sans, Instrument Serif, Nunito and JetBrains Mono fonts under the SIL Open Font License 1.1.")
+                            Text("Random quotes from ZenQuotes.io. Sample flower photo by Vultilion, CC BY 2.0, via scikit-learn sample images. Shantell Sans, Gaegu, Caveat, Patrick Hand, Instrument Serif, Nunito and JetBrains Mono fonts under the SIL Open Font License 1.1.")
                                 .appFont(13)
                                 .foregroundStyle(Palette.ink2)
                                 .padding(16)
@@ -71,6 +74,38 @@ struct SettingsView: View {
                 Button("OK") {}
             }
         }
+    }
+
+    @ViewBuilder private var calendarSection: some View {
+        @Bindable var calendar = calendar
+        FormSection("Calendar", footer: calendarFooter) {
+            switch calendar.status {
+            case .fullAccess:
+                FormRow("iPhone calendars") { Label("Connected", systemImage: "checkmark.circle.fill").foregroundStyle(.green) }
+            case .notDetermined:
+                FormButtonRow(title: "Connect iPhone calendars", systemImage: "calendar.badge.plus") {
+                    Task { await calendar.connect() }
+                }
+            default:
+                FormButtonRow(title: "Allow calendar access in Settings", systemImage: "gear") {
+                    if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) }
+                }
+            }
+            FormRow("Save new events to") {
+                Picker("Save new events to", selection: $calendar.destination) {
+                    Text("Only in ScreenBee").tag(EventDestination.local)
+                    ForEach(calendar.writableCalendars) { c in Text(c.title).tag(EventDestination.phone(c.id)) }
+                }
+                .labelsHidden()
+                .tint(Palette.actionText)
+            }
+        }
+    }
+
+    private var calendarFooter: String {
+        let base = "“Only in ScreenBee” events stay on this iPhone and need no access. Events in iPhone calendars sync through their own accounts (iCloud, Google…); ScreenBee uploads nothing. Each Calendar widget picks which calendars it shows."
+        return calendar.status == .denied || calendar.status == .restricted
+            ? "Calendar access is off, so only ScreenBee events show. " + base : base
     }
 
     private func rowLabel(_ title: String, _ icon: String) -> some View {

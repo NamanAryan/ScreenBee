@@ -75,7 +75,7 @@ struct SetupWidgetView: View {
     /// Tapping the widget opens its settings in ScreenBee.
     private var link: URL {
         switch entry.state {
-        case .ready: DeepLink.setup(entry.setup.id)
+        case .ready: Plugins.plugin(for: entry.setup.kind)?.anyWidgetURL(entry.setup) ?? DeepLink.setup(entry.setup.id)
         case .needsSetup: DeepLink.new(entry.setup.kind)
         case .chooseSetup: DeepLink.widgets
         }
@@ -87,6 +87,7 @@ struct SetupWidgetView: View {
             switch entry.state {
             case .ready:
                 SetupContent(setup: entry.setup, family: family, now: entry.date)
+                    .environment(\.widgetLinksEnabled, true)
             case .needsSetup:
                 message(look, "Create a \(info?.title ?? "widget") in ScreenBee", nil)
             case .chooseSetup:
