@@ -20,6 +20,11 @@ Make a widget setup in the app, then pick it from the widget's <b>Edit Widget</b
 | <img src="docs/screenshots/countdown-layouts.png" width="250"> | <img src="docs/screenshots/quote.png" width="250"> | <img src="docs/screenshots/calendar-widgets.png" width="250"> |
 | Number, Ring, Page and Journey layouts. Days, weeks or months, repeat yearly, custom label. | Your own quotes, or **Get a random quote** (14 built-in ones if offline). Shuffle or in order. | Your month with events, multi-day spans and a **+N more** row on busy days. |
 
+| Clock | World clock | Weather |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/clock-faces.png" width="250"> | <img src="docs/screenshots/clock-cities.png" width="250"> | <img src="docs/screenshots/weather.png" width="250"> |
+| Analog, Digital, Words, Bee and Flower faces. Add a greeting, the date, temperature, your next event or how much of the day is gone. | Up to four more cities, with day or night and the time difference. | Any town or **Where I am**, in °C or °F. Next hours and days, and a bee with an umbrella when it's wet. |
+
 **Photos** shows your chosen photos on rotation, with tap-to-reveal next and manual, timed or random shuffle.
 
 ## Make it yours
