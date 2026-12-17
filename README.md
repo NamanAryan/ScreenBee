@@ -2,7 +2,7 @@
   <img src="ScreenBee/Assets.xcassets/AppIcon.appiconset/icon-1024.png" width="128" alt="ScreenBee icon: a bee holding a widget">
 </p>
 
-<h1 align="center">🐝 ScreenBee</h1>
+<h1 align="center">ScreenBee</h1>
 
 <p align="center">A playful, hand-drawn <b>Home Screen widget store</b> for iPhone.<br>
 Make a widget setup in the app, then pick it from the widget's <b>Edit Widget</b> screen. No account, no servers.</p>
