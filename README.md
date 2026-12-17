@@ -106,10 +106,11 @@ project.yml         XcodeGen project definition
 
 ## Privacy
 
-Your widgets, photos and ScreenBee-only events are stored in the app's shared App Group folder on your device. iPhone calendars are read and written on the device; their own accounts (iCloud, Google…) handle syncing. **Get a random quote** fetches a quote from the internet and sends nothing about you.
+Your widgets, photos and ScreenBee-only events are stored in the app's shared App Group folder on your device. iPhone calendars are read and written on the device; their own accounts (iCloud, Google…) handle syncing. **Get a random quote** fetches a quote from the internet and sends nothing about you. **Weather** sends the place you pick to the weather service, or roughly where you are (to about 1 km) if you choose **Where I am**.
 
 ## Credits
 
+- Weather by [Open-Meteo.com](https://open-meteo.com), CC BY 4.0
 - Random quotes from [ZenQuotes.io](https://zenquotes.io)
 - Fonts under the SIL Open Font License: Shantell Sans, Gaegu, Caveat, Patrick Hand, Instrument Serif, Nunito, JetBrains Mono (licence files in `Shared/Resources/Fonts`)
 - Sample flower photo by Vultilion

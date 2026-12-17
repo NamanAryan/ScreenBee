@@ -9,5 +9,7 @@ struct ScreenBeeWidgets: WidgetBundle {
         QuoteWidget()
         PhotoWidget()
         CalendarWidget()
+        ClockWidget()
+        WeatherWidget()
     }
 }

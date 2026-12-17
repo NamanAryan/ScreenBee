@@ -37,11 +37,12 @@ struct SettingsView: View {
                             FormRow("Setups") { Text("\(library.setups.count)") }
                             FormRow("Photos") { Text("\(library.photoCount)") }
                         }
-                        FormSection("About", footer: "Your widgets and photos stay on this iPhone. ScreenBee has no account. “Get a random quote” looks one up online, and sends nothing about you.") {
+                        FormSection("About", footer: "Your widgets and photos stay on this iPhone. ScreenBee has no account. “Get a random quote” looks one up online, and sends nothing about you. Weather looks up the place you pick, or roughly where you are if you choose that, and sends nothing else.") {
                             FormRow("Version") { Text(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–") }
-                            Text("Random quotes from ZenQuotes.io. Sample flower photo by Vultilion, CC BY 2.0, via scikit-learn sample images. Shantell Sans, Gaegu, Caveat, Patrick Hand, Instrument Serif, Nunito and JetBrains Mono fonts under the SIL Open Font License 1.1.")
+                            Text("Weather by [Open-Meteo.com](https://open-meteo.com), CC BY 4.0. Random quotes from ZenQuotes.io. Sample flower photo by Vultilion, CC BY 2.0, via scikit-learn sample images. Shantell Sans, Gaegu, Caveat, Patrick Hand, Instrument Serif, Nunito and JetBrains Mono fonts under the SIL Open Font License 1.1.")
                                 .appFont(13)
                                 .foregroundStyle(Palette.ink2)
+                                .tint(Palette.actionText)
                                 .padding(16)
                         }
                     }
@@ -50,6 +51,7 @@ struct SettingsView: View {
                     .padding(.bottom, 28)
                 }
             }
+            .clearsTabBar()
             .background(Palette.canvas)
             .toolbar(.hidden, for: .navigationBar)
             .fileImporter(isPresented: $showImporter, allowedContentTypes: [.json]) { result in

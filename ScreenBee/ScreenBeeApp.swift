@@ -53,6 +53,9 @@ final class AppState {
     /// My Widgets pushes an editor or a calendar.
     var widgetsPath: [WidgetsRoute] = []
 
+    /// Measured, because it grows with the text size.
+    var tabBarHeight: CGFloat = 78
+
     /// Editors own the whole screen, so the tab bar hides.
     var showsTabBar: Bool {
         switch tab {

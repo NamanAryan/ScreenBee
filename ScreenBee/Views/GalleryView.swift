@@ -35,6 +35,7 @@ struct GalleryView: View {
                     .padding(.bottom, 28)
                 }
             }
+            .clearsTabBar()
             .background(Palette.canvas)
             .navigationTitle("Gallery")
             .toolbar(.hidden, for: .navigationBar)

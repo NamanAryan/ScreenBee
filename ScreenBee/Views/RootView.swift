@@ -30,9 +30,11 @@ struct RootView: View {
             tab(.settings) { SettingsView() }
         }
         .animation(.easeOut(duration: 0.18), value: state.tab)
-        .safeAreaInset(edge: .bottom, spacing: 0) {
+        .overlay(alignment: .bottom) {
             if state.showsTabBar {
-                TabBar().transition(.move(edge: .bottom).combined(with: .opacity))
+                TabBar()
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { state.tabBarHeight = $0 }
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.8), value: state.showsTabBar)
@@ -52,6 +54,80 @@ struct RootView: View {
                                 c.layout = layout
                                 s.setConfig(c)
                                 s.style.theme = theme
+                                return s
+                            }()
+                            HStack(alignment: .top, spacing: 8) {
+                                WidgetPreview(setup: s, family: .systemLarge, scale: 0.5)
+                                VStack(spacing: 8) {
+                                    WidgetPreview(setup: s, family: .systemMedium, scale: 0.5)
+                                    WidgetPreview(setup: s, family: .systemSmall, scale: 0.5)
+                                }
+                            }
+                        }
+                    }
+                    .padding(.top, 50).padding(.horizontal, 8)
+                }
+                .background(Palette.canvas)
+            } else if let arg = UserDefaults.standard.string(forKey: "sbClocks") {
+                // Dev only: `-sbClocks <theme>[,clean][,extras][,cities][,last]` shows every clock face at all sizes.
+                let parts = arg.split(separator: ",").map(String.init)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 8) {
+                        ForEach(parts.contains("last") ? ClockConfig.Face.allCases.reversed() : ClockConfig.Face.allCases) { face in
+                            let s: Setup = {
+                                var s = Plugins.sample(for: "clock")
+                                var c = ClockConfig()
+                                c.face = face
+                                if parts.contains("extras") {
+                                    (c.showEvent, c.showProgress, c.showGreeting, c.greetingName) = (true, true, true, "Naman")
+                                    (c.stacked, c.numerals) = (true, .all)
+                                    let place = WeatherPlace(name: "Sample", latitude: 1, longitude: -170)
+                                    WeatherStore.save(.sample(code: 65), for: place)
+                                    (c.showWeather, c.weather.place) = (true, place)
+                                }
+                                if parts.contains("cities") {
+                                    c.home = ClockCity(name: "Tokyo", zone: "Asia/Tokyo")
+                                    c.cities = ["London", "New York", "Mumbai", "Sydney"].compactMap { n in ClockCity.all.first { $0.name == n } }
+                                }
+                                s.setConfig(c)
+                                s.style.theme = SetupStyle.Theme(rawValue: parts[0]) ?? .paper
+                                if parts.contains("clean") { s.style.finish = .clean; s.style.typeface = .rounded }
+                                return s
+                            }()
+                            HStack(alignment: .top, spacing: 8) {
+                                WidgetPreview(setup: s, family: .systemLarge, scale: 0.5)
+                                VStack(spacing: 8) {
+                                    WidgetPreview(setup: s, family: .systemMedium, scale: 0.5)
+                                    WidgetPreview(setup: s, family: .systemSmall, scale: 0.5)
+                                }
+                            }
+                        }
+                    }
+                    .padding(.top, 50).padding(.horizontal, 8)
+                }
+                .background(Palette.canvas)
+            } else if let arg = UserDefaults.standard.string(forKey: "sbWeathers") {
+                // Dev only: `-sbWeathers <theme>[,clean][,days][,nobee]` shows several kinds of weather at all sizes.
+                let parts = arg.split(separator: ",").map(String.init)
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 8) {
+                        ForEach([0, 2, 65, 75, 95], id: \.self) { code in
+                            let s: Setup = {
+                                let place = WeatherPlace(name: "San Francisco", latitude: Double(code) / 10, longitude: -170)
+                                var report = WeatherReport.sample(code: code)
+                                if code == 0 { report.current.isDay = false }
+                                if code == 75 { report.fetched = .now.addingTimeInterval(-5 * 3600) }
+                                WeatherStore.save(report, for: place)
+                                var s = Plugins.sample(for: "weather")
+                                var c = WeatherConfig()
+                                c.spot.place = place
+                                c.showBee = !parts.contains("nobee")
+                                c.showFeels = code == 65
+                                c.strip = parts.contains("days") ? .days : .hours
+                                c.units = parts.contains("clean") ? .fahrenheit : .celsius
+                                s.setConfig(c)
+                                s.style.theme = SetupStyle.Theme(rawValue: parts[0]) ?? .sky
+                                if parts.contains("clean") { s.style.finish = .clean; s.style.typeface = .rounded }
                                 return s
                             }()
                             HStack(alignment: .top, spacing: 8) {
@@ -152,6 +228,45 @@ struct RootView: View {
                 catch { print("SBTEST failed \(error.localizedDescription)") }
             }
         }
+        if d.bool(forKey: "sbWeatherHere") {
+            // Dev only: looks up real weather for the current location and for a searched town, then opens the widget's editor.
+            Task {
+                var setup = Plugins.newSetup(for: "weather")
+                var c = WeatherConfig()
+                c.spot.here = true
+                setup.setConfig(c)
+                await WeatherStore.refresh(c.spot)
+                let here = WeatherStore.herePlace
+                print("SBWEATHER here \(here?.name ?? "none") \(here?.key ?? "") \(here.flatMap(WeatherStore.report(for:))?.current.temperature.description ?? "none")")
+                let found = try? await WeatherService.places(matching: "Tromsø")
+                if let p = found?.first {
+                    await WeatherStore.refresh(WeatherSpot(place: p))
+                    print("SBWEATHER town \(p.name), \(p.detail) \(WeatherStore.report(for: p)?.current.temperature.description ?? "none")")
+                }
+                library.save(setup)
+                state.tab = .widgets
+                state.widgetsPath = [.edit(setup.id)]
+                try? await Task.sleep(for: .seconds(1))
+                print("SBWEATHER ready")
+            }
+        }
+        if d.bool(forKey: "sbBottom") {
+            // Dev only: scrolls every screen as far down as a finger could.
+            Task {
+                try? await Task.sleep(for: .seconds(1.5))
+                func walk(_ v: UIView) {
+                    if let s = v as? UIScrollView, s.bounds.height > 300 {
+                        let y = s.contentSize.height + s.adjustedContentInset.bottom - s.bounds.height
+                        s.setContentOffset(CGPoint(x: 0, y: max(y, -s.adjustedContentInset.top)), animated: false)
+                    }
+                    v.subviews.forEach(walk)
+                }
+                for _ in 0..<3 {  // lists grow as rows load
+                    for case let scene as UIWindowScene in UIApplication.shared.connectedScenes { scene.windows.forEach(walk) }
+                    try? await Task.sleep(for: .milliseconds(150))
+                }
+            }
+        }
         if let link = d.string(forKey: "sbOpen").flatMap(URL.init(string:)) { open(link) }
         // `-sbSeedSetups 1` adds one sample of each widget; `-sbCalendar yyyy-MM-dd[,agenda]` opens the first calendar.
         if d.bool(forKey: "sbSeedSetups") && library.setups.isEmpty {
@@ -169,6 +284,22 @@ struct RootView: View {
             .opacity(state.tab == t ? 1 : 0)
             .allowsHitTesting(state.tab == t)
             .accessibilityHidden(state.tab != t)
+    }
+}
+
+extension View {
+    /// Lets a tab's page scroll clear of the tab bar. It has to sit inside the page's NavigationStack:
+    /// space reserved outside one doesn't reach the scroll view.
+    func clearsTabBar() -> some View { modifier(TabBarClearance()) }
+}
+
+private struct TabBarClearance: ViewModifier {
+    @Environment(AppState.self) private var state
+
+    func body(content: Content) -> some View {
+        content.safeAreaInset(edge: .bottom, spacing: 0) {
+            Color.clear.frame(height: state.tabBarHeight).allowsHitTesting(false).accessibilityHidden(true)
+        }
     }
 }
 

@@ -159,6 +159,16 @@ struct BeeMark: View {
         return UIImage(cgImage: cg, scale: 3, orientation: .up)
     }()
 
+    /// Small copy of the logo bee: a widget holds hours of clock faces at once.
+    static let small: UIImage? = {
+        guard let full = image else { return nil }
+        let h: CGFloat = 180
+        let size = CGSize(width: h * full.size.width / full.size.height, height: h)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        return UIGraphicsImageRenderer(size: size, format: format).image { _ in full.draw(in: CGRect(origin: .zero, size: size)) }
+    }()
+
     var body: some View {
         Group {
             if let img = Self.image {

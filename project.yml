@@ -25,6 +25,7 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_ENTITLEMENTS: ScreenBee/ScreenBee.entitlements
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "ScreenBee uses your rough location to show the weather where you are, only if you choose “Where I am”."
         INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "ScreenBee shows events from the calendars you pick in its Calendar widget, and adds events you create to the calendar you choose. Your calendar accounts handle syncing; ScreenBee uploads nothing."
     info:
       path: ScreenBee/Info.plist
@@ -60,10 +61,12 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: ScreenBee Widgets
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_ENTITLEMENTS: ScreenBeeWidgets/ScreenBeeWidgets.entitlements
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "ScreenBee uses your rough location to show the weather where you are, only if you choose “Where I am”."
         INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "ScreenBee shows events from the calendars you pick in its Calendar widget. Your calendar accounts handle syncing; ScreenBee uploads nothing."
     info:
       path: ScreenBeeWidgets/Info.plist
       properties:
         SBAppGroup: group.$(BUNDLE_PREFIX).screenbee
+        NSWidgetWantsLocation: true
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension

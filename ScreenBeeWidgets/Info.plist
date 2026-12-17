@@ -23,6 +23,8 @@
 		<key>NSExtensionPointIdentifier</key>
 		<string>com.apple.widgetkit-extension</string>
 	</dict>
+	<key>NSWidgetWantsLocation</key>
+	<true/>
 	<key>SBAppGroup</key>
 	<string>group.$(BUNDLE_PREFIX).screenbee</string>
 </dict>

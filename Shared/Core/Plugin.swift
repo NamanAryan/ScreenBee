@@ -16,10 +16,12 @@ struct PluginInfo: Identifiable, Sendable {
     let fullBleed: Bool
     /// Offers Background › Photo in the editor.
     let photoBackground: Bool
+    /// Previews in the app move on every minute.
+    let ticks: Bool
     var id: String { kind }
 
     init(kind: String, title: String, blurb: String, detail: String, symbol: String,
-         families: [WidgetFamily], defaultTheme: SetupStyle.Theme = .paper, fullBleed: Bool = false, photoBackground: Bool = true) {
+         families: [WidgetFamily], defaultTheme: SetupStyle.Theme = .paper, fullBleed: Bool = false, photoBackground: Bool = true, ticks: Bool = false) {
         self.kind = kind
         self.title = title
         self.blurb = blurb
@@ -29,6 +31,7 @@ struct PluginInfo: Identifiable, Sendable {
         self.defaultTheme = defaultTheme
         self.fullBleed = fullBleed
         self.photoBackground = photoBackground && !fullBleed
+        self.ticks = ticks
     }
 }
 
@@ -74,6 +77,8 @@ protocol WidgetPlugin {
     static func prepare(_ config: Config, setupID: UUID, now: Date) async
     /// Times the widget should redraw (first one = now). After the last one the widget reloads.
     static func refreshDates(_ config: Config, setupID: UUID, now: Date) -> [Date]
+    /// When to ask for new times. Nil: once the last one has been shown.
+    static func reloadDate(_ config: Config, now: Date) -> Date?
     /// Files in the App Group this setup uses (kept by cleanup, included in backups).
     static func files(_ config: Config) -> [String]
     /// Extra save validation beyond a non-empty name.
@@ -97,6 +102,9 @@ extension WidgetPlugin {
     static func prepare(_ config: Config, setupID: UUID, now: Date) async {}
     static func anyPrepare(_ setup: Setup, now: Date) async { await prepare(config(of: setup), setupID: setup.id, now: now) }
     static func widgetURL(_ config: Config, setupID: UUID) -> URL? { nil }
+
+    static func reloadDate(_ config: Config, now: Date) -> Date? { nil }
+    static func anyReloadDate(_ setup: Setup, now: Date) -> Date? { reloadDate(config(of: setup), now: now) }
 
     static func anyBackgroundOpacity(_ setup: Setup) -> Double { backgroundOpacity(config(of: setup)) }
     static func anyWidgetURL(_ setup: Setup) -> URL? { widgetURL(config(of: setup), setupID: setup.id) }
@@ -170,7 +178,7 @@ enum DeepLink {
 enum Plugins {
     /// Register new widget types here.
     static var all: [any WidgetPlugin.Type] {
-        [CountdownPlugin.self, QuotePlugin.self, PhotoPlugin.self, CalendarPlugin.self]
+        [CountdownPlugin.self, QuotePlugin.self, PhotoPlugin.self, CalendarPlugin.self, ClockPlugin.self, WeatherPlugin.self]
     }
 
     static var infos: [PluginInfo] { all.map { $0.info } }

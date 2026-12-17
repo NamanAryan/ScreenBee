@@ -8,9 +8,17 @@ struct WidgetPreview: View {
     var scale: CGFloat = 1
 
     var body: some View {
+        if Plugins.plugin(for: setup.kind)?.info.ticks == true {
+            TimelineView(.everyMinute) { preview(now: $0.date) }
+        } else {
+            preview(now: .now)
+        }
+    }
+
+    private func preview(now: Date) -> some View {
         let size = family.previewSize
         let look = SetupContent.look(for: setup)
-        SetupContent(setup: setup, family: family)
+        return SetupContent(setup: setup, family: family, now: now)
             .frame(width: size.width, height: size.height)
             .background(look.background)
             .clipShape(.rect(cornerRadius: 22, style: .continuous))

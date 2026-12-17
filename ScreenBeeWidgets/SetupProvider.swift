@@ -39,7 +39,9 @@ struct SetupProvider<I: SetupIntent>: AppIntentTimelineProvider {
         let base = first
         let dates = base.state == .ready ? (Plugins.plugin(for: I.kind)?.anyRefreshDates(base.setup, now: now) ?? [now]) : [now]
         let entries = dates.map { SetupEntry(date: $0, setup: base.setup, state: base.state) }
-        return Timeline(entries: entries, policy: base.state == .ready ? .atEnd : .never)
+        guard base.state == .ready else { return Timeline(entries: entries, policy: .never) }
+        let reload = Plugins.plugin(for: I.kind)?.anyReloadDate(base.setup, now: now)
+        return Timeline(entries: entries, policy: reload.map { .after($0) } ?? .atEnd)
     }
 
     private func entry(_ configuration: I, now: Date) -> SetupEntry {

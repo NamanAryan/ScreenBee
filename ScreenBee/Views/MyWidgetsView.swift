@@ -26,6 +26,7 @@ struct MyWidgetsView: View {
                     list
                 }
             }
+            .clearsTabBar()
             .background(Palette.canvas)
             .toolbar(.hidden, for: .navigationBar)
             .navigationDestination(for: WidgetsRoute.self) { route in
