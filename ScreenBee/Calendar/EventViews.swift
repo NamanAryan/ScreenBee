@@ -258,14 +258,7 @@ struct EventEditorView: View {
     @ViewBuilder private var destinationSection: some View {
         FormSection("Save to", footer: footer) {
             FormRow("Calendar") {
-                Picker("Calendar", selection: $draft.destination) {
-                    Text("Only in ScreenBee").tag(EventDestination.local)
-                    ForEach(model.writableCalendars) { c in
-                        Text(c.title).tag(EventDestination.phone(c.id))
-                    }
-                }
-                .labelsHidden()
-                .tint(Palette.actionText)
+                DestinationPicker(title: "Calendar", selection: $draft.destination, calendars: model.writableCalendars)
             }
             if model.status == .notDetermined {
                 FormButtonRow(title: "Connect iPhone calendars", systemImage: "calendar.badge.plus") {
@@ -293,5 +286,40 @@ struct EventEditorView: View {
         } catch {
             self.error = error.localizedDescription
         }
+    }
+}
+
+/// Where events are saved. A menu with a one-line label, so long calendar names
+/// (Google calendars are often named after the email address) don't wrap the row.
+struct DestinationPicker: View {
+    let title: String
+    @Binding var selection: EventDestination
+    let calendars: [PhoneCalendar]
+
+    private var name: String {
+        if case .phone(let id) = selection, let c = calendars.first(where: { $0.id == id }) { return c.title }
+        return "Only in ScreenBee"
+    }
+
+    var body: some View {
+        Menu {
+            Picker(title, selection: $selection) {
+                Text("Only in ScreenBee").tag(EventDestination.local)
+                ForEach(calendars) { c in
+                    Text(c.title).tag(EventDestination.phone(c.id))
+                }
+            }
+        } label: {
+            HStack(spacing: 4) {
+                Text(name)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                Image(systemName: "chevron.up.chevron.down").font(.system(size: 12, weight: .semibold))
+            }
+            .foregroundStyle(Palette.actionText)
+            .frame(maxWidth: 190, alignment: .trailing)
+        }
+        .accessibilityLabel(title)
+        .accessibilityValue(name)
     }
 }

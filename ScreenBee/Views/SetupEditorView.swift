@@ -133,7 +133,7 @@ struct SetupEditorView: View {
         FormSection {
             FormTextRow("Name", text: $setup.name)
         }
-        if let plugin { plugin.anyEditor($setup) }
+        if let plugin { plugin.anyEditor($setup).environment(\.setupID, setup.id) }
     }
 
     @ViewBuilder private var layoutTab: some View {

@@ -34,7 +34,9 @@ struct SetupProvider<I: SetupIntent>: AppIntentTimelineProvider {
 
     func timeline(for configuration: I, in context: Context) async -> Timeline<SetupEntry> {
         let now = Date.now
-        let base = entry(configuration, now: now)
+        let first = entry(configuration, now: now)
+        if first.state == .ready { await Plugins.plugin(for: I.kind)?.anyPrepare(first.setup, now: now) }
+        let base = first
         let dates = base.state == .ready ? (Plugins.plugin(for: I.kind)?.anyRefreshDates(base.setup, now: now) ?? [now]) : [now]
         let entries = dates.map { SetupEntry(date: $0, setup: base.setup, state: base.state) }
         return Timeline(entries: entries, policy: base.state == .ready ? .atEnd : .never)

@@ -70,6 +70,8 @@ protocol WidgetPlugin {
     static func widgetURL(_ config: Config, setupID: UUID) -> URL?
     /// Short detail for the My Widgets row, e.g. "12 quotes".
     static func summary(_ config: Config) -> String?
+    /// Runs before the widget's timeline is built, e.g. to look something up online.
+    static func prepare(_ config: Config, setupID: UUID, now: Date) async
     /// Times the widget should redraw (first one = now). After the last one the widget reloads.
     static func refreshDates(_ config: Config, setupID: UUID, now: Date) -> [Date]
     /// Files in the App Group this setup uses (kept by cleanup, included in backups).
@@ -92,6 +94,8 @@ extension WidgetPlugin {
     static var sampleSetup: Setup { newSetup() }
     static func summary(_ config: Config) -> String? { nil }
     static func backgroundOpacity(_ config: Config) -> Double { 1 }
+    static func prepare(_ config: Config, setupID: UUID, now: Date) async {}
+    static func anyPrepare(_ setup: Setup, now: Date) async { await prepare(config(of: setup), setupID: setup.id, now: now) }
     static func widgetURL(_ config: Config, setupID: UUID) -> URL? { nil }
 
     static func anyBackgroundOpacity(_ setup: Setup) -> Double { backgroundOpacity(config(of: setup)) }

@@ -92,12 +92,7 @@ struct SettingsView: View {
                 }
             }
             FormRow("Save new events to") {
-                Picker("Save new events to", selection: $calendar.destination) {
-                    Text("Only in ScreenBee").tag(EventDestination.local)
-                    ForEach(calendar.writableCalendars) { c in Text(c.title).tag(EventDestination.phone(c.id)) }
-                }
-                .labelsHidden()
-                .tint(Palette.actionText)
+                DestinationPicker(title: "Save new events to", selection: $calendar.destination, calendars: calendar.writableCalendars)
             }
         }
     }

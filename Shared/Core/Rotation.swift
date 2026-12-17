@@ -305,9 +305,18 @@ struct NextButton: View {
     /// Hand-drawn: wobbly circle with an ink outline.
     var sketch = false
     var ink: Color = .primary
+    var intent: Kind = .next
+
+    enum Kind { case next, randomQuote }
 
     var body: some View {
-        Button(intent: NextItemIntent(setupID: setupID)) {
+        switch intent {
+        case .next: Button(intent: NextItemIntent(setupID: setupID)) { label }.buttonStyle(.plain).accessibilityLabel("Show next")
+        case .randomQuote: Button(intent: NewRandomQuoteIntent(setupID: setupID)) { label }.buttonStyle(.plain).accessibilityLabel("New random quote")
+        }
+    }
+
+    private var label: some View {
             Image(systemName: "arrow.forward")
                 .font(.system(size: size * 0.45, weight: .bold))
                 .foregroundStyle(foreground)
@@ -319,9 +328,6 @@ struct NextButton: View {
                         Circle().fill(fill)
                     }
                 }
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Show next")
     }
 }
 

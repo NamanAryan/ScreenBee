@@ -22,8 +22,60 @@ struct QuoteItem: Codable, Hashable, Identifiable, Sendable {
 struct QuoteConfig: Codable, Hashable, Sendable {
     static let fallback = QuoteItem(text: "Give good things time.")
 
+    /// Your own list, or a fresh random quote on a schedule.
+    enum Source: String, Codable, CaseIterable, Identifiable, Sendable {
+        case mine, random
+        var id: String { rawValue }
+        var label: String { self == .mine ? "My quotes" : "Random" }
+    }
+
+    enum Every: String, Codable, CaseIterable, Identifiable, Sendable {
+        case hour, halfDay, day
+        var id: String { rawValue }
+        var label: String {
+            switch self {
+            case .hour: "Every hour"
+            case .halfDay: "Every 12 hours"
+            case .day: "Every day"
+            }
+        }
+        var short: String {
+            switch self {
+            case .hour: "hourly"
+            case .halfDay: "twice a day"
+            case .day: "daily"
+            }
+        }
+
+        /// Start of the period `date` falls in (local time): on the hour, at 00:00/12:00, or at midnight.
+        func periodStart(_ date: Date, cal: Calendar = .current) -> Date {
+            switch self {
+            case .hour: return cal.dateInterval(of: .hour, for: date)?.start ?? date
+            case .day: return cal.startOfDay(for: date)
+            case .halfDay:
+                let day = cal.startOfDay(for: date)
+                let noon = cal.date(bySettingHour: 12, minute: 0, second: 0, of: date) ?? day
+                return date >= noon ? noon : day
+            }
+        }
+
+        func nextChange(after date: Date, cal: Calendar = .current) -> Date {
+            let start = periodStart(date, cal: cal)
+            switch self {
+            case .hour: return cal.date(byAdding: .hour, value: 1, to: start) ?? date.addingTimeInterval(3600)
+            case .halfDay:
+                // Through the calendar, so DST days still change at 12:00 and midnight.
+                let noon = cal.date(bySettingHour: 12, minute: 0, second: 0, of: date) ?? start
+                return start < noon ? noon : (cal.date(byAdding: .day, value: 1, to: cal.startOfDay(for: date)) ?? date)
+            case .day: return cal.date(byAdding: .day, value: 1, to: start) ?? date.addingTimeInterval(86_400)
+            }
+        }
+    }
+
     var quotes: [QuoteItem] = [QuoteConfig.fallback]
     var rotation = Rotation()
+    var source: Source = .mine
+    var every: Every = .day
 
     init() {}
 
@@ -31,6 +83,8 @@ struct QuoteConfig: Codable, Hashable, Sendable {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         quotes = (try? c.decode(LenientArray<QuoteItem>.self, forKey: .quotes).values) ?? []
         rotation = (try? c.decode(Rotation.self, forKey: .rotation)) ?? Rotation()
+        source = (try? c.decode(Source.self, forKey: .source)) ?? .mine
+        every = (try? c.decode(Every.self, forKey: .every)) ?? .day
     }
 
     var nonEmpty: [QuoteItem] { quotes.filter { !$0.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty } }
@@ -56,12 +110,20 @@ enum QuotePlugin: WidgetPlugin {
     static func editor(_ config: Binding<QuoteConfig>) -> QuoteEditor { QuoteEditor(config: config) }
 
     static func summary(_ config: QuoteConfig) -> String? {
+        if config.source == .random { return "Random quote, \(config.every.short)" }
         let n = config.nonEmpty.count
         return n == 1 ? "1 quote" : "\(n) quotes"
     }
 
+    /// Random mode: a new quote is looked up when the period changes (or you tap →).
+    static func prepare(_ config: QuoteConfig, setupID: UUID, now: Date) async {
+        guard config.source == .random else { return }
+        await RandomQuote.refreshIfNeeded(setupID, every: config.every, now: now)
+    }
+
     static func refreshDates(_ config: QuoteConfig, setupID: UUID, now: Date) -> [Date] {
-        Rotator.refreshDates(config.rotation, count: config.nonEmpty.count, now: now, setupID: setupID)
+        if config.source == .random { return [now, config.every.nextChange(after: now)] }
+        return Rotator.refreshDates(config.rotation, count: config.nonEmpty.count, now: now, setupID: setupID)
     }
 }
 
@@ -90,8 +152,11 @@ struct QuoteView: View {
     private var lines: Int { ctx.family == .systemLarge ? 8 : ctx.family == .systemSmall ? 4 : 3 }
 
     var body: some View {
+        let random = config.source == .random
+        let _ = RandomQuoteChanges.shared.revision  // redraw the app preview after a look-up
         let quotes = config.nonEmpty.isEmpty ? [QuoteConfig.fallback] : config.nonEmpty
-        let q = quotes[Rotator.index(count: quotes.count, rotation: config.rotation, setupID: ctx.setupID, now: ctx.now)]
+        let q = random ? RandomQuote.current(ctx.setupID, every: config.every, now: ctx.now)
+            : quotes[Rotator.index(count: quotes.count, rotation: config.rotation, setupID: ctx.setupID, now: ctx.now)]
         // Hand-drawn already leads with a squiggle; Clean uses a dash instead.
         let attribution = q.author.isEmpty || ctx.look.sketch ? (q.author.isEmpty ? ctx.name : q.author) : "— \(q.author)"
         let markSize: CGFloat = face == .serif ? 56 : 40
@@ -112,7 +177,10 @@ struct QuoteView: View {
                     .frame(height: face == .serif ? 30 : 24, alignment: .top)
                     .accessibilityHidden(true)
                 Spacer()
-                if quotes.count > 1 && ctx.showsBackground {
+                if random && ctx.showsBackground {
+                    NextButton(setupID: ctx.setupID, foreground: ctx.look.ink2, fill: ctx.look.ink.opacity(0.07), sketch: ctx.look.sketch,
+                               ink: ctx.look.ink, intent: .randomQuote)
+                } else if quotes.count > 1 && ctx.showsBackground {
                     NextButton(setupID: ctx.setupID, foreground: ctx.look.ink2, fill: ctx.look.ink.opacity(0.07), sketch: ctx.look.sketch, ink: ctx.look.ink)
                 }
             }
@@ -147,6 +215,19 @@ struct QuoteEditor: View {
     @State private var added = 0
 
     var body: some View {
+        SketchSegmented(options: QuoteConfig.Source.allCases, selection: $config.source.animation(.spring(response: 0.35, dampingFraction: 0.85)),
+                        label: \.label)
+            .sensoryFeedback(.selection, trigger: config.source)
+        if config.source == .random {
+            RandomQuoteEditor(every: $config.every)
+                .transition(.opacity.combined(with: .move(edge: .top)))
+        } else {
+            myQuotes
+                .transition(.opacity.combined(with: .move(edge: .top)))
+        }
+    }
+
+    @ViewBuilder private var myQuotes: some View {
         FormSection("Quotes", footer: "The widget shows the author, or the setup name when there is none.") {
             ForEach($config.quotes) { $quote in
                 HStack(alignment: .top, spacing: 10) {
@@ -198,6 +279,7 @@ struct QuoteEditor: View {
         .sensoryFeedback(.success, trigger: added)
         #if DEBUG
         .onAppear {
+            if UserDefaults.standard.bool(forKey: "sbRandomMode") { config.source = .random }
             // Dev only: `-sbRandomQuote 1` presses the button for screenshots.
             if UserDefaults.standard.bool(forKey: "sbRandomQuote") && !finding { findQuote() }
         }
@@ -230,4 +312,75 @@ struct QuoteEditor: View {
             finding = false
         }
     }
+}
+
+/// Lets the app's preview redraw when a random quote changes.
+@MainActor @Observable
+final class RandomQuoteChanges {
+    static let shared = RandomQuoteChanges()
+    var revision = 0
+}
+
+/// Random mode: how often the quote changes, today's quote, and "show another".
+struct RandomQuoteEditor: View {
+    @Binding var every: QuoteConfig.Every
+    @Environment(\.setupID) private var setupID
+    @State private var finding = false
+    @State private var spins = 0
+
+    var body: some View {
+        let _ = RandomQuoteChanges.shared.revision
+        EditorGroup("New quote") {
+            SketchSegmented(options: QuoteConfig.Every.allCases, selection: $every, label: \.label)
+        }
+        FormSection("Showing now", footer: "ScreenBee looks up a new quote with its author online. Without a connection it picks one from its own collection. Tap → on the widget for another one any time.") {
+            if let setupID {
+                let q = RandomQuote.current(setupID, every: every, now: .now)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(q.text).appFont(16).foregroundStyle(Palette.ink)
+                    if !q.author.isEmpty { Text(q.author).appFont(13).foregroundStyle(Palette.ink2) }
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentTransition(.opacity)
+                Button {
+                    finding = true
+                    Task {
+                        await RandomQuote.refresh(setupID, every: every)
+                        withAnimation(.easeInOut(duration: 0.25)) { RandomQuoteChanges.shared.revision += 1 }
+                        spins += 1
+                        finding = false
+                        WidgetCenter.shared.reloadTimelines(ofKind: QuotePlugin.info.kind)
+                    }
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "dice.fill").symbolEffect(.bounce, value: spins)
+                        Text(finding ? "Finding a quote…" : "Show another now")
+                        Spacer()
+                        if finding { ProgressView() }
+                    }
+                    .appFont(16, .medium)
+                    .foregroundStyle(Palette.actionText)
+                    .padding(.horizontal, 16)
+                    .frame(minHeight: 48)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(finding)
+            }
+        }
+        .sensoryFeedback(.success, trigger: spins)
+        .task(id: setupID) {
+            // First time in random mode: look one up so the preview isn't a placeholder.
+            guard let setupID else { return }
+            await RandomQuote.refreshIfNeeded(setupID, every: every, now: .now)
+            RandomQuoteChanges.shared.revision += 1
+        }
+    }
+}
+
+extension EnvironmentValues {
+    /// The setup being edited, for editors that keep per-setup state outside the config.
+    @Entry var setupID: UUID? = nil
 }

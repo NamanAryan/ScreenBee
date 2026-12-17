@@ -1,3 +1,4 @@
+import AppIntents
 import Foundation
 
 /// Finds a random quote with its author: online first, then a small built-in set.
@@ -24,13 +25,13 @@ enum QuoteLibrary {
     ]
 
     /// A quote not already in `existing` (by text), and where it came from.
-    static func random(avoiding existing: [QuoteItem]) async -> (QuoteItem, Source) {
+    static func random(avoiding existing: [QuoteItem], maxLength: Int = 220) async -> (QuoteItem, Source) {
         let taken = Set(existing.map { normalized($0.text) })
         for fetch in [zenQuotes, dummyJSON] {
-            // A second try only when the first one repeats a quote we already have.
-            for _ in 0..<2 {
+            // More tries only when a quote repeats one we have or is too long to fit.
+            for _ in 0..<3 {
                 guard let q = try? await fetch() else { break }
-                if !taken.contains(normalized(q.text)) { return (q, .online) }
+                if !taken.contains(normalized(q.text)) && q.text.count <= maxLength { return (q, .online) }
             }
         }
         let fresh = builtIn.filter { !taken.contains(normalized($0.text)) }
@@ -105,5 +106,71 @@ enum QuoteLibrary {
 
     private static func normalized(_ s: String) -> String {
         s.lowercased().filter { $0.isLetter || $0.isNumber }
+    }
+}
+
+/// Random mode: the current quote for a setup, kept in the App Group so the widget and app agree.
+enum RandomQuote {
+    private struct Stored: Codable {
+        var text: String
+        var author: String
+        /// Start of the period this quote is for.
+        var period: Date
+    }
+
+    private static func key(_ id: UUID) -> String { "randomQuote.\(id.uuidString)" }
+
+    private static func load(_ id: UUID) -> Stored? {
+        AppGroup.defaults.data(forKey: key(id)).flatMap { try? JSONDecoder().decode(Stored.self, from: $0) }
+    }
+
+    private static func store(_ q: QuoteItem, period: Date, id: UUID) {
+        let s = Stored(text: q.text, author: q.author, period: period)
+        AppGroup.defaults.set(try? JSONEncoder().encode(s), forKey: key(id))
+    }
+
+    /// What the widget shows now. Before the first look-up, a built-in quote for this period.
+    static func current(_ id: UUID, every: QuoteConfig.Every, now: Date) -> QuoteItem {
+        if let s = load(id) { return QuoteItem(text: s.text, author: s.author) }
+        let period = Int(every.periodStart(now).timeIntervalSince1970)
+        let i = Int(Rotator.mix(Rotator.seed(id) ^ UInt64(bitPattern: Int64(period))) % UInt64(QuoteLibrary.builtIn.count))
+        return QuoteLibrary.builtIn[i]
+    }
+
+    /// Looks up a new quote once per period.
+    static func refreshIfNeeded(_ id: UUID, every: QuoteConfig.Every, now: Date) async {
+        let period = every.periodStart(now)
+        if let s = load(id), s.period == period { return }
+        await refresh(id, every: every, now: now)
+    }
+
+    /// Always looks up a new one (→ on the widget, "Show another" in the app).
+    static func refresh(_ id: UUID, every: QuoteConfig.Every, now: Date = .now) async {
+        let previous = load(id).map { [QuoteItem(text: $0.text, author: $0.author)] } ?? []
+        // Short enough for the small widget.
+        let (q, _) = await QuoteLibrary.random(avoiding: previous, maxLength: 90)
+        store(q, period: every.periodStart(now), id: id)
+    }
+}
+
+/// → on a random-quote widget: fetches a new quote right away.
+struct NewRandomQuoteIntent: AppIntent {
+    static let title: LocalizedStringResource = "New random quote"
+    static let isDiscoverable = false
+
+    @Parameter(title: "Setup")
+    var setupID: String
+
+    init() {}
+
+    init(setupID: UUID) {
+        self.setupID = setupID.uuidString
+    }
+
+    func perform() async throws -> some IntentResult {
+        guard let id = UUID(uuidString: setupID),
+              let setup = SetupStore.load().first(where: { $0.id == id }) else { return .result() }
+        await RandomQuote.refresh(id, every: QuotePlugin.config(of: setup).every)
+        return .result()
     }
 }
