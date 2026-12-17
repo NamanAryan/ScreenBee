@@ -297,6 +297,11 @@ extension SetupStyle.Typeface {
         }
     }
 
+    /// Hand-lettered fonts space curly apostrophes badly ("There’ s"), so they get straight ones.
+    func text(_ s: String) -> String {
+        isPlayful ? s.replacingOccurrences(of: "’", with: "'").replacingOccurrences(of: "‘", with: "'") : s
+    }
+
     /// Small words (labels, dates) in this face; `weight` only matters for Marker.
     func words(_ size: CGFloat, weight: CGFloat = 600) -> Font {
         self == .hand ? AppFonts.hand(size, weight: weight) : font(size)

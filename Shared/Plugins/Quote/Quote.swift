@@ -92,7 +92,8 @@ struct QuoteView: View {
     var body: some View {
         let quotes = config.nonEmpty.isEmpty ? [QuoteConfig.fallback] : config.nonEmpty
         let q = quotes[Rotator.index(count: quotes.count, rotation: config.rotation, setupID: ctx.setupID, now: ctx.now)]
-        let attribution = q.author.isEmpty ? ctx.name : "— \(q.author)"
+        // Hand-drawn already leads with a squiggle; Clean uses a dash instead.
+        let attribution = q.author.isEmpty || ctx.look.sketch ? (q.author.isEmpty ? ctx.name : q.author) : "— \(q.author)"
         let markSize: CGFloat = face == .serif ? 56 : 40
 
         VStack(alignment: .leading, spacing: 0) {
@@ -115,7 +116,7 @@ struct QuoteView: View {
                     NextButton(setupID: ctx.setupID, foreground: ctx.look.ink2, fill: ctx.look.ink.opacity(0.07), sketch: ctx.look.sketch, ink: ctx.look.ink)
                 }
             }
-            Text(q.text)
+            Text(face.text(q.text))
                 .font(face.font(textSize))
                 .tracking(-0.3)
                 .lineSpacing(textSize * 0.08)
@@ -128,7 +129,7 @@ struct QuoteView: View {
                 if ctx.look.sketch {
                     Squiggle().stroke(ctx.look.accent, style: StrokeStyle(lineWidth: 2.2, lineCap: .round)).frame(width: 18, height: 5)
                 }
-                Text(attribution)
+                Text(face.text(attribution))
                     .font(face.isPlayful ? face.words(ctx.family == .systemLarge ? 14 : 12, weight: 600)
                           : .system(size: ctx.family == .systemLarge ? 13 : 11, weight: .semibold))
                     .foregroundStyle(ctx.look.ink2)
