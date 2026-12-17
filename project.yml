@@ -1,11 +1,12 @@
 name: ScreenBee
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
 options:
-  bundleIdPrefix: com.namanaryan
   deploymentTarget:
     iOS: "18.0"
 settings:
   base:
-    DEVELOPMENT_TEAM: XZH6FF4GHU
     CODE_SIGN_STYLE: Automatic
     SWIFT_VERSION: "6.0"
     MARKETING_VERSION: "0.1"
@@ -17,7 +18,7 @@ targets:
     sources: [ScreenBee, Shared]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.namanaryan.screenbee
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).screenbee
         INFOPLIST_KEY_CFBundleDisplayName: ScreenBee
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
@@ -28,8 +29,9 @@ targets:
     info:
       path: ScreenBee/Info.plist
       properties:
+        SBAppGroup: group.$(BUNDLE_PREFIX).screenbee
         CFBundleURLTypes:
-          - CFBundleURLName: com.namanaryan.screenbee
+          - CFBundleURLName: $(BUNDLE_PREFIX).screenbee
             CFBundleURLSchemes: [screenbee]
     dependencies:
       - target: ScreenBeeWidgets
@@ -41,7 +43,7 @@ targets:
     sources: [ScreenBeeTests]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.namanaryan.screenbee.tests
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).screenbee.tests
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ScreenBee.app/ScreenBee"
         BUNDLE_LOADER: "$(TEST_HOST)"
@@ -53,7 +55,7 @@ targets:
     sources: [ScreenBeeWidgets, Shared]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.namanaryan.screenbee.widgets
+        PRODUCT_BUNDLE_IDENTIFIER: $(BUNDLE_PREFIX).screenbee.widgets
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: ScreenBee Widgets
         TARGETED_DEVICE_FAMILY: "1"
@@ -62,5 +64,6 @@ targets:
     info:
       path: ScreenBeeWidgets/Info.plist
       properties:
+        SBAppGroup: group.$(BUNDLE_PREFIX).screenbee
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension

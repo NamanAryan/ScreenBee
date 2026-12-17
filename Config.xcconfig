@@ -1,0 +1,9 @@
+// The one file to change to install ScreenBee on your own iPhone.
+
+// Make this unique to you, for example com.yourname (letters, numbers and dots only).
+// It sets the app's ID and its shared folder.
+BUNDLE_PREFIX = com.namanaryan
+
+// Your Apple team. Easiest: leave it as is and pick your team in Xcode
+// (Signing & Capabilities) for the ScreenBee and ScreenBeeWidgets targets.
+DEVELOPMENT_TEAM = XZH6FF4GHU

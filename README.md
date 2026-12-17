@@ -56,28 +56,32 @@ Make a widget setup in the app, then pick it from the widget's <b>Edit Widget</b
 
 <br clear="right">
 
-## Requirements
+## Install on your iPhone
 
-- iOS 18 or later
-- Xcode 16 or later
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
+You need a **Mac** and an **iPhone** with iOS 18 or later. It's free; you don't need a paid Apple developer account.
 
-## Build
+1. **Get Xcode** from the Mac App Store (free) and open it once.
+2. **Download ScreenBee**: on this page tap **Code › Download ZIP**, then unzip it.
+3. **Make it yours**: open `Config.xcconfig` in TextEdit and change `com.namanaryan` to something unique, such as `com.yourname`. Save.
+4. **Open** `ScreenBee.xcodeproj` (double-click it).
+5. **Sign in**: in Xcode choose **Xcode › Settings › Accounts › +** and add your Apple ID.
+6. **Pick your team**: click **ScreenBee** at the top of the left sidebar. Then, for both **ScreenBee** and **ScreenBeeWidgets** under *Targets*, open **Signing & Capabilities** and set **Team** to your name (Personal Team).
+7. **Plug in your iPhone**, unlock it and tap **Trust**. Choose your iPhone at the top of the Xcode window, then press **▶︎ Run**.
+8. **First time only**, on the iPhone:
+   - If asked, turn on **Settings › Privacy & Security › Developer Mode** and restart.
+   - Go to **Settings › General › VPN & Device Management**, tap your Apple ID and choose **Trust**.
+9. **Add a widget**: long-press the Home Screen, tap **Edit › Add Widget**, then search for **ScreenBee**.
 
-```bash
-git clone https://github.com/NamanAryan/ScreenBee.git
-cd ScreenBee
-xcodegen generate
-open ScreenBee.xcodeproj
-```
+> With a free Apple ID the app stops opening after **7 days**. Plug in and press ▶︎ Run again to renew it. Your widgets and events are kept.
 
-1. In **Signing & Capabilities**, choose your team for both the `ScreenBee` and `ScreenBeeWidgets` targets.
-2. If you use your own bundle ID, also change the App Group (`group.<your-prefix>.screenbee`) in both entitlements files and in `Shared/Core/AppGroup.swift`.
-3. Run on your iPhone, then long-press the Home Screen › **+** › **ScreenBee**.
+<details>
+<summary>Developer notes</summary>
 
-> With a free Apple ID, apps installed from Xcode stop opening after 7 days. Run it from Xcode again to renew.
+- The Xcode project is generated from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen). After changing `project.yml`, run `xcodegen generate`.
+- `BUNDLE_PREFIX` in `Config.xcconfig` sets the bundle IDs and the App Group in one place. You can also put your team ID in `DEVELOPMENT_TEAM` there instead of picking it in Xcode.
+- Tests: `xcodebuild test -project ScreenBee.xcodeproj -scheme ScreenBee -destination 'platform=iOS Simulator,name=iPhone 17e'`
 
-Tests: `xcodebuild test -project ScreenBee.xcodeproj -scheme ScreenBee -destination 'platform=iOS Simulator,name=iPhone 17e'`
+</details>
 
 ## Project layout
 

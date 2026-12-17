@@ -20,7 +20,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>com.namanaryan.screenbee</string>
+			<string>$(BUNDLE_PREFIX).screenbee</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>screenbee</string>
@@ -29,5 +29,7 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>SBAppGroup</key>
+	<string>group.$(BUNDLE_PREFIX).screenbee</string>
 </dict>
 </plist>
