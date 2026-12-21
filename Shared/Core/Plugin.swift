@@ -190,6 +190,9 @@ enum Plugins {
 
     static var infos: [PluginInfo] { all.map { $0.info } }
 
+    /// Kinds that only work on iPhone (Steps needs Health). Their setups still show on the Mac, e.g. after a backup.
+    static func iPhoneOnly(_ kind: String) -> Bool { Platform.isMac && kind == "steps" }
+
     static func plugin(for kind: String) -> (any WidgetPlugin.Type)? {
         all.first { $0.info.kind == kind }
     }
@@ -241,7 +244,7 @@ struct SetupContent: View {
                     family: family, now: now, look: look, showsBackground: showsBackground
                 ))
             } else {
-                Text("Update ScreenBee to show this widget")
+                Text(Plugins.iPhoneOnly(setup.kind) ? "iPhone only" : "Update ScreenBee to show this widget")
                     .font(.caption)
                     .multilineTextAlignment(.center)
                     .foregroundStyle(look.ink)

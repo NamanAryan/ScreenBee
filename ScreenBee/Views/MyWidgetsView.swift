@@ -116,7 +116,9 @@ struct MyWidgetsView: View {
 
     private func row(_ setup: Setup) -> some View {
         let plugin = Plugins.plugin(for: setup.kind)
-        let detail = [plugin?.info.title ?? setup.kind, plugin?.anySummary(setup)].compactMap { $0 }.joined(separator: " · ")
+        let detail = Plugins.iPhoneOnly(setup.kind)
+            ? "Steps · iPhone only"
+            : [plugin?.info.title ?? setup.kind, plugin?.anySummary(setup)].compactMap { $0 }.joined(separator: " · ")
         return HStack(spacing: 14) {
             WidgetPreview(setup: setup, scale: 56.0 / 158.0)
                 .accessibilityHidden(true)
@@ -178,15 +180,16 @@ private struct HoverDelete: ViewModifier {
                 if hovering {
                     Button(action: action) {
                         Image(systemName: "xmark")
-                            .font(.system(size: 10, weight: .heavy))
+                            .font(.system(size: 6.5, weight: .black))
                             .foregroundStyle(Palette.ink)
-                            .frame(width: 22, height: 22)
+                            .frame(width: 14, height: 14)
                             .background(Palette.surface, in: Circle())
-                            .overlay(Circle().stroke(Palette.ink, lineWidth: 1.6))
+                            .overlay(Circle().stroke(Palette.ink, lineWidth: 1.1))
+                            .padding(4)
                             .contentShape(Circle())
                     }
                     .buttonStyle(SquishStyle(scale: 0.85))
-                    .offset(x: -8, y: -8)
+                    .offset(x: -9, y: -9)
                     .help("Delete")
                     .accessibilityLabel("Delete")
                     .transition(.scale(scale: 0.6).combined(with: .opacity))
