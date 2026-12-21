@@ -26,6 +26,7 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_ENTITLEMENTS: ScreenBee/ScreenBee.entitlements
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "ScreenBee uses your rough location to show the weather where you are, only if you choose “Where I am”."
+        INFOPLIST_KEY_NSHealthShareUsageDescription: "ScreenBee reads your step count to show it in the Steps widget. It never writes to Health or sends your data anywhere."
         INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "ScreenBee shows events from the calendars you pick in its Calendar widget, and adds events you create to the calendar you choose. Your calendar accounts handle syncing; ScreenBee uploads nothing."
     info:
       path: ScreenBee/Info.plist
@@ -62,6 +63,7 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_ENTITLEMENTS: ScreenBeeWidgets/ScreenBeeWidgets.entitlements
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "ScreenBee uses your rough location to show the weather where you are, only if you choose “Where I am”."
+        INFOPLIST_KEY_NSHealthShareUsageDescription: "ScreenBee reads your step count to show it in the Steps widget. It never writes to Health or sends your data anywhere."
         INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "ScreenBee shows events from the calendars you pick in its Calendar widget. Your calendar accounts handle syncing; ScreenBee uploads nothing."
     info:
       path: ScreenBeeWidgets/Info.plist

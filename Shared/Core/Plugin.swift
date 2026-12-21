@@ -19,6 +19,8 @@ struct PluginInfo: Identifiable, Sendable {
     /// Previews in the app move on every minute.
     let ticks: Bool
     var id: String { kind }
+    /// Only Lock Screen sizes: iOS tints it, so there are no styles to pick.
+    var lockScreen: Bool { families.allSatisfy(\.isAccessory) }
 
     init(kind: String, title: String, blurb: String, detail: String, symbol: String,
          families: [WidgetFamily], defaultTheme: SetupStyle.Theme = .paper, fullBleed: Bool = false, photoBackground: Bool = true, ticks: Bool = false) {
@@ -178,7 +180,7 @@ enum DeepLink {
 enum Plugins {
     /// Register new widget types here.
     static var all: [any WidgetPlugin.Type] {
-        [CountdownPlugin.self, QuotePlugin.self, PhotoPlugin.self, CalendarPlugin.self, ClockPlugin.self, WeatherPlugin.self]
+        [CountdownPlugin.self, QuotePlugin.self, PhotoPlugin.self, CalendarPlugin.self, ClockPlugin.self, WeatherPlugin.self, StepsPlugin.self]
     }
 
     static var infos: [PluginInfo] { all.map { $0.info } }
@@ -213,9 +215,21 @@ struct SetupContent: View {
     }
 
     var body: some View {
+        if family.isAccessory {
+            // Lock Screen: iOS draws the background and the tint.
+            Plugins.plugin(for: setup.kind)?.anyContent(setup, ctx: RenderContext(
+                setupID: setup.id, name: setup.name, createdAt: setup.createdAt,
+                family: family, now: now, look: Self.look(for: setup), showsBackground: false
+            ))
+        } else {
+            homeScreen
+        }
+    }
+
+    private var homeScreen: some View {
         let look = Self.look(for: setup, showsBackground: showsBackground)
         let fullBleed = Plugins.plugin(for: setup.kind)?.info.fullBleed ?? false
-        Group {
+        return Group {
             if let plugin = Plugins.plugin(for: setup.kind) {
                 plugin.anyContent(setup, ctx: RenderContext(
                     setupID: setup.id, name: setup.name, createdAt: setup.createdAt,
@@ -259,15 +273,23 @@ extension WidgetFamily {
         switch self {
         case .systemMedium: CGSize(width: 338, height: 158)
         case .systemLarge: CGSize(width: 338, height: 354)
+        case .accessoryCircular: CGSize(width: 72, height: 72)
+        case .accessoryRectangular: CGSize(width: 172, height: 76)
+        case .accessoryInline: CGSize(width: 234, height: 26)
         default: CGSize(width: 158, height: 158)
         }
     }
+
+    var isAccessory: Bool { [.accessoryCircular, .accessoryRectangular, .accessoryInline].contains(self) }
 
     var label: String {
         switch self {
         case .systemSmall: "Small"
         case .systemMedium: "Medium"
         case .systemLarge: "Large"
+        case .accessoryCircular: "Circle"
+        case .accessoryRectangular: "Rectangle"
+        case .accessoryInline: "Inline"
         default: "Other"
         }
     }

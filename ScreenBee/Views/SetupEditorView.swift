@@ -39,7 +39,10 @@ struct SetupEditorView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 22) {
                     PreviewStage(setup: setup, families: info?.families ?? [.systemSmall], family: $family)
-                    SketchSegmented(options: Tab.allCases, selection: $tab, label: \.label, font: AppFonts.hand(17, weight: 650))
+                    // Lock Screen widgets have no styles: iOS tints them.
+                    if info?.lockScreen != true {
+                        SketchSegmented(options: Tab.allCases, selection: $tab, label: \.label, font: AppFonts.hand(17, weight: 650))
+                    }
                     Group {
                         switch tab {
                         case .content: contentTab
@@ -74,8 +77,12 @@ struct SetupEditorView: View {
         .sensoryFeedback(.success, trigger: saved)
         .onAppear {
             if original == nil { original = setup }
+            if let first = info?.families.first, !(info?.families.contains(family) ?? true) { family = first }
             #if DEBUG
             if let t = UserDefaults.standard.string(forKey: "sbEditorTab").flatMap(Tab.init(rawValue:)) { tab = t }
+            // `-sbFamily 2` opens the preview on the widget's third size.
+            let i = UserDefaults.standard.integer(forKey: "sbFamily")
+            if let f = info?.families, f.indices.contains(i), i > 0 { family = f[i] }
             #endif
         }
         .confirmationDialog("Discard your changes?", isPresented: $confirmDiscard, titleVisibility: .visible) {
@@ -178,6 +185,8 @@ private struct PreviewStage: View {
         switch family {
         case .systemMedium: 0.86
         case .systemLarge: 0.62
+        case .accessoryCircular: 1.6
+        case .accessoryRectangular: 1.3
         default: 1
         }
     }
@@ -191,7 +200,7 @@ private struct PreviewStage: View {
                 .accessibilityLabel("\(family.label) preview")
             if families.count > 1 {
                 SketchSegmented(options: families, selection: $family, label: { $0.label }, font: AppFonts.hand(14, weight: 650))
-                    .frame(width: 230)
+                    .frame(width: families.contains(where: \.isAccessory) ? 300 : 230)
             }
         }
         .frame(maxWidth: .infinity)

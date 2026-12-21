@@ -88,6 +88,14 @@ struct SetupWidgetView: View {
     var body: some View {
         let look = SetupContent.look(for: entry.setup)
         Group {
+            if family.isAccessory && entry.state != .ready {
+                // Too small for the bee: a hint to open ScreenBee.
+                ViewThatFits {
+                    Label(entry.state == .needsSetup ? "Set up in ScreenBee" : "Edit Widget", systemImage: "plus")
+                    Image(systemName: "plus")
+                }
+                .font(.system(size: 13, weight: .semibold))
+            } else {
             switch entry.state {
             case .ready:
                 SetupContent(setup: entry.setup, family: family, now: entry.date)
@@ -97,8 +105,9 @@ struct SetupWidgetView: View {
             case .chooseSetup:
                 message(look, "Choose a setup", "Long-press › Edit Widget")
             }
+            }
         }
-        .containerBackground(for: .widget) { look.background }
+        .containerBackground(for: .widget) { if family.isAccessory { Color.clear } else { look.background } }
         .widgetURL(link)
     }
 

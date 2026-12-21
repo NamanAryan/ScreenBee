@@ -18,6 +18,8 @@
 		114C8910661845C918F89CCB /* PatrickHand-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3F8B2EDE98D1B701A9A63607 /* PatrickHand-Regular.ttf */; };
 		1861C8FADF30D9738180281B /* CalendarData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51A35BCA03A056A2D653137F /* CalendarData.swift */; };
 		18FB6BF8957BC1FCD5528FFA /* OFL-JetBrainsMono.txt in Resources */ = {isa = PBXBuildFile; fileRef = C5915A259FDDFB2331B05210 /* OFL-JetBrainsMono.txt */; };
+		19B55F9EDE4D9EC72B1278F3 /* .Plugin.swift.swp in Resources */ = {isa = PBXBuildFile; fileRef = 687ECB3F66BC53BB607A1581 /* .Plugin.swift.swp */; };
+		1C540895E0E29763220C053F /* StepsData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 051C90161A2E06659B68C265 /* StepsData.swift */; };
 		1CB93C864D6B49F771E764FF /* Rotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8209E38431C0B6ECAC406C /* Rotation.swift */; };
 		1DC6EF24BF2DB16EB3C9BCE2 /* OFL-caveat.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9ACE81A69EAF4FC0C02BFCD1 /* OFL-caveat.txt */; };
 		254AB044120AF8CB8DEBCA47 /* Nunito.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F676162EE3E1F64B77083C72 /* Nunito.ttf */; };
@@ -25,6 +27,7 @@
 		27D6D78F00E189C972BD87CE /* OFL-caveat.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9ACE81A69EAF4FC0C02BFCD1 /* OFL-caveat.txt */; };
 		29FD1E697258917D782CD5A0 /* WeatherData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82FA5BC46FE6B1FDB9050B84 /* WeatherData.swift */; };
 		2A30050B80FE5BA3C253C03F /* Gaegu-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2D660B1B6A37C69218E39A08 /* Gaegu-Bold.ttf */; };
+		2AA65555A8FA9B8B00AED70A /* Steps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287975499ED57F00895BF1BB /* Steps.swift */; };
 		2D3DDFC447197D3BBCBC63B6 /* Quote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 351FD34DDBA980B6AE4C6FF6 /* Quote.swift */; };
 		2DFEBB7BF7D0E5CA308404F4 /* Countdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1952025F7BF5A6F9BF90689B /* Countdown.swift */; };
 		3122BE328987C934D6F0E10F /* ShantellSans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2DE31A4961D74156BBE97C13 /* ShantellSans.ttf */; };
@@ -51,6 +54,7 @@
 		6AE72F30A8992C4B4606F9C5 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FB13106B29C9899C93393AC /* Library.swift */; };
 		6EED7C82AEA5BCD8C18363F5 /* Caveat.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1CDE7893F79AC1623D847732 /* Caveat.ttf */; };
 		73A33CF74ED2BB4032A7F3E6 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 941C41AFD6E25884DA65A03E /* AppGroup.swift */; };
+		75CBA975E292002D695001C8 /* Steps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287975499ED57F00895BF1BB /* Steps.swift */; };
 		763C049B9AA80ECB795C6EBF /* FormKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436A0D00544A6C0ED56FE40C /* FormKit.swift */; };
 		7926FF9831AE14B6561E90A4 /* Quote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 351FD34DDBA980B6AE4C6FF6 /* Quote.swift */; };
 		79966C9C1F2E7D3D87A13E53 /* SetupProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C62646208C1FD0B7F96B8A8 /* SetupProvider.swift */; };
@@ -78,11 +82,13 @@
 		AD744512355422E9EFABFB33 /* Nunito.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F676162EE3E1F64B77083C72 /* Nunito.ttf */; };
 		B12662E4699A5E02660F7F73 /* OFL-Nunito.txt in Resources */ = {isa = PBXBuildFile; fileRef = C2DAFC74A864519596F85574 /* OFL-Nunito.txt */; };
 		B3F0B98D7E7A983B65F20466 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A47F12F897A5D23CEE95981 /* Assets.xcassets */; };
+		B4469DB140195440ACB92192 /* StepsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0DC0AC30BE0C63157108E19 /* StepsWidget.swift */; };
 		B55A12AA56DF38F92327454C /* Countdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1952025F7BF5A6F9BF90689B /* Countdown.swift */; };
 		BD4C376AAC58D4F02EEB7C8E /* ScreenBeeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AE1011C38642155B5007F8FE /* ScreenBeeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		BEA81FBB24086BA83EE5CC0D /* PhotoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B816A5B66C241F83412E1253 /* PhotoStore.swift */; };
 		BED46CEE2D574BE9B178765F /* ClockModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE7D8E8156AC5F99AE35837 /* ClockModels.swift */; };
 		BF4F25B3EF777BB242961FDF /* Plugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77DA5225CC8445E4956DF6A2 /* Plugin.swift */; };
+		BFE0E14FAC51FD64842D3BD7 /* StepsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39F52C75AE02F8803C2009FE /* StepsTests.swift */; };
 		C23BF32FF6F101D8B0875839 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB1879713EECFB1C06AC4E8 /* SettingsView.swift */; };
 		C37F106F22BF7B829823C970 /* CalendarLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5DD13FC2D915503C0CD6EF5 /* CalendarLayout.swift */; };
 		C4ED588294FF25EFF4A51581 /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = AACDB69E6120C761A5ED0921 /* Weather.swift */; };
@@ -110,6 +116,8 @@
 		F678DD5DB374A78280AE861A /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D6D23ABD4B3308E17A08709 /* GalleryView.swift */; };
 		F6825DEA1B4DF5C7CD83B8C0 /* FormKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436A0D00544A6C0ED56FE40C /* FormKit.swift */; };
 		F7704C9CBFC9A989953F4AEA /* PhotoWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD7D3E49F7E05FFCB3CF6EBD /* PhotoWidget.swift */; };
+		F89FFDAAC49B981A4064F1FA /* StepsData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 051C90161A2E06659B68C265 /* StepsData.swift */; };
+		FCEFBEBD9790B7CF04249A25 /* .Plugin.swift.swp in Resources */ = {isa = PBXBuildFile; fileRef = 687ECB3F66BC53BB607A1581 /* .Plugin.swift.swp */; };
 		FDF7DDF0A76F83E60DFD5D59 /* ClockDial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F45B51D40FCE81352C98C51 /* ClockDial.swift */; };
 /* End PBXBuildFile section */
 
@@ -147,6 +155,7 @@
 /* Begin PBXFileReference section */
 		0240D8F437BBE609C48AFB8C /* ScreenBee.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ScreenBee.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0326A2BCC592CF18138565B1 /* OFL-patrickhand.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-patrickhand.txt"; sourceTree = "<group>"; };
+		051C90161A2E06659B68C265 /* StepsData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepsData.swift; sourceTree = "<group>"; };
 		081D766D9B33402AEB5A19E3 /* JetBrainsMono-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "JetBrainsMono-SemiBold.ttf"; sourceTree = "<group>"; };
 		149F572EB5F2FDE74708ACCB /* WeatherWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherWidget.swift; sourceTree = "<group>"; };
 		150ABF16FF9D05A25E802E4A /* SetupEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupEditorView.swift; sourceTree = "<group>"; };
@@ -156,6 +165,7 @@
 		1CDE7893F79AC1623D847732 /* Caveat.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Caveat.ttf; sourceTree = "<group>"; };
 		1CFFBFB703620E1C5268CFF7 /* CalendarScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarScreen.swift; sourceTree = "<group>"; };
 		205B85EAD072ACFF6F27554C /* Sketch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sketch.swift; sourceTree = "<group>"; };
+		287975499ED57F00895BF1BB /* Steps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Steps.swift; sourceTree = "<group>"; };
 		2914C7CE6BD097549CFB2D47 /* CalendarWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidget.swift; sourceTree = "<group>"; };
 		29765CD2CD348B58AA43425E /* Backup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backup.swift; sourceTree = "<group>"; };
 		2D660B1B6A37C69218E39A08 /* Gaegu-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Gaegu-Bold.ttf"; sourceTree = "<group>"; };
@@ -163,6 +173,7 @@
 		2F45B51D40FCE81352C98C51 /* ClockDial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockDial.swift; sourceTree = "<group>"; };
 		3510D7357E2271A82F94E516 /* ScreenBee.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ScreenBee.entitlements; sourceTree = "<group>"; };
 		351FD34DDBA980B6AE4C6FF6 /* Quote.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Quote.swift; sourceTree = "<group>"; };
+		39F52C75AE02F8803C2009FE /* StepsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepsTests.swift; sourceTree = "<group>"; };
 		3A47F12F897A5D23CEE95981 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		3A9DB78EE864A1D4DF728975 /* SetupStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupStore.swift; sourceTree = "<group>"; };
 		3B65DB1FD7A95F5734B30E39 /* RandomQuoteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RandomQuoteTests.swift; sourceTree = "<group>"; };
@@ -179,6 +190,7 @@
 		5194476E4F5B2C2E0F0B22BF /* OFL-ShantellSans.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-ShantellSans.txt"; sourceTree = "<group>"; };
 		51A35BCA03A056A2D653137F /* CalendarData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarData.swift; sourceTree = "<group>"; };
 		5CE7D8E8156AC5F99AE35837 /* ClockModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockModels.swift; sourceTree = "<group>"; };
+		687ECB3F66BC53BB607A1581 /* .Plugin.swift.swp */ = {isa = PBXFileReference; path = .Plugin.swift.swp; sourceTree = "<group>"; };
 		6B8AFAB067984E42129A2317 /* QuoteLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteLibrary.swift; sourceTree = "<group>"; };
 		6FB13106B29C9899C93393AC /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
 		755860442AA76ED1E5FC779C /* CalendarLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarLayoutTests.swift; sourceTree = "<group>"; };
@@ -195,6 +207,7 @@
 		AACDB69E6120C761A5ED0921 /* Weather.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Weather.swift; sourceTree = "<group>"; };
 		ACEC8A2DBBDD1F77EACF1677 /* bee.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = bee.png; sourceTree = "<group>"; };
 		AE1011C38642155B5007F8FE /* ScreenBeeWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ScreenBeeWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B0DC0AC30BE0C63157108E19 /* StepsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepsWidget.swift; sourceTree = "<group>"; };
 		B44BC450526B1CD9C7CA308B /* ScreenBeeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenBeeApp.swift; sourceTree = "<group>"; };
 		B65B4ACFD113C24D1199970A /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		B816A5B66C241F83412E1253 /* PhotoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoStore.swift; sourceTree = "<group>"; };
@@ -259,6 +272,7 @@
 		59C3F8A92F18ABAC107C5403 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				687ECB3F66BC53BB607A1581 /* .Plugin.swift.swp */,
 				941C41AFD6E25884DA65A03E /* AppGroup.swift */,
 				436A0D00544A6C0ED56FE40C /* FormKit.swift */,
 				B86F55E307EE0C165FB90A85 /* Palette.swift */,
@@ -299,9 +313,19 @@
 				A80A8E5D74762383CB149D24 /* Countdown */,
 				CD8662B2BBFCEC1FDA5AFBDC /* Photos */,
 				755A2A9E9CB19968820E0CB9 /* Quote */,
+				7FD324AF62651C4BFF5C8E7E /* Steps */,
 				ED10D45A777D362682564059 /* Weather */,
 			);
 			path = Plugins;
+			sourceTree = "<group>";
+		};
+		7FD324AF62651C4BFF5C8E7E /* Steps */ = {
+			isa = PBXGroup;
+			children = (
+				287975499ED57F00895BF1BB /* Steps.swift */,
+				051C90161A2E06659B68C265 /* StepsData.swift */,
+			);
+			path = Steps;
 			sourceTree = "<group>";
 		};
 		8822DF4F9789F00DA0112FA9 /* Plugins */ = {
@@ -312,6 +336,7 @@
 				8352B25C4F27A7F9A1F42D6F /* CountdownWidget.swift */,
 				BD7D3E49F7E05FFCB3CF6EBD /* PhotoWidget.swift */,
 				92BE27D8003C38B82722F393 /* QuoteWidget.swift */,
+				B0DC0AC30BE0C63157108E19 /* StepsWidget.swift */,
 				149F572EB5F2FDE74708ACCB /* WeatherWidget.swift */,
 			);
 			path = Plugins;
@@ -404,6 +429,7 @@
 				755860442AA76ED1E5FC779C /* CalendarLayoutTests.swift */,
 				CE224C7F632532C07C960C83 /* ClockTests.swift */,
 				3B65DB1FD7A95F5734B30E39 /* RandomQuoteTests.swift */,
+				39F52C75AE02F8803C2009FE /* StepsTests.swift */,
 				C96916C3C1ABB57DBD612D16 /* WeatherTests.swift */,
 			);
 			path = ScreenBeeTests;
@@ -559,6 +585,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				19B55F9EDE4D9EC72B1278F3 /* .Plugin.swift.swp in Resources */,
 				B3F0B98D7E7A983B65F20466 /* Assets.xcassets in Resources */,
 				6EED7C82AEA5BCD8C18363F5 /* Caveat.ttf in Resources */,
 				9BD2C2A12FA1021D70448B16 /* Gaegu-Bold.ttf in Resources */,
@@ -583,6 +610,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FCEFBEBD9790B7CF04249A25 /* .Plugin.swift.swp in Resources */,
 				9596A0FE6A5B78D007D9E8C0 /* Caveat.ttf in Resources */,
 				2A30050B80FE5BA3C253C03F /* Gaegu-Bold.ttf in Resources */,
 				3E3A08B06B6AC02C850D9F8F /* InstrumentSerif-Regular.ttf in Resources */,
@@ -640,6 +668,8 @@
 				630F12341CA1915823D3E4AE /* SetupEditorView.swift in Sources */,
 				0514E8D9741BBD1E3CA72F61 /* SetupStore.swift in Sources */,
 				9B3FFF00C930C9D84AA05E84 /* Sketch.swift in Sources */,
+				2AA65555A8FA9B8B00AED70A /* Steps.swift in Sources */,
+				F89FFDAAC49B981A4064F1FA /* StepsData.swift in Sources */,
 				C4ED588294FF25EFF4A51581 /* Weather.swift in Sources */,
 				D53F7CACB915F4A5661D98C6 /* WeatherArt.swift in Sources */,
 				29FD1E697258917D782CD5A0 /* WeatherData.swift in Sources */,
@@ -654,6 +684,7 @@
 				E3574D84CC7A9D5103E11C41 /* CalendarLayoutTests.swift in Sources */,
 				5DC354CBDA4AE9D365E52E91 /* ClockTests.swift in Sources */,
 				E8208764FEFCCB21F264860D /* RandomQuoteTests.swift in Sources */,
+				BFE0E14FAC51FD64842D3BD7 /* StepsTests.swift in Sources */,
 				655761B53984DAB85DE4023B /* WeatherTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -689,6 +720,9 @@
 				79966C9C1F2E7D3D87A13E53 /* SetupProvider.swift in Sources */,
 				DE0DD068A378392774FF9647 /* SetupStore.swift in Sources */,
 				F04558C141E2C740C18450BA /* Sketch.swift in Sources */,
+				75CBA975E292002D695001C8 /* Steps.swift in Sources */,
+				1C540895E0E29763220C053F /* StepsData.swift in Sources */,
+				B4469DB140195440ACB92192 /* StepsWidget.swift in Sources */,
 				559937F121F3A082CB33A48A /* Weather.swift in Sources */,
 				9E6A15E4344ED152B387D38F /* WeatherArt.swift in Sources */,
 				4A5DAFD2E2744EC8CA006F9F /* WeatherData.swift in Sources */,
@@ -720,6 +754,7 @@
 				INFOPLIST_FILE = ScreenBeeWidgets/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "ScreenBee Widgets";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "ScreenBee shows events from the calendars you pick in its Calendar widget. Your calendar accounts handle syncing; ScreenBee uploads nothing.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "ScreenBee reads your step count to show it in the Steps widget. It never writes to Health or sends your data anywhere.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "ScreenBee uses your rough location to show the weather where you are, only if you choose “Where I am”.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -800,6 +835,7 @@
 				INFOPLIST_FILE = ScreenBeeWidgets/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "ScreenBee Widgets";
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "ScreenBee shows events from the calendars you pick in its Calendar widget. Your calendar accounts handle syncing; ScreenBee uploads nothing.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "ScreenBee reads your step count to show it in the Steps widget. It never writes to Health or sends your data anywhere.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "ScreenBee uses your rough location to show the weather where you are, only if you choose “Where I am”.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -906,6 +942,7 @@
 				INFOPLIST_FILE = ScreenBee/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = ScreenBee;
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "ScreenBee shows events from the calendars you pick in its Calendar widget, and adds events you create to the calendar you choose. Your calendar accounts handle syncing; ScreenBee uploads nothing.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "ScreenBee reads your step count to show it in the Steps widget. It never writes to Health or sends your data anywhere.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "ScreenBee uses your rough location to show the weather where you are, only if you choose “Where I am”.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -945,6 +982,7 @@
 				INFOPLIST_FILE = ScreenBee/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = ScreenBee;
 				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "ScreenBee shows events from the calendars you pick in its Calendar widget, and adds events you create to the calendar you choose. Your calendar accounts handle syncing; ScreenBee uploads nothing.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "ScreenBee reads your step count to show it in the Steps widget. It never writes to Health or sends your data anywhere.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "ScreenBee uses your rough location to show the weather where you are, only if you choose “Where I am”.";
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (

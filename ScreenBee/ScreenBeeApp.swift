@@ -1,10 +1,12 @@
 import SwiftUI
+import WidgetKit
 
 @main
 struct ScreenBeeApp: App {
     @State private var library = Library()
     @State private var state = AppState()
     @State private var calendar = CalendarModel()
+    @Environment(\.scenePhase) private var phase
 
     init() { _ = AppFonts.registered }
 
@@ -15,6 +17,15 @@ struct ScreenBeeApp: App {
                 .environment(state)
                 .environment(calendar)
                 .onAppear { LocalAlerts.schedule(calendar.local) }
+        }
+        .onChange(of: phase) { _, new in
+            // Opening the app is a sure moment Health is unlocked: hand the Steps widget a fresh count.
+            guard new == .active, library.setups.contains(where: { $0.kind == StepsPlugin.info.kind }) else { return }
+            Task {
+                await StepsStore.refresh()
+                StepsChanges.shared.bump()
+                WidgetCenter.shared.reloadTimelines(ofKind: StepsPlugin.info.kind)
+            }
         }
     }
 }
