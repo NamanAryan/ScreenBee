@@ -46,17 +46,34 @@ Works on **iPhone with iOS 18+** and **Mac with macOS 15+**.
 
 ### 1. Get the code
 
+Pick one:
+
+<table>
+<tr><th>With Git</th><th>Without Git</th></tr>
+<tr><td valign="top">
+
+In **Terminal**:
+
 ```sh
 git clone https://github.com/NamanAryan/ScreenBee.git
 cd ScreenBee
 open -e Config.xcconfig
 ```
 
-In `Config.xcconfig`, change `com.namanaryan` to your own, like `com.yourname`, and save.
+</td><td valign="top">
+
+1. On this page, click **Code › Download ZIP**.
+2. Double-click the ZIP in Downloads to unzip it.
+3. In the **ScreenBee** folder, open `Config.xcconfig` with TextEdit.
+
+</td></tr>
+</table>
+
+Then in `Config.xcconfig`, change `com.namanaryan` to your own, like `com.yourname`, and save.
 
 ### 2. Sign in
 
-1. Open the project: `open ScreenBee.xcodeproj`
+1. Double-click `ScreenBee.xcodeproj` in the ScreenBee folder to open it in Xcode.
 2. In Xcode, go to **Settings › Accounts**, press **+** and add your Apple ID.
 3. Click **ScreenBee** at the top of the left sidebar. Under **Signing & Capabilities**, set **Team** to your name for these targets:
    - iPhone: `ScreenBee` and `ScreenBeeWidgets`
@@ -81,11 +98,10 @@ The free signing lasts 7 days. After that, plug in and press **▶︎** again. Y
 
 ### Update
 
-```sh
-git pull --autostash
-```
+- **With Git:** in the ScreenBee folder run `git pull --autostash`, then press **▶︎** again.
+- **Without Git:** download the ZIP again, redo steps 1 and 2 in the new folder, then press **▶︎**.
 
-Then press **▶︎** again. Your setups stay.
+Your setups stay either way.
 
 ## Privacy
 
