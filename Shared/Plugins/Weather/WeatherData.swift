@@ -38,7 +38,7 @@ enum TemperatureUnit: String, Codable, CaseIterable, Identifiable, Sendable {
     var id: String { rawValue }
     var label: String {
         switch self {
-        case .phone: "Like iPhone"
+        case .phone: "Like \(Platform.device)"
         case .celsius: "°C"
         case .fahrenheit: "°F"
         }
@@ -289,7 +289,11 @@ final class Whereabouts: NSObject, @preconcurrency CLLocationManagerDelegate {
     private var answered: CheckedContinuation<Void, Never>?
 
     static var status: CLAuthorizationStatus { CLLocationManager().authorizationStatus }
+    #if os(macOS)
+    static var isAllowed: Bool { status == .authorizedAlways }
+    #else
     static var isAllowed: Bool { [.authorizedAlways, .authorizedWhenInUse].contains(status) }
+    #endif
 
     override private init() {
         super.init()

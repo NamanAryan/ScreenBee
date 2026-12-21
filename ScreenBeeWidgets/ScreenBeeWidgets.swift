@@ -11,6 +11,8 @@ struct ScreenBeeWidgets: WidgetBundle {
         CalendarWidget()
         ClockWidget()
         WeatherWidget()
+        #if os(iOS)
         StepsWidget()
+        #endif
     }
 }

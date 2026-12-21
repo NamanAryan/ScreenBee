@@ -33,11 +33,11 @@ struct SettingsView: View {
                             .opacity(library.setups.isEmpty ? 0.45 : 1)
                             FormButtonRow(title: "Import backup", systemImage: "square.and.arrow.down") { showImporter = true }
                         }
-                        FormSection("On this iPhone") {
+                        FormSection("On this \(Platform.device)") {
                             FormRow("Setups") { Text("\(library.setups.count)") }
                             FormRow("Photos") { Text("\(library.photoCount)") }
                         }
-                        FormSection("About", footer: "Your widgets and photos stay on this iPhone. ScreenBee has no account. “Get a random quote” looks one up online, and sends nothing about you. Weather looks up the place you pick, or roughly where you are if you choose that, and sends nothing else.") {
+                        FormSection("About", footer: "Your widgets and photos stay on this \(Platform.device). ScreenBee has no account. “Get a random quote” looks one up online, and sends nothing about you. Weather looks up the place you pick, or roughly where you are if you choose that, and sends nothing else.") {
                             FormRow("Version") { Text(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "–") }
                             Text("Weather by [Open-Meteo.com](https://open-meteo.com), CC BY 4.0. Random quotes from ZenQuotes.io. Sample flower photo by Vultilion, CC BY 2.0, via scikit-learn sample images. Shantell Sans, Gaegu, Caveat, Patrick Hand, Instrument Serif, Nunito and JetBrains Mono fonts under the SIL Open Font License 1.1.")
                                 .appFont(13)
@@ -50,10 +50,11 @@ struct SettingsView: View {
                     .padding(.top, 24)
                     .padding(.bottom, 28)
                 }
+                .readableWidth()
             }
             .clearsTabBar()
             .background(Palette.canvas)
-            .toolbar(.hidden, for: .navigationBar)
+            .hidesSystemBar()
             .fileImporter(isPresented: $showImporter, allowedContentTypes: [.json]) { result in
                 do {
                     pending = try Backup.read(result.get())
@@ -83,14 +84,14 @@ struct SettingsView: View {
         FormSection("Calendar", footer: calendarFooter) {
             switch calendar.status {
             case .fullAccess:
-                FormRow("iPhone calendars") { Label("Connected", systemImage: "checkmark.circle.fill").foregroundStyle(.green) }
+                FormRow("\(Platform.device) calendars") { Label("Connected", systemImage: "checkmark.circle.fill").foregroundStyle(.green) }
             case .notDetermined:
-                FormButtonRow(title: "Connect iPhone calendars", systemImage: "calendar.badge.plus") {
+                FormButtonRow(title: "Connect \(Platform.device) calendars", systemImage: "calendar.badge.plus") {
                     Task { await calendar.connect() }
                 }
             default:
                 FormButtonRow(title: "Allow calendar access in Settings", systemImage: "gear") {
-                    if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) }
+                    if let u = Platform.settingsURL { openURL(u) }
                 }
             }
             FormRow("Save new events to") {
@@ -100,7 +101,7 @@ struct SettingsView: View {
     }
 
     private var calendarFooter: String {
-        let base = "“Only in ScreenBee” events stay on this iPhone and need no access. Events in iPhone calendars sync through their own accounts (iCloud, Google…); ScreenBee uploads nothing. Each Calendar widget picks which calendars it shows."
+        let base = "“Only in ScreenBee” events stay on this \(Platform.device) and need no access. Events in \(Platform.device) calendars sync through their own accounts (iCloud, Google…); ScreenBee uploads nothing. Each Calendar widget picks which calendars it shows."
         return calendar.status == .denied || calendar.status == .restricted
             ? "Calendar access is off, so only ScreenBee events show. " + base : base
     }

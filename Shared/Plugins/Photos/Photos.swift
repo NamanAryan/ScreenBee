@@ -128,9 +128,9 @@ struct PhotoView: View {
                 ZStack {
                     if !config.fill {
                         // Fit: blurred copy behind instead of empty bars.
-                        Image(uiImage: image).resizable().scaledToFill().blur(radius: 18).opacity(0.7)
+                        Image(platformImage: image).resizable().scaledToFill().blur(radius: 18).opacity(0.7)
                     }
-                    Image(uiImage: image)
+                    Image(platformImage: image)
                         .resizable()
                         .widgetAccentedRenderingMode(.fullColor)
                         .aspectRatio(contentMode: config.fill ? .fill : .fit)
@@ -239,13 +239,13 @@ struct AddPhotosLabel: View {
 
 struct PhotoThumb: View {
     let name: String
-    @State private var image: UIImage?
+    @State private var image: PlatformImage?
 
     var body: some View {
         Palette.bed
             .aspectRatio(1, contentMode: .fit)
             .overlay {
-                if let image { Image(uiImage: image).resizable().scaledToFill() }
+                if let image { Image(platformImage: image).resizable().scaledToFill() }
             }
             .clipShape(.rect(cornerRadius: 8, style: .continuous))
             .task { image = PhotoStore.load(name, maxPixel: 200) }

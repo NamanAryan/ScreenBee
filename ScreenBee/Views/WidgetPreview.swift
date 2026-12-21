@@ -55,6 +55,7 @@ struct WidgetPreview: View {
     }
 }
 
+#if os(iOS)
 /// Gallery and My Widgets card for a Lock Screen widget: a tiny Lock Screen with the widget under the time.
 struct LockScreenCard: View {
     static let wallpaper = LinearGradient(colors: [RGB(hex: "#3B3550").color, RGB(hex: "#1C1A26").color], startPoint: .top, endPoint: .bottom)
@@ -85,3 +86,12 @@ struct LockScreenCard: View {
         .environment(\.dynamicTypeSize, .large)
     }
 }
+#else
+/// No Lock Screen widgets on the Mac.
+struct LockScreenCard: View {
+    static let wallpaper = Color.black
+    let setup: Setup
+    let now: Date
+    var body: some View { EmptyView() }
+}
+#endif

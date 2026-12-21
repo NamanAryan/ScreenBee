@@ -12,7 +12,7 @@ final class CalendarModel {
         case noAccess, readOnly, missing, failed(String)
         var errorDescription: String? {
             switch self {
-            case .noAccess: "ScreenBee can’t reach your iPhone calendars. Check Settings › Apps › ScreenBee › Calendars."
+            case .noAccess: "ScreenBee can’t reach your \(Platform.device) calendars. Check \(Platform.calendarSettings)."
             case .readOnly: "This calendar can’t be edited."
             case .missing: "This event was changed or deleted somewhere else."
             case .failed(let m): m

@@ -29,7 +29,7 @@ enum SetupStore {
 
     /// `ok == false` means a file exists but couldn't be read (it's copied aside if asked).
     static func loadResult(backupOnError: Bool) -> (setups: [Setup], ok: Bool) {
-        guard FileManager.default.fileExists(atPath: fileURL.path()) else { return ([], true) }
+        guard FileManager.default.fileExists(atPath: fileURL.path(percentEncoded: false)) else { return ([], true) }
         do {
             let data = try Data(contentsOf: fileURL)
             return (try JSONDecoder().decode(ReadFormat.self, from: data).setups.values, true)

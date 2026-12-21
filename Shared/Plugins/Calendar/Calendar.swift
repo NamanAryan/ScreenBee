@@ -379,13 +379,13 @@ struct CalendarEditor: View {
 
     var body: some View {
         Group {
-            FormSection("Show events from", footer: "ScreenBee events stay on this iPhone and work without calendar access.") {
+            FormSection("Show events from", footer: "ScreenBee events stay on this \(Platform.device) and work without calendar access.") {
                 FormToggleRow("ScreenBee events", isOn: $config.showLocal)
                 switch status {
                 case .fullAccess:
                     EmptyView()
                 case .notDetermined:
-                    FormButtonRow(title: "Connect iPhone calendars", systemImage: "calendar.badge.plus") {
+                    FormButtonRow(title: "Connect \(Platform.device) calendars", systemImage: "calendar.badge.plus") {
                         Task {
                             _ = await CalendarData.requestAccess()
                             refresh()
@@ -393,10 +393,10 @@ struct CalendarEditor: View {
                     }
                 default:
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("ScreenBee can’t see your iPhone calendars. Turn on Full Access in Settings › Apps › ScreenBee › Calendars.")
+                        Text("ScreenBee can’t see your \(Platform.device) calendars. Turn on Full Access in \(Platform.calendarSettings).")
                             .appFont(14)
                             .foregroundStyle(Palette.ink2)
-                        Button("Open Settings") { if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) } }
+                        Button("Open Settings") { if let u = Platform.settingsURL { openURL(u) } }
                             .appFont(15, .medium)
                             .foregroundStyle(Palette.actionText)
                     }
@@ -405,7 +405,7 @@ struct CalendarEditor: View {
             }
 
             if status == .fullAccess {
-                FormSection("iPhone calendars", footer: "Your calendar accounts keep these in sync. Subscribed calendars can be shown but not edited.") {
+                FormSection("\(Platform.device) calendars", footer: "Your calendar accounts keep these in sync. Subscribed calendars can be shown but not edited.") {
                     ForEach(calendars) { c in
                         Toggle(isOn: binding(for: c.id)) {
                             HStack(spacing: 10) {

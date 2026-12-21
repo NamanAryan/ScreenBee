@@ -1,5 +1,5 @@
+import Foundation
 import ImageIO
-import UIKit
 
 /// Resized photo copies in the App Group folder. Setups reference them by file name.
 enum PhotoStore {
@@ -18,7 +18,7 @@ enum PhotoStore {
 
     static func isBundled(_ name: String) -> Bool { name.hasPrefix(bundlePrefix) }
 
-    static func load(_ name: String, maxPixel: CGFloat) -> UIImage? {
+    static func load(_ name: String, maxPixel: CGFloat) -> PlatformImage? {
         let source: URL?
         if isBundled(name) {
             let file = String(name.dropFirst(bundlePrefix.count)) as NSString
@@ -28,14 +28,14 @@ enum PhotoStore {
         }
         guard let source, let src = CGImageSourceCreateWithURL(source as CFURL, nil),
               let cg = thumbnail(src, maxPixel: maxPixel) else { return nil }
-        return UIImage(cgImage: cg)
+        return Platform.image(cg)
     }
 
     /// Resizes (max 1200 px), saves as JPEG, returns the new file name. Runs off the main thread.
     static func importImage(_ data: Data) async -> String? {
         guard let src = CGImageSourceCreateWithData(data as CFData, nil),
               let cg = thumbnail(src, maxPixel: 1200),
-              let jpeg = UIImage(cgImage: cg).jpegData(compressionQuality: 0.85) else { return nil }
+              let jpeg = Platform.jpeg(cg, quality: 0.85) else { return nil }
         let name = UUID().uuidString + ".jpg"
         do {
             try jpeg.write(to: url(name), options: .atomic)
@@ -50,12 +50,12 @@ enum PhotoStore {
     /// Used by backup restore. Never overwrites an existing file.
     static func restore(_ data: Data, name: String) {
         let target = url(name)
-        guard !FileManager.default.fileExists(atPath: target.path()) else { return }
+        guard !FileManager.default.fileExists(atPath: target.path(percentEncoded: false)) else { return }
         try? data.write(to: target, options: .atomic)
     }
 
     static func allNames() -> [String] {
-        (try? FileManager.default.contentsOfDirectory(atPath: folder.path())) ?? []
+        (try? FileManager.default.contentsOfDirectory(atPath: folder.path(percentEncoded: false))) ?? []
     }
 
     /// Deletes photo files no setup uses.

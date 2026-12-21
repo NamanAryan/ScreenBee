@@ -17,7 +17,14 @@ struct ScreenBeeApp: App {
                 .environment(state)
                 .environment(calendar)
                 .onAppear { LocalAlerts.schedule(calendar.local) }
+                #if os(macOS)
+                .frame(minWidth: 440, minHeight: 620)
+                #endif
         }
+        #if os(macOS)
+        .defaultSize(width: 980, height: 780)
+        #endif
+        #if os(iOS)
         .onChange(of: phase) { _, new in
             // Opening the app is a sure moment Health is unlocked: hand the Steps widget a fresh count.
             guard new == .active, library.setups.contains(where: { $0.kind == StepsPlugin.info.kind }) else { return }
@@ -27,6 +34,7 @@ struct ScreenBeeApp: App {
                 WidgetCenter.shared.reloadTimelines(ofKind: StepsPlugin.info.kind)
             }
         }
+        #endif
     }
 }
 

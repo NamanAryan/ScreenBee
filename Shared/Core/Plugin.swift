@@ -180,7 +180,12 @@ enum DeepLink {
 enum Plugins {
     /// Register new widget types here.
     static var all: [any WidgetPlugin.Type] {
+        #if os(iOS)
         [CountdownPlugin.self, QuotePlugin.self, PhotoPlugin.self, CalendarPlugin.self, ClockPlugin.self, WeatherPlugin.self, StepsPlugin.self]
+        #else
+        // Health isn't on the Mac, so no Steps.
+        [CountdownPlugin.self, QuotePlugin.self, PhotoPlugin.self, CalendarPlugin.self, ClockPlugin.self, WeatherPlugin.self]
+        #endif
     }
 
     static var infos: [PluginInfo] { all.map { $0.info } }
@@ -273,23 +278,33 @@ extension WidgetFamily {
         switch self {
         case .systemMedium: CGSize(width: 338, height: 158)
         case .systemLarge: CGSize(width: 338, height: 354)
+        #if os(iOS)
         case .accessoryCircular: CGSize(width: 72, height: 72)
         case .accessoryRectangular: CGSize(width: 172, height: 76)
         case .accessoryInline: CGSize(width: 234, height: 26)
+        #endif
         default: CGSize(width: 158, height: 158)
         }
     }
 
-    var isAccessory: Bool { [.accessoryCircular, .accessoryRectangular, .accessoryInline].contains(self) }
+    var isAccessory: Bool {
+        #if os(iOS)
+        [.accessoryCircular, .accessoryRectangular, .accessoryInline].contains(self)
+        #else
+        false
+        #endif
+    }
 
     var label: String {
         switch self {
         case .systemSmall: "Small"
         case .systemMedium: "Medium"
         case .systemLarge: "Large"
+        #if os(iOS)
         case .accessoryCircular: "Circle"
         case .accessoryRectangular: "Rectangle"
         case .accessoryInline: "Inline"
+        #endif
         default: "Other"
         }
     }

@@ -28,7 +28,7 @@ struct MyWidgetsView: View {
             }
             .clearsTabBar()
             .background(Palette.canvas)
-            .toolbar(.hidden, for: .navigationBar)
+            .hidesSystemBar()
             .navigationDestination(for: WidgetsRoute.self) { route in
                 switch route {
                 case .edit(let id):
@@ -50,6 +50,10 @@ struct MyWidgetsView: View {
     }
 
     private var list: some View {
+        rows.readableWidth()
+    }
+
+    private var rows: some View {
         List {
             ScreenHeader(title: "My Widgets", subtitle: subtitle)
                 .padding(.top, 8)
@@ -61,6 +65,7 @@ struct MyWidgetsView: View {
             ForEach(library.setups) { setup in
                 Button { state.widgetsPath.append(primaryRoute(setup)) } label: { row(setup) }
                     .buttonStyle(SquishStyle(scale: 0.97))
+                    .hoverDelete { library.delete([setup.id]) }
                     .listRowInsets(EdgeInsets(top: 7, leading: 22, bottom: 7, trailing: 24))
                     .listRowBackground(Color.clear)
                     .listRowSeparator(.hidden)
@@ -86,7 +91,9 @@ struct MyWidgetsView: View {
             VStack(alignment: .leading, spacing: 22) {
                 HoneyButton(title: "New widget", systemImage: "plus") { state.tab = .gallery }
                     .fixedSize()
-                Text("Long-press your Home Screen, tap Edit Widget, then pick a setup.")
+                Text(Platform.isMac
+                     ? "Right-click a widget on your desktop, choose Edit, then pick a setup. Right-click a row here to duplicate or delete it."
+                     : "Long-press your Home Screen, tap Edit Widget, then pick a setup.")
                     .appFont(12.5, relativeTo: .caption)
                     .foregroundStyle(Palette.ink2)
                     .lineSpacing(3)
@@ -148,3 +155,44 @@ struct MyWidgetsView: View {
         .padding(.horizontal, 24)
     }
 }
+
+extension View {
+    /// Mac: a small cross on the top-left corner while the pointer is over the row.
+    @ViewBuilder func hoverDelete(_ action: @escaping () -> Void) -> some View {
+        #if os(macOS)
+        modifier(HoverDelete(action: action))
+        #else
+        self
+        #endif
+    }
+}
+
+#if os(macOS)
+private struct HoverDelete: ViewModifier {
+    let action: () -> Void
+    @State private var hovering = false
+
+    func body(content: Content) -> some View {
+        content
+            .overlay(alignment: .topLeading) {
+                if hovering {
+                    Button(action: action) {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 10, weight: .heavy))
+                            .foregroundStyle(Palette.ink)
+                            .frame(width: 22, height: 22)
+                            .background(Palette.surface, in: Circle())
+                            .overlay(Circle().stroke(Palette.ink, lineWidth: 1.6))
+                            .contentShape(Circle())
+                    }
+                    .buttonStyle(SquishStyle(scale: 0.85))
+                    .offset(x: -8, y: -8)
+                    .help("Delete")
+                    .accessibilityLabel("Delete")
+                    .transition(.scale(scale: 0.6).combined(with: .opacity))
+                }
+            }
+            .onHover { h in withAnimation(.spring(response: 0.25, dampingFraction: 0.7)) { hovering = h } }
+    }
+}
+#endif

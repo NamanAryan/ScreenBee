@@ -7,104 +7,202 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00487701FDA8FDA180AC6E5E /* Caveat.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1CDE7893F79AC1623D847732 /* Caveat.ttf */; };
 		00C7E50417DCEC499CCE4D09 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC79CA8AE41D12DED8DCE6B2 /* RootView.swift */; };
 		020F5E3C494478F2E48D4BDA /* OFL-ShantellSans.txt in Resources */ = {isa = PBXBuildFile; fileRef = 5194476E4F5B2C2E0F0B22BF /* OFL-ShantellSans.txt */; };
 		0385E218A46BB44FE2A9A8FD /* bee.png in Resources */ = {isa = PBXBuildFile; fileRef = ACEC8A2DBBDD1F77EACF1677 /* bee.png */; };
 		0514E8D9741BBD1E3CA72F61 /* SetupStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A9DB78EE864A1D4DF728975 /* SetupStore.swift */; };
+		075EC148A6C8C58DA8628948 /* OFL-gaegu.txt in Resources */ = {isa = PBXBuildFile; fileRef = D6BB7B13B5CE849C9E0646BA /* OFL-gaegu.txt */; };
+		07BC2852AF4095A010D4CCCB /* sample-flower.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A4CC410901625B98BB4D5907 /* sample-flower.jpg */; };
 		07C9AA2DA92B43069EDE4E7F /* Setup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAE9F13B33453D6A88B3530 /* Setup.swift */; };
+		08D2C0DBC541A05A78F58D96 /* Setup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAE9F13B33453D6A88B3530 /* Setup.swift */; };
+		08EC54FF5C6ED1580F99ED7D /* Clock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8240D9DCE095AF7EBA31FBEA /* Clock.swift */; };
 		08F01949C07F191BE7F81FD0 /* CalendarModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7B0860766BB59C6FD97E938 /* CalendarModels.swift */; };
 		09D95CA22DFEF752AAC51431 /* ClockWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D78FB424716D8718488E451 /* ClockWidget.swift */; };
 		0A14079BA250D172C9A089AD /* OFL-patrickhand.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0326A2BCC592CF18138565B1 /* OFL-patrickhand.txt */; };
+		0D935C548A93EDF0ECC9CC3A /* CalendarLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5DD13FC2D915503C0CD6EF5 /* CalendarLayout.swift */; };
+		0FDA4FF798C58999E9B15E73 /* bee.png in Resources */ = {isa = PBXBuildFile; fileRef = ACEC8A2DBBDD1F77EACF1677 /* bee.png */; };
 		114C8910661845C918F89CCB /* PatrickHand-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3F8B2EDE98D1B701A9A63607 /* PatrickHand-Regular.ttf */; };
+		118F41FC5A310720E2DB807E /* Caveat.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1CDE7893F79AC1623D847732 /* Caveat.ttf */; };
+		141A1DA4F333F88C3BB26DCE /* Backup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29765CD2CD348B58AA43425E /* Backup.swift */; };
+		143C4CF5399944E31F498321 /* CalendarScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFFBFB703620E1C5268CFF7 /* CalendarScreen.swift */; };
+		146B81B78C669B3CD8ABAD46 /* OFL-InstrumentSerif.txt in Resources */ = {isa = PBXBuildFile; fileRef = 4B5D0B003034696A2A73C45A /* OFL-InstrumentSerif.txt */; };
+		160AFC73C147DC89AA6E884E /* JetBrainsMono-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 081D766D9B33402AEB5A19E3 /* JetBrainsMono-SemiBold.ttf */; };
+		18411C725082134039ACB23D /* Sketch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 205B85EAD072ACFF6F27554C /* Sketch.swift */; };
 		1861C8FADF30D9738180281B /* CalendarData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51A35BCA03A056A2D653137F /* CalendarData.swift */; };
 		18FB6BF8957BC1FCD5528FFA /* OFL-JetBrainsMono.txt in Resources */ = {isa = PBXBuildFile; fileRef = C5915A259FDDFB2331B05210 /* OFL-JetBrainsMono.txt */; };
-		19B55F9EDE4D9EC72B1278F3 /* .Plugin.swift.swp in Resources */ = {isa = PBXBuildFile; fileRef = 687ECB3F66BC53BB607A1581 /* .Plugin.swift.swp */; };
+		19ED199EE59AA2A679B981BF /* ShantellSans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2DE31A4961D74156BBE97C13 /* ShantellSans.ttf */; };
+		1B0100BC3B8B122305F7AEC7 /* ClockModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE7D8E8156AC5F99AE35837 /* ClockModels.swift */; };
+		1B2CE87BF85DCBBB18734052 /* SetupProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C62646208C1FD0B7F96B8A8 /* SetupProvider.swift */; };
 		1C540895E0E29763220C053F /* StepsData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 051C90161A2E06659B68C265 /* StepsData.swift */; };
+		1C62FA4AE31935CAC199CEA5 /* OFL-gaegu.txt in Resources */ = {isa = PBXBuildFile; fileRef = D6BB7B13B5CE849C9E0646BA /* OFL-gaegu.txt */; };
 		1CB93C864D6B49F771E764FF /* Rotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8209E38431C0B6ECAC406C /* Rotation.swift */; };
 		1DC6EF24BF2DB16EB3C9BCE2 /* OFL-caveat.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9ACE81A69EAF4FC0C02BFCD1 /* OFL-caveat.txt */; };
+		213CCC9407C2B0C9B107E7DC /* ClockDial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F45B51D40FCE81352C98C51 /* ClockDial.swift */; };
+		22EC858CE638212F917EC8C4 /* CountdownWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8352B25C4F27A7F9A1F42D6F /* CountdownWidget.swift */; };
 		254AB044120AF8CB8DEBCA47 /* Nunito.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F676162EE3E1F64B77083C72 /* Nunito.ttf */; };
 		2786FC01D622C27336C71504 /* QuoteLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B8AFAB067984E42129A2317 /* QuoteLibrary.swift */; };
 		27D6D78F00E189C972BD87CE /* OFL-caveat.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9ACE81A69EAF4FC0C02BFCD1 /* OFL-caveat.txt */; };
 		29FD1E697258917D782CD5A0 /* WeatherData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82FA5BC46FE6B1FDB9050B84 /* WeatherData.swift */; };
 		2A30050B80FE5BA3C253C03F /* Gaegu-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2D660B1B6A37C69218E39A08 /* Gaegu-Bold.ttf */; };
 		2AA65555A8FA9B8B00AED70A /* Steps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287975499ED57F00895BF1BB /* Steps.swift */; };
+		2B02BC7CC4EA00C253A1129A /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = AACDB69E6120C761A5ED0921 /* Weather.swift */; };
+		2B7634A55FA0986ECF0D80B9 /* Gaegu-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2D660B1B6A37C69218E39A08 /* Gaegu-Bold.ttf */; };
+		2C87F1C4B208F0E3C49C7E28 /* CalendarModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7B0860766BB59C6FD97E938 /* CalendarModels.swift */; };
 		2D3DDFC447197D3BBCBC63B6 /* Quote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 351FD34DDBA980B6AE4C6FF6 /* Quote.swift */; };
+		2D4D77029C36810872AC25EF /* CalendarData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51A35BCA03A056A2D653137F /* CalendarData.swift */; };
 		2DFEBB7BF7D0E5CA308404F4 /* Countdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1952025F7BF5A6F9BF90689B /* Countdown.swift */; };
+		2EF666C01870A9311A865D7D /* WidgetPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = F402437AE11EE5D50CE1CED1 /* WidgetPreview.swift */; };
 		3122BE328987C934D6F0E10F /* ShantellSans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2DE31A4961D74156BBE97C13 /* ShantellSans.ttf */; };
+		33476A05896CB207F8B1702B /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB1879713EECFB1C06AC4E8 /* SettingsView.swift */; };
+		35B56FCB65F02D82B38C01A8 /* SetupStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A9DB78EE864A1D4DF728975 /* SetupStore.swift */; };
+		369C6EC41B6A2B0CA1279701 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1002DF9811D43FB73DE4CB4D /* Platform.swift */; };
 		36B27CB468E7E31489333119 /* CalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2914C7CE6BD097549CFB2D47 /* CalendarWidget.swift */; };
+		38583D804DFFBDFAE4B34ED2 /* ShantellSans.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2DE31A4961D74156BBE97C13 /* ShantellSans.ttf */; };
 		3E3A08B06B6AC02C850D9F8F /* InstrumentSerif-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C7B1F6C74317B8347C18F154 /* InstrumentSerif-Regular.ttf */; };
 		3F965D05E961731B19CDD771 /* ClockDial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F45B51D40FCE81352C98C51 /* ClockDial.swift */; };
 		4228DD25D72AF7D27B2E4AD1 /* OFL-Nunito.txt in Resources */ = {isa = PBXBuildFile; fileRef = C2DAFC74A864519596F85574 /* OFL-Nunito.txt */; };
+		425E4C63926E1BE85B749CE9 /* Countdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1952025F7BF5A6F9BF90689B /* Countdown.swift */; };
 		42A40DE7E11DDC16993C4914 /* OFL-gaegu.txt in Resources */ = {isa = PBXBuildFile; fileRef = D6BB7B13B5CE849C9E0646BA /* OFL-gaegu.txt */; };
 		432369E1C1F9A082CE3D3AC5 /* Calendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6DCA6469CB1DACF8C9A31FB /* Calendar.swift */; };
 		44F020B3C1470DB960BA6303 /* Backup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29765CD2CD348B58AA43425E /* Backup.swift */; };
 		44FB3A7181339A32C82F3402 /* PhotoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B816A5B66C241F83412E1253 /* PhotoStore.swift */; };
+		45343E10121402E8DCE3D262 /* CalendarData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51A35BCA03A056A2D653137F /* CalendarData.swift */; };
+		47583CE7BB8591A7265E459F /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = AACDB69E6120C761A5ED0921 /* Weather.swift */; };
 		475F0C9F754D01C04B184F18 /* sample-flower.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A4CC410901625B98BB4D5907 /* sample-flower.jpg */; };
 		47FFD6E54024EF5D78B86AF7 /* OFL-JetBrainsMono.txt in Resources */ = {isa = PBXBuildFile; fileRef = C5915A259FDDFB2331B05210 /* OFL-JetBrainsMono.txt */; };
 		4A5DAFD2E2744EC8CA006F9F /* WeatherData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82FA5BC46FE6B1FDB9050B84 /* WeatherData.swift */; };
+		4CEF093D6D7323E32C37C5E4 /* WeatherArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9F76333AFF6858766A07B4A /* WeatherArt.swift */; };
+		4DE5AA7D340B015D72C73FCF /* SetupStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A9DB78EE864A1D4DF728975 /* SetupStore.swift */; };
+		4EA01E377B3E28D2165A1F05 /* OFL-Nunito.txt in Resources */ = {isa = PBXBuildFile; fileRef = C2DAFC74A864519596F85574 /* OFL-Nunito.txt */; };
 		4F8C6A82B3D2676B378457B5 /* Plugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77DA5225CC8445E4956DF6A2 /* Plugin.swift */; };
+		50CA4E49A02084F9B4CE78C4 /* OFL-patrickhand.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0326A2BCC592CF18138565B1 /* OFL-patrickhand.txt */; };
+		519074DDC20DA05BE59668BA /* Calendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6DCA6469CB1DACF8C9A31FB /* Calendar.swift */; };
+		51E78B4EC8693FE53CDF4BD0 /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D6D23ABD4B3308E17A08709 /* GalleryView.swift */; };
+		533427088B65246299A70C53 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 941C41AFD6E25884DA65A03E /* AppGroup.swift */; };
 		559937F121F3A082CB33A48A /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = AACDB69E6120C761A5ED0921 /* Weather.swift */; };
 		568CB8318F345D189B603E0E /* MyWidgetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16B863124D73BF2550459B3F /* MyWidgetsView.swift */; };
+		5754D3F91050CB893A6BEAF2 /* bee.png in Resources */ = {isa = PBXBuildFile; fileRef = ACEC8A2DBBDD1F77EACF1677 /* bee.png */; };
+		57E0D7630C052D2B2B7632FD /* OFL-JetBrainsMono.txt in Resources */ = {isa = PBXBuildFile; fileRef = C5915A259FDDFB2331B05210 /* OFL-JetBrainsMono.txt */; };
+		59816500921EAE6C3CE7177A /* Quote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 351FD34DDBA980B6AE4C6FF6 /* Quote.swift */; };
+		5A4526A22D442844EAB17179 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = B86F55E307EE0C165FB90A85 /* Palette.swift */; };
+		5B52B3F583F62F80096B3CCA /* Calendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6DCA6469CB1DACF8C9A31FB /* Calendar.swift */; };
+		5C8C03A002737053EF0329F6 /* PatrickHand-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3F8B2EDE98D1B701A9A63607 /* PatrickHand-Regular.ttf */; };
 		5DC354CBDA4AE9D365E52E91 /* ClockTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE224C7F632532C07C960C83 /* ClockTests.swift */; };
 		5E02914216C6228C0B22FFF7 /* QuoteWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92BE27D8003C38B82722F393 /* QuoteWidget.swift */; };
+		5EF809DA636D9DE1678EE74F /* QuoteLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B8AFAB067984E42129A2317 /* QuoteLibrary.swift */; };
+		600102ADC34CEF9B307BA338 /* FormKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436A0D00544A6C0ED56FE40C /* FormKit.swift */; };
 		60D60DA96A3E4890B0950233 /* sample-flower.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A4CC410901625B98BB4D5907 /* sample-flower.jpg */; };
+		617C3334534307A9DE1F09C5 /* ClockModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE7D8E8156AC5F99AE35837 /* ClockModels.swift */; };
+		620AABAFB6E300AB91438468 /* Nunito.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F676162EE3E1F64B77083C72 /* Nunito.ttf */; };
 		630F12341CA1915823D3E4AE /* SetupEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 150ABF16FF9D05A25E802E4A /* SetupEditorView.swift */; };
+		6350E0A4136DA590157FBC42 /* Plugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77DA5225CC8445E4956DF6A2 /* Plugin.swift */; };
 		655761B53984DAB85DE4023B /* WeatherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C96916C3C1ABB57DBD612D16 /* WeatherTests.swift */; };
+		65FB8B4033B4A958FAFD5D61 /* Photos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DE9D69B8ABC65C18F0748EF /* Photos.swift */; };
+		6768BEBD5FAF407E605EE805 /* WeatherData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82FA5BC46FE6B1FDB9050B84 /* WeatherData.swift */; };
 		6ACD8799E0C8287BBEDB59F2 /* ClockModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE7D8E8156AC5F99AE35837 /* ClockModels.swift */; };
 		6AE72F30A8992C4B4606F9C5 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FB13106B29C9899C93393AC /* Library.swift */; };
+		6BAF20B15BAC06775D71433B /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1002DF9811D43FB73DE4CB4D /* Platform.swift */; };
+		6C64BD1A79B8D1FE98D6EA47 /* MyWidgetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16B863124D73BF2550459B3F /* MyWidgetsView.swift */; };
+		6E25B30D6CFB362D96F8C015 /* ClockWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D78FB424716D8718488E451 /* ClockWidget.swift */; };
+		6EAC03498994D45398081F69 /* InstrumentSerif-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C7B1F6C74317B8347C18F154 /* InstrumentSerif-Regular.ttf */; };
 		6EED7C82AEA5BCD8C18363F5 /* Caveat.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1CDE7893F79AC1623D847732 /* Caveat.ttf */; };
+		6FE8E6A1E4DAB40BC5D475ED /* Photos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DE9D69B8ABC65C18F0748EF /* Photos.swift */; };
+		710797E5633BB8BA180EF9B1 /* InstrumentSerif-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C7B1F6C74317B8347C18F154 /* InstrumentSerif-Regular.ttf */; };
 		73A33CF74ED2BB4032A7F3E6 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 941C41AFD6E25884DA65A03E /* AppGroup.swift */; };
 		75CBA975E292002D695001C8 /* Steps.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287975499ED57F00895BF1BB /* Steps.swift */; };
 		763C049B9AA80ECB795C6EBF /* FormKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436A0D00544A6C0ED56FE40C /* FormKit.swift */; };
 		7926FF9831AE14B6561E90A4 /* Quote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 351FD34DDBA980B6AE4C6FF6 /* Quote.swift */; };
 		79966C9C1F2E7D3D87A13E53 /* SetupProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C62646208C1FD0B7F96B8A8 /* SetupProvider.swift */; };
+		7A50A1328E8D423FBF935E70 /* ScreenBeeMacWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C75A95C3A5FB21CE65ECBD99 /* ScreenBeeMacWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		7AEF81BAF1F24DBFB7D798E7 /* CalendarModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C781DE0A84175F31282D7B2 /* CalendarModel.swift */; };
+		7B2CD37B8AB930CA71E86858 /* PatrickHand-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3F8B2EDE98D1B701A9A63607 /* PatrickHand-Regular.ttf */; };
 		7D021E354ED046903B50CA40 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = B86F55E307EE0C165FB90A85 /* Palette.swift */; };
+		80D3BB34A7D2BADA2CDC032F /* OFL-patrickhand.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0326A2BCC592CF18138565B1 /* OFL-patrickhand.txt */; };
+		820456D7A24A83A332EA5256 /* CalendarModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7B0860766BB59C6FD97E938 /* CalendarModels.swift */; };
+		84BC4B08CDA01AE4406C2250 /* PhotoWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD7D3E49F7E05FFCB3CF6EBD /* PhotoWidget.swift */; };
+		84E34437651BA8A8F636C58D /* OFL-caveat.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9ACE81A69EAF4FC0C02BFCD1 /* OFL-caveat.txt */; };
 		866A95BB711E3F3EF411CE46 /* Setup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAE9F13B33453D6A88B3530 /* Setup.swift */; };
 		89EDCFD8871E1003DC07FE86 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 941C41AFD6E25884DA65A03E /* AppGroup.swift */; };
 		8B2CE69B36CA783A04087204 /* CalendarModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7B0860766BB59C6FD97E938 /* CalendarModels.swift */; };
 		8C0908BAF24C8CF082E98DAF /* OFL-ShantellSans.txt in Resources */ = {isa = PBXBuildFile; fileRef = 5194476E4F5B2C2E0F0B22BF /* OFL-ShantellSans.txt */; };
 		8C19A446EFC1F6976FF32DCD /* WeatherWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 149F572EB5F2FDE74708ACCB /* WeatherWidget.swift */; };
 		8EA71F1B64D3914224329597 /* Clock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8240D9DCE095AF7EBA31FBEA /* Clock.swift */; };
+		8FD7ECC7B8B4D2C1C7DBBC98 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = B86F55E307EE0C165FB90A85 /* Palette.swift */; };
 		909F2FB4AD4C85DDAF120EA9 /* Rotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8209E38431C0B6ECAC406C /* Rotation.swift */; };
+		921CA9135A7D3DA1A872B68D /* QuoteLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B8AFAB067984E42129A2317 /* QuoteLibrary.swift */; };
+		92BC287B277E8DE4362F7032 /* ScreenBeeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B44BC450526B1CD9C7CA308B /* ScreenBeeApp.swift */; };
 		92FF8751BDD8C8C6DFD9B80A /* Clock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8240D9DCE095AF7EBA31FBEA /* Clock.swift */; };
 		9371CEF8B9D1B2FE114CE9CA /* OFL-InstrumentSerif.txt in Resources */ = {isa = PBXBuildFile; fileRef = 4B5D0B003034696A2A73C45A /* OFL-InstrumentSerif.txt */; };
+		9545DA9CE24018AEABB6030C /* Quote.swift in Sources */ = {isa = PBXBuildFile; fileRef = 351FD34DDBA980B6AE4C6FF6 /* Quote.swift */; };
 		9596A0FE6A5B78D007D9E8C0 /* Caveat.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1CDE7893F79AC1623D847732 /* Caveat.ttf */; };
 		95A16FF3EF6D86E67674CC83 /* ScreenBeeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B44BC450526B1CD9C7CA308B /* ScreenBeeApp.swift */; };
+		95BFCB4E4F7ED7F56847CDE6 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC79CA8AE41D12DED8DCE6B2 /* RootView.swift */; };
 		9631301050BD53701C9D1FAE /* PatrickHand-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3F8B2EDE98D1B701A9A63607 /* PatrickHand-Regular.ttf */; };
+		969F7E1A9FBC681501E2A5F3 /* Rotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8209E38431C0B6ECAC406C /* Rotation.swift */; };
+		96D1F37F17BA962CDCDCF023 /* AppGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 941C41AFD6E25884DA65A03E /* AppGroup.swift */; };
+		96D5F9410229BEAB0664A186 /* JetBrainsMono-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 081D766D9B33402AEB5A19E3 /* JetBrainsMono-SemiBold.ttf */; };
 		98B532DA4D1009B9A2112839 /* QuoteLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B8AFAB067984E42129A2317 /* QuoteLibrary.swift */; };
+		993F6FC52EDBA7253BF4637A /* CalendarLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5DD13FC2D915503C0CD6EF5 /* CalendarLayout.swift */; };
+		9A8140CDC0D9A0BF443B7959 /* ScreenBeeWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F87187DF1F70E8B368EFCDE /* ScreenBeeWidgets.swift */; };
 		9B3FFF00C930C9D84AA05E84 /* Sketch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 205B85EAD072ACFF6F27554C /* Sketch.swift */; };
 		9BD2C2A12FA1021D70448B16 /* Gaegu-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2D660B1B6A37C69218E39A08 /* Gaegu-Bold.ttf */; };
+		9D3ACD307E8F88FF98860A47 /* ClockDial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F45B51D40FCE81352C98C51 /* ClockDial.swift */; };
+		9DD3BE905E790C49A56283F7 /* SetupEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 150ABF16FF9D05A25E802E4A /* SetupEditorView.swift */; };
 		9E6A15E4344ED152B387D38F /* WeatherArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9F76333AFF6858766A07B4A /* WeatherArt.swift */; };
 		9E7D5092010225FB6B910608 /* CalendarData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51A35BCA03A056A2D653137F /* CalendarData.swift */; };
+		A02160B810B786F493F4BA7E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A47F12F897A5D23CEE95981 /* Assets.xcassets */; };
 		A2E3F67C586D60CECD3C3576 /* Calendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6DCA6469CB1DACF8C9A31FB /* Calendar.swift */; };
+		A36E0A42B39AD7CE6BF2F6D3 /* Sketch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 205B85EAD072ACFF6F27554C /* Sketch.swift */; };
+		A5E02404DA4747A32C04866A /* OFL-Nunito.txt in Resources */ = {isa = PBXBuildFile; fileRef = C2DAFC74A864519596F85574 /* OFL-Nunito.txt */; };
+		A60BF837F1C511B5EDFC1209 /* Rotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8209E38431C0B6ECAC406C /* Rotation.swift */; };
 		A6F19FFF69C137A1EF66A403 /* ScreenBeeWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F87187DF1F70E8B368EFCDE /* ScreenBeeWidgets.swift */; };
+		A9056E9A58606729D8FC2F28 /* OFL-ShantellSans.txt in Resources */ = {isa = PBXBuildFile; fileRef = 5194476E4F5B2C2E0F0B22BF /* OFL-ShantellSans.txt */; };
+		A94509895811991520564A30 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1002DF9811D43FB73DE4CB4D /* Platform.swift */; };
+		AC6C8556BB387DF09DCD8DD4 /* WeatherData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82FA5BC46FE6B1FDB9050B84 /* WeatherData.swift */; };
 		AD744512355422E9EFABFB33 /* Nunito.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F676162EE3E1F64B77083C72 /* Nunito.ttf */; };
 		B12662E4699A5E02660F7F73 /* OFL-Nunito.txt in Resources */ = {isa = PBXBuildFile; fileRef = C2DAFC74A864519596F85574 /* OFL-Nunito.txt */; };
 		B3F0B98D7E7A983B65F20466 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3A47F12F897A5D23CEE95981 /* Assets.xcassets */; };
 		B4469DB140195440ACB92192 /* StepsWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0DC0AC30BE0C63157108E19 /* StepsWidget.swift */; };
 		B55A12AA56DF38F92327454C /* Countdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1952025F7BF5A6F9BF90689B /* Countdown.swift */; };
+		B8ACA63C02ED6143AED0B008 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1002DF9811D43FB73DE4CB4D /* Platform.swift */; };
 		BD4C376AAC58D4F02EEB7C8E /* ScreenBeeWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AE1011C38642155B5007F8FE /* ScreenBeeWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		BEA81FBB24086BA83EE5CC0D /* PhotoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B816A5B66C241F83412E1253 /* PhotoStore.swift */; };
 		BED46CEE2D574BE9B178765F /* ClockModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CE7D8E8156AC5F99AE35837 /* ClockModels.swift */; };
 		BF4F25B3EF777BB242961FDF /* Plugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77DA5225CC8445E4956DF6A2 /* Plugin.swift */; };
 		BFE0E14FAC51FD64842D3BD7 /* StepsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39F52C75AE02F8803C2009FE /* StepsTests.swift */; };
+		C05EB7871E353EB0CECC2E2D /* Clock.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8240D9DCE095AF7EBA31FBEA /* Clock.swift */; };
+		C0636EF999FAE933F226E51D /* OFL-caveat.txt in Resources */ = {isa = PBXBuildFile; fileRef = 9ACE81A69EAF4FC0C02BFCD1 /* OFL-caveat.txt */; };
 		C23BF32FF6F101D8B0875839 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEB1879713EECFB1C06AC4E8 /* SettingsView.swift */; };
 		C37F106F22BF7B829823C970 /* CalendarLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5DD13FC2D915503C0CD6EF5 /* CalendarLayout.swift */; };
 		C4ED588294FF25EFF4A51581 /* Weather.swift in Sources */ = {isa = PBXBuildFile; fileRef = AACDB69E6120C761A5ED0921 /* Weather.swift */; };
+		C633D57C69627132FFD5A512 /* OFL-InstrumentSerif.txt in Resources */ = {isa = PBXBuildFile; fileRef = 4B5D0B003034696A2A73C45A /* OFL-InstrumentSerif.txt */; };
+		C7C1C75DFE040F361445FF70 /* OFL-ShantellSans.txt in Resources */ = {isa = PBXBuildFile; fileRef = 5194476E4F5B2C2E0F0B22BF /* OFL-ShantellSans.txt */; };
 		CB405AF484D5EEEC86DBBC51 /* OFL-patrickhand.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0326A2BCC592CF18138565B1 /* OFL-patrickhand.txt */; };
+		CCC5A520F4E358255F3F1FE0 /* Countdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1952025F7BF5A6F9BF90689B /* Countdown.swift */; };
 		CE0D693A383DF48F1D712099 /* CountdownWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8352B25C4F27A7F9A1F42D6F /* CountdownWidget.swift */; };
 		CE81F0C1D34B7057DE4E03FB /* InstrumentSerif-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C7B1F6C74317B8347C18F154 /* InstrumentSerif-Regular.ttf */; };
 		D0CBB07C8E82E2699434452C /* Photos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DE9D69B8ABC65C18F0748EF /* Photos.swift */; };
 		D13E6502DD73C0DEB344C0C5 /* CalendarScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CFFBFB703620E1C5268CFF7 /* CalendarScreen.swift */; };
+		D1F50C3B3B18B3D8A2F53516 /* WeatherArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9F76333AFF6858766A07B4A /* WeatherArt.swift */; };
+		D396022FF6D6E1CC26BFA6DD /* CalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2914C7CE6BD097549CFB2D47 /* CalendarWidget.swift */; };
 		D3F149BFFCBDB932E4F31340 /* Palette.swift in Sources */ = {isa = PBXBuildFile; fileRef = B86F55E307EE0C165FB90A85 /* Palette.swift */; };
 		D53F7CACB915F4A5661D98C6 /* WeatherArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9F76333AFF6858766A07B4A /* WeatherArt.swift */; };
+		D5C72CCB9C47BB2857AFD1A0 /* PhotoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B816A5B66C241F83412E1253 /* PhotoStore.swift */; };
+		D7FDD192841C50F529262174 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FB13106B29C9899C93393AC /* Library.swift */; };
 		D8B376E4A5947D35AD7F67AB /* WidgetPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = F402437AE11EE5D50CE1CED1 /* WidgetPreview.swift */; };
+		D924BB8B606E31D58731A552 /* Nunito.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F676162EE3E1F64B77083C72 /* Nunito.ttf */; };
+		DA02B992C47CC61DD69398AE /* Gaegu-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2D660B1B6A37C69218E39A08 /* Gaegu-Bold.ttf */; };
 		DE0DD068A378392774FF9647 /* SetupStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A9DB78EE864A1D4DF728975 /* SetupStore.swift */; };
+		DF8A67C7E90C2455868DD28D /* sample-flower.jpg in Resources */ = {isa = PBXBuildFile; fileRef = A4CC410901625B98BB4D5907 /* sample-flower.jpg */; };
+		E09A584A8C6E6FBD9A438CF5 /* WeatherWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 149F572EB5F2FDE74708ACCB /* WeatherWidget.swift */; };
 		E3574D84CC7A9D5103E11C41 /* CalendarLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 755860442AA76ED1E5FC779C /* CalendarLayoutTests.swift */; };
 		E5E57C0D55D58DCC53FAA206 /* bee.png in Resources */ = {isa = PBXBuildFile; fileRef = ACEC8A2DBBDD1F77EACF1677 /* bee.png */; };
 		E6C43F516DFE54749D3F075B /* OFL-gaegu.txt in Resources */ = {isa = PBXBuildFile; fileRef = D6BB7B13B5CE849C9E0646BA /* OFL-gaegu.txt */; };
+		E81CAF55928089DB975D5E59 /* Plugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77DA5225CC8445E4956DF6A2 /* Plugin.swift */; };
 		E8208764FEFCCB21F264860D /* RandomQuoteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B65DB1FD7A95F5734B30E39 /* RandomQuoteTests.swift */; };
+		E861ED5F59F7DDB2B527AAAD /* CalendarModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C781DE0A84175F31282D7B2 /* CalendarModel.swift */; };
+		E90D9A45EAB7E479E17BA5BC /* Setup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAE9F13B33453D6A88B3530 /* Setup.swift */; };
 		EAC8DF31F486DFAF1B9AAF1D /* CalendarLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5DD13FC2D915503C0CD6EF5 /* CalendarLayout.swift */; };
 		EB1777C5AEDDFDE7B119B0DF /* Photos.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DE9D69B8ABC65C18F0748EF /* Photos.swift */; };
 		ECEF36AF4C0AE806AE99F6E7 /* JetBrainsMono-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 081D766D9B33402AEB5A19E3 /* JetBrainsMono-SemiBold.ttf */; };
@@ -113,15 +211,26 @@
 		EFB32F25193094A10082555A /* EventViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52F60B0B96076281414449D /* EventViews.swift */; };
 		EFEB57AADDE5522BABA35989 /* OFL-InstrumentSerif.txt in Resources */ = {isa = PBXBuildFile; fileRef = 4B5D0B003034696A2A73C45A /* OFL-InstrumentSerif.txt */; };
 		F04558C141E2C740C18450BA /* Sketch.swift in Sources */ = {isa = PBXBuildFile; fileRef = 205B85EAD072ACFF6F27554C /* Sketch.swift */; };
+		F088A95DE312143396D0D1AE /* EventViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A52F60B0B96076281414449D /* EventViews.swift */; };
+		F2AAFD6CB7AA83DADA9006FB /* OFL-JetBrainsMono.txt in Resources */ = {isa = PBXBuildFile; fileRef = C5915A259FDDFB2331B05210 /* OFL-JetBrainsMono.txt */; };
+		F5E8BE6C1A0F7F44CD0CE44A /* QuoteWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92BE27D8003C38B82722F393 /* QuoteWidget.swift */; };
 		F678DD5DB374A78280AE861A /* GalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D6D23ABD4B3308E17A08709 /* GalleryView.swift */; };
 		F6825DEA1B4DF5C7CD83B8C0 /* FormKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436A0D00544A6C0ED56FE40C /* FormKit.swift */; };
 		F7704C9CBFC9A989953F4AEA /* PhotoWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD7D3E49F7E05FFCB3CF6EBD /* PhotoWidget.swift */; };
 		F89FFDAAC49B981A4064F1FA /* StepsData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 051C90161A2E06659B68C265 /* StepsData.swift */; };
-		FCEFBEBD9790B7CF04249A25 /* .Plugin.swift.swp in Resources */ = {isa = PBXBuildFile; fileRef = 687ECB3F66BC53BB607A1581 /* .Plugin.swift.swp */; };
+		FAAC88FFCC86B22985878524 /* PhotoStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B816A5B66C241F83412E1253 /* PhotoStore.swift */; };
+		FB9983ECC1D8C0BB0583618E /* FormKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436A0D00544A6C0ED56FE40C /* FormKit.swift */; };
 		FDF7DDF0A76F83E60DFD5D59 /* ClockDial.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F45B51D40FCE81352C98C51 /* ClockDial.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		6AEBF52F652945C87A11315A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2A109CDDB2C309C655988BEF /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 39E6BDBA93D5ED244B89C366;
+			remoteInfo = ScreenBeeMacWidgets;
+		};
 		A5AFA3C2F4EB6EDD5347DB96 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2A109CDDB2C309C655988BEF /* Project object */;
@@ -139,6 +248,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		5E0F980CDF21B6D43A959E65 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				7A50A1328E8D423FBF935E70 /* ScreenBeeMacWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9EF4019EE279A4F543BEC4D4 /* Embed Foundation Extensions */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -157,6 +277,7 @@
 		0326A2BCC592CF18138565B1 /* OFL-patrickhand.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-patrickhand.txt"; sourceTree = "<group>"; };
 		051C90161A2E06659B68C265 /* StepsData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepsData.swift; sourceTree = "<group>"; };
 		081D766D9B33402AEB5A19E3 /* JetBrainsMono-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "JetBrainsMono-SemiBold.ttf"; sourceTree = "<group>"; };
+		1002DF9811D43FB73DE4CB4D /* Platform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Platform.swift; sourceTree = "<group>"; };
 		149F572EB5F2FDE74708ACCB /* WeatherWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherWidget.swift; sourceTree = "<group>"; };
 		150ABF16FF9D05A25E802E4A /* SetupEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupEditorView.swift; sourceTree = "<group>"; };
 		16B863124D73BF2550459B3F /* MyWidgetsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyWidgetsView.swift; sourceTree = "<group>"; };
@@ -180,6 +301,7 @@
 		3C781DE0A84175F31282D7B2 /* CalendarModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarModel.swift; sourceTree = "<group>"; };
 		3D6D23ABD4B3308E17A08709 /* GalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GalleryView.swift; sourceTree = "<group>"; };
 		3D78FB424716D8718488E451 /* ClockWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockWidget.swift; sourceTree = "<group>"; };
+		3DD89069FF358E6818C481B1 /* ScreenBeeMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ScreenBeeMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3EAE9F13B33453D6A88B3530 /* Setup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Setup.swift; sourceTree = "<group>"; };
 		3F87187DF1F70E8B368EFCDE /* ScreenBeeWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenBeeWidgets.swift; sourceTree = "<group>"; };
 		3F8B2EDE98D1B701A9A63607 /* PatrickHand-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "PatrickHand-Regular.ttf"; sourceTree = "<group>"; };
@@ -190,7 +312,6 @@
 		5194476E4F5B2C2E0F0B22BF /* OFL-ShantellSans.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-ShantellSans.txt"; sourceTree = "<group>"; };
 		51A35BCA03A056A2D653137F /* CalendarData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarData.swift; sourceTree = "<group>"; };
 		5CE7D8E8156AC5F99AE35837 /* ClockModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockModels.swift; sourceTree = "<group>"; };
-		687ECB3F66BC53BB607A1581 /* .Plugin.swift.swp */ = {isa = PBXFileReference; path = .Plugin.swift.swp; sourceTree = "<group>"; };
 		6B8AFAB067984E42129A2317 /* QuoteLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoteLibrary.swift; sourceTree = "<group>"; };
 		6FB13106B29C9899C93393AC /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
 		755860442AA76ED1E5FC779C /* CalendarLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarLayoutTests.swift; sourceTree = "<group>"; };
@@ -215,6 +336,7 @@
 		BD7D3E49F7E05FFCB3CF6EBD /* PhotoWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoWidget.swift; sourceTree = "<group>"; };
 		C2DAFC74A864519596F85574 /* OFL-Nunito.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-Nunito.txt"; sourceTree = "<group>"; };
 		C5915A259FDDFB2331B05210 /* OFL-JetBrainsMono.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "OFL-JetBrainsMono.txt"; sourceTree = "<group>"; };
+		C75A95C3A5FB21CE65ECBD99 /* ScreenBeeMacWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ScreenBeeMacWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C7B1F6C74317B8347C18F154 /* InstrumentSerif-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "InstrumentSerif-Regular.ttf"; sourceTree = "<group>"; };
 		C96916C3C1ABB57DBD612D16 /* WeatherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherTests.swift; sourceTree = "<group>"; };
 		CE224C7F632532C07C960C83 /* ClockTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockTests.swift; sourceTree = "<group>"; };
@@ -272,11 +394,11 @@
 		59C3F8A92F18ABAC107C5403 /* Core */ = {
 			isa = PBXGroup;
 			children = (
-				687ECB3F66BC53BB607A1581 /* .Plugin.swift.swp */,
 				941C41AFD6E25884DA65A03E /* AppGroup.swift */,
 				436A0D00544A6C0ED56FE40C /* FormKit.swift */,
 				B86F55E307EE0C165FB90A85 /* Palette.swift */,
 				B816A5B66C241F83412E1253 /* PhotoStore.swift */,
+				1002DF9811D43FB73DE4CB4D /* Platform.swift */,
 				77DA5225CC8445E4956DF6A2 /* Plugin.swift */,
 				DB8209E38431C0B6ECAC406C /* Rotation.swift */,
 				3EAE9F13B33453D6A88B3530 /* Setup.swift */,
@@ -290,6 +412,8 @@
 			isa = PBXGroup;
 			children = (
 				0240D8F437BBE609C48AFB8C /* ScreenBee.app */,
+				3DD89069FF358E6818C481B1 /* ScreenBeeMac.app */,
+				C75A95C3A5FB21CE65ECBD99 /* ScreenBeeMacWidgets.appex */,
 				A7B23E4180E1A3FD41B65B31 /* ScreenBeeTests.xctest */,
 				AE1011C38642155B5007F8FE /* ScreenBeeWidgets.appex */,
 			);
@@ -480,6 +604,44 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		10D03D9D1CB2CBABD0E31F78 /* ScreenBeeMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4C7AEA0FE4DA4AC97B0A3510 /* Build configuration list for PBXNativeTarget "ScreenBeeMac" */;
+			buildPhases = (
+				1E8165323B2B92C388069E64 /* Sources */,
+				182ADE205910426393B7D0B7 /* Resources */,
+				5E0F980CDF21B6D43A959E65 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3D4E6F3B48A006AE9E8157B6 /* PBXTargetDependency */,
+			);
+			name = ScreenBeeMac;
+			packageProductDependencies = (
+			);
+			productName = ScreenBeeMac;
+			productReference = 3DD89069FF358E6818C481B1 /* ScreenBeeMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		39E6BDBA93D5ED244B89C366 /* ScreenBeeMacWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2D78B98717C52C290A5E9125 /* Build configuration list for PBXNativeTarget "ScreenBeeMacWidgets" */;
+			buildPhases = (
+				1A58A8D884328A7F67722F1C /* Sources */,
+				00ADB698E75ACC8BA7370C5E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ScreenBeeMacWidgets;
+			packageProductDependencies = (
+			);
+			productName = ScreenBeeMacWidgets;
+			productReference = C75A95C3A5FB21CE65ECBD99 /* ScreenBeeMacWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		5F5735447DE2852867DB5691 /* ScreenBeeWidgets */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = B67F0038E5706688834BFE47 /* Build configuration list for PBXNativeTarget "ScreenBeeWidgets" */;
@@ -545,6 +707,14 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					10D03D9D1CB2CBABD0E31F78 = {
+						DevelopmentTeam = XZH6FF4GHU;
+						ProvisioningStyle = Automatic;
+					};
+					39E6BDBA93D5ED244B89C366 = {
+						DevelopmentTeam = XZH6FF4GHU;
+						ProvisioningStyle = Automatic;
+					};
 					5F5735447DE2852867DB5691 = {
 						DevelopmentTeam = XZH6FF4GHU;
 						ProvisioningStyle = Automatic;
@@ -576,16 +746,64 @@
 				EC54A480A96346F0D137859D /* ScreenBee */,
 				EAC9DAF14E098B6E0DBE7E70 /* ScreenBeeTests */,
 				5F5735447DE2852867DB5691 /* ScreenBeeWidgets */,
+				10D03D9D1CB2CBABD0E31F78 /* ScreenBeeMac */,
+				39E6BDBA93D5ED244B89C366 /* ScreenBeeMacWidgets */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		00ADB698E75ACC8BA7370C5E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00487701FDA8FDA180AC6E5E /* Caveat.ttf in Resources */,
+				DA02B992C47CC61DD69398AE /* Gaegu-Bold.ttf in Resources */,
+				710797E5633BB8BA180EF9B1 /* InstrumentSerif-Regular.ttf in Resources */,
+				96D5F9410229BEAB0664A186 /* JetBrainsMono-SemiBold.ttf in Resources */,
+				D924BB8B606E31D58731A552 /* Nunito.ttf in Resources */,
+				C633D57C69627132FFD5A512 /* OFL-InstrumentSerif.txt in Resources */,
+				F2AAFD6CB7AA83DADA9006FB /* OFL-JetBrainsMono.txt in Resources */,
+				4EA01E377B3E28D2165A1F05 /* OFL-Nunito.txt in Resources */,
+				C7C1C75DFE040F361445FF70 /* OFL-ShantellSans.txt in Resources */,
+				84E34437651BA8A8F636C58D /* OFL-caveat.txt in Resources */,
+				1C62FA4AE31935CAC199CEA5 /* OFL-gaegu.txt in Resources */,
+				80D3BB34A7D2BADA2CDC032F /* OFL-patrickhand.txt in Resources */,
+				5C8C03A002737053EF0329F6 /* PatrickHand-Regular.ttf in Resources */,
+				38583D804DFFBDFAE4B34ED2 /* ShantellSans.ttf in Resources */,
+				0FDA4FF798C58999E9B15E73 /* bee.png in Resources */,
+				07BC2852AF4095A010D4CCCB /* sample-flower.jpg in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		182ADE205910426393B7D0B7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A02160B810B786F493F4BA7E /* Assets.xcassets in Resources */,
+				118F41FC5A310720E2DB807E /* Caveat.ttf in Resources */,
+				2B7634A55FA0986ECF0D80B9 /* Gaegu-Bold.ttf in Resources */,
+				6EAC03498994D45398081F69 /* InstrumentSerif-Regular.ttf in Resources */,
+				160AFC73C147DC89AA6E884E /* JetBrainsMono-SemiBold.ttf in Resources */,
+				620AABAFB6E300AB91438468 /* Nunito.ttf in Resources */,
+				146B81B78C669B3CD8ABAD46 /* OFL-InstrumentSerif.txt in Resources */,
+				57E0D7630C052D2B2B7632FD /* OFL-JetBrainsMono.txt in Resources */,
+				A5E02404DA4747A32C04866A /* OFL-Nunito.txt in Resources */,
+				A9056E9A58606729D8FC2F28 /* OFL-ShantellSans.txt in Resources */,
+				C0636EF999FAE933F226E51D /* OFL-caveat.txt in Resources */,
+				075EC148A6C8C58DA8628948 /* OFL-gaegu.txt in Resources */,
+				50CA4E49A02084F9B4CE78C4 /* OFL-patrickhand.txt in Resources */,
+				7B2CD37B8AB930CA71E86858 /* PatrickHand-Regular.ttf in Resources */,
+				19ED199EE59AA2A679B981BF /* ShantellSans.ttf in Resources */,
+				5754D3F91050CB893A6BEAF2 /* bee.png in Resources */,
+				DF8A67C7E90C2455868DD28D /* sample-flower.jpg in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		97AB7F95C9D2015CF2CCDE89 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				19B55F9EDE4D9EC72B1278F3 /* .Plugin.swift.swp in Resources */,
 				B3F0B98D7E7A983B65F20466 /* Assets.xcassets in Resources */,
 				6EED7C82AEA5BCD8C18363F5 /* Caveat.ttf in Resources */,
 				9BD2C2A12FA1021D70448B16 /* Gaegu-Bold.ttf in Resources */,
@@ -610,7 +828,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				FCEFBEBD9790B7CF04249A25 /* .Plugin.swift.swp in Resources */,
 				9596A0FE6A5B78D007D9E8C0 /* Caveat.ttf in Resources */,
 				2A30050B80FE5BA3C253C03F /* Gaegu-Bold.ttf in Resources */,
 				3E3A08B06B6AC02C850D9F8F /* InstrumentSerif-Regular.ttf in Resources */,
@@ -633,6 +850,88 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1A58A8D884328A7F67722F1C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				533427088B65246299A70C53 /* AppGroup.swift in Sources */,
+				5B52B3F583F62F80096B3CCA /* Calendar.swift in Sources */,
+				45343E10121402E8DCE3D262 /* CalendarData.swift in Sources */,
+				993F6FC52EDBA7253BF4637A /* CalendarLayout.swift in Sources */,
+				2C87F1C4B208F0E3C49C7E28 /* CalendarModels.swift in Sources */,
+				D396022FF6D6E1CC26BFA6DD /* CalendarWidget.swift in Sources */,
+				08EC54FF5C6ED1580F99ED7D /* Clock.swift in Sources */,
+				213CCC9407C2B0C9B107E7DC /* ClockDial.swift in Sources */,
+				617C3334534307A9DE1F09C5 /* ClockModels.swift in Sources */,
+				6E25B30D6CFB362D96F8C015 /* ClockWidget.swift in Sources */,
+				CCC5A520F4E358255F3F1FE0 /* Countdown.swift in Sources */,
+				22EC858CE638212F917EC8C4 /* CountdownWidget.swift in Sources */,
+				600102ADC34CEF9B307BA338 /* FormKit.swift in Sources */,
+				5A4526A22D442844EAB17179 /* Palette.swift in Sources */,
+				FAAC88FFCC86B22985878524 /* PhotoStore.swift in Sources */,
+				84BC4B08CDA01AE4406C2250 /* PhotoWidget.swift in Sources */,
+				6FE8E6A1E4DAB40BC5D475ED /* Photos.swift in Sources */,
+				A94509895811991520564A30 /* Platform.swift in Sources */,
+				6350E0A4136DA590157FBC42 /* Plugin.swift in Sources */,
+				59816500921EAE6C3CE7177A /* Quote.swift in Sources */,
+				5EF809DA636D9DE1678EE74F /* QuoteLibrary.swift in Sources */,
+				F5E8BE6C1A0F7F44CD0CE44A /* QuoteWidget.swift in Sources */,
+				A60BF837F1C511B5EDFC1209 /* Rotation.swift in Sources */,
+				9A8140CDC0D9A0BF443B7959 /* ScreenBeeWidgets.swift in Sources */,
+				08D2C0DBC541A05A78F58D96 /* Setup.swift in Sources */,
+				1B2CE87BF85DCBBB18734052 /* SetupProvider.swift in Sources */,
+				35B56FCB65F02D82B38C01A8 /* SetupStore.swift in Sources */,
+				18411C725082134039ACB23D /* Sketch.swift in Sources */,
+				2B02BC7CC4EA00C253A1129A /* Weather.swift in Sources */,
+				D1F50C3B3B18B3D8A2F53516 /* WeatherArt.swift in Sources */,
+				6768BEBD5FAF407E605EE805 /* WeatherData.swift in Sources */,
+				E09A584A8C6E6FBD9A438CF5 /* WeatherWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1E8165323B2B92C388069E64 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				96D1F37F17BA962CDCDCF023 /* AppGroup.swift in Sources */,
+				141A1DA4F333F88C3BB26DCE /* Backup.swift in Sources */,
+				519074DDC20DA05BE59668BA /* Calendar.swift in Sources */,
+				2D4D77029C36810872AC25EF /* CalendarData.swift in Sources */,
+				0D935C548A93EDF0ECC9CC3A /* CalendarLayout.swift in Sources */,
+				E861ED5F59F7DDB2B527AAAD /* CalendarModel.swift in Sources */,
+				820456D7A24A83A332EA5256 /* CalendarModels.swift in Sources */,
+				143C4CF5399944E31F498321 /* CalendarScreen.swift in Sources */,
+				C05EB7871E353EB0CECC2E2D /* Clock.swift in Sources */,
+				9D3ACD307E8F88FF98860A47 /* ClockDial.swift in Sources */,
+				1B0100BC3B8B122305F7AEC7 /* ClockModels.swift in Sources */,
+				425E4C63926E1BE85B749CE9 /* Countdown.swift in Sources */,
+				F088A95DE312143396D0D1AE /* EventViews.swift in Sources */,
+				FB9983ECC1D8C0BB0583618E /* FormKit.swift in Sources */,
+				51E78B4EC8693FE53CDF4BD0 /* GalleryView.swift in Sources */,
+				D7FDD192841C50F529262174 /* Library.swift in Sources */,
+				6C64BD1A79B8D1FE98D6EA47 /* MyWidgetsView.swift in Sources */,
+				8FD7ECC7B8B4D2C1C7DBBC98 /* Palette.swift in Sources */,
+				D5C72CCB9C47BB2857AFD1A0 /* PhotoStore.swift in Sources */,
+				65FB8B4033B4A958FAFD5D61 /* Photos.swift in Sources */,
+				B8ACA63C02ED6143AED0B008 /* Platform.swift in Sources */,
+				E81CAF55928089DB975D5E59 /* Plugin.swift in Sources */,
+				9545DA9CE24018AEABB6030C /* Quote.swift in Sources */,
+				921CA9135A7D3DA1A872B68D /* QuoteLibrary.swift in Sources */,
+				95BFCB4E4F7ED7F56847CDE6 /* RootView.swift in Sources */,
+				969F7E1A9FBC681501E2A5F3 /* Rotation.swift in Sources */,
+				92BC287B277E8DE4362F7032 /* ScreenBeeApp.swift in Sources */,
+				33476A05896CB207F8B1702B /* SettingsView.swift in Sources */,
+				E90D9A45EAB7E479E17BA5BC /* Setup.swift in Sources */,
+				9DD3BE905E790C49A56283F7 /* SetupEditorView.swift in Sources */,
+				4DE5AA7D340B015D72C73FCF /* SetupStore.swift in Sources */,
+				A36E0A42B39AD7CE6BF2F6D3 /* Sketch.swift in Sources */,
+				47583CE7BB8591A7265E459F /* Weather.swift in Sources */,
+				4CEF093D6D7323E32C37C5E4 /* WeatherArt.swift in Sources */,
+				AC6C8556BB387DF09DCD8DD4 /* WeatherData.swift in Sources */,
+				2EF666C01870A9311A865D7D /* WidgetPreview.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		21C9781E3369D1E9A5EABE0D /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -657,6 +956,7 @@
 				7D021E354ED046903B50CA40 /* Palette.swift in Sources */,
 				44FB3A7181339A32C82F3402 /* PhotoStore.swift in Sources */,
 				D0CBB07C8E82E2699434452C /* Photos.swift in Sources */,
+				6BAF20B15BAC06775D71433B /* Platform.swift in Sources */,
 				4F8C6A82B3D2676B378457B5 /* Plugin.swift in Sources */,
 				7926FF9831AE14B6561E90A4 /* Quote.swift in Sources */,
 				98B532DA4D1009B9A2112839 /* QuoteLibrary.swift in Sources */,
@@ -710,6 +1010,7 @@
 				BEA81FBB24086BA83EE5CC0D /* PhotoStore.swift in Sources */,
 				F7704C9CBFC9A989953F4AEA /* PhotoWidget.swift in Sources */,
 				EB1777C5AEDDFDE7B119B0DF /* Photos.swift in Sources */,
+				369C6EC41B6A2B0CA1279701 /* Platform.swift in Sources */,
 				BF4F25B3EF777BB242961FDF /* Plugin.swift in Sources */,
 				2D3DDFC447197D3BBCBC63B6 /* Quote.swift in Sources */,
 				2786FC01D622C27336C71504 /* QuoteLibrary.swift in Sources */,
@@ -733,6 +1034,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		3D4E6F3B48A006AE9E8157B6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 39E6BDBA93D5ED244B89C366 /* ScreenBeeMacWidgets */;
+			targetProxy = 6AEBF52F652945C87A11315A /* PBXContainerItemProxy */;
+		};
 		5CF915C3FDCBE9319B77F5E5 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 5F5735447DE2852867DB5691 /* ScreenBeeWidgets */;
@@ -820,7 +1126,6 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 6.0;
@@ -847,6 +1152,29 @@
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
+		};
+		574169C457DB023C4B311383 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Mac/ScreenBeeMacWidgets.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Mac/WidgetsInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "ScreenBee Widgets";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "ScreenBee shows events from the calendars you pick in its Calendar widget. Your calendar accounts handle syncing; ScreenBee uploads nothing.";
+				INFOPLIST_KEY_NSLocationUsageDescription = "ScreenBee uses your rough location to show the weather where you are, only if you choose “Where I am”.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_PREFIX).screenbee.mac.widgets";
+				PRODUCT_NAME = ScreenBeeWidgets;
+				SDKROOT = macosx;
+			};
+			name = Release;
 		};
 		5ADA479E1B30E3DE6F056DFE /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -908,10 +1236,57 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		6143CBA3B3027109123270BF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Mac/ScreenBeeMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Mac/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ScreenBee;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "ScreenBee shows events from the calendars you pick in its Calendar widget, and adds events you create to the calendar you choose. Your calendar accounts handle syncing; ScreenBee uploads nothing.";
+				INFOPLIST_KEY_NSLocationUsageDescription = "ScreenBee uses your rough location to show the weather where you are, only if you choose “Where I am”.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "ScreenBee uses your rough location to show the weather where you are, only if you choose “Where I am”.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_PREFIX).screenbee.mac";
+				PRODUCT_NAME = ScreenBee;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		6D153F05E7987812A7369AFB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Mac/ScreenBeeMacWidgets.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Mac/WidgetsInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "ScreenBee Widgets";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "ScreenBee shows events from the calendars you pick in its Calendar widget. Your calendar accounts handle syncing; ScreenBee uploads nothing.";
+				INFOPLIST_KEY_NSLocationUsageDescription = "ScreenBee uses your rough location to show the weather where you are, only if you choose “Where I am”.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_PREFIX).screenbee.mac.widgets";
+				PRODUCT_NAME = ScreenBeeWidgets;
+				SDKROOT = macosx;
 			};
 			name = Debug;
 		};
@@ -931,6 +1306,31 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ScreenBee.app/ScreenBee";
 			};
 			name = Release;
+		};
+		7FA76EE487AA31F51E013695 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Mac/ScreenBeeMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Mac/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ScreenBee;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = "ScreenBee shows events from the calendars you pick in its Calendar widget, and adds events you create to the calendar you choose. Your calendar accounts handle syncing; ScreenBee uploads nothing.";
+				INFOPLIST_KEY_NSLocationUsageDescription = "ScreenBee uses your rough location to show the weather where you are, only if you choose “Where I am”.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "ScreenBee uses your rough location to show the weather where you are, only if you choose “Where I am”.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(BUNDLE_PREFIX).screenbee.mac";
+				PRODUCT_NAME = ScreenBee;
+				SDKROOT = macosx;
+			};
+			name = Debug;
 		};
 		A9EA932B2C6A89909239FBA4 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -1003,6 +1403,24 @@
 			buildConfigurations = (
 				5ADA479E1B30E3DE6F056DFE /* Debug */,
 				24F6016D9548E706DE8BD56F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2D78B98717C52C290A5E9125 /* Build configuration list for PBXNativeTarget "ScreenBeeMacWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6D153F05E7987812A7369AFB /* Debug */,
+				574169C457DB023C4B311383 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		4C7AEA0FE4DA4AC97B0A3510 /* Build configuration list for PBXNativeTarget "ScreenBeeMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7FA76EE487AA31F51E013695 /* Debug */,
+				6143CBA3B3027109123270BF /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

@@ -354,7 +354,7 @@ struct WeatherPlaceRows: View {
         }
         if spot.here && !allowed {
             FormButtonRow(title: "Allow location in Settings", systemImage: "location.slash") {
-                if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) }
+                if let u = Platform.settingsURL { openURL(u) }
             }
         } else if failed {
             FormButtonRow(title: "Couldn’t get the weather. Try again", systemImage: "arrow.clockwise") { Task { await load() } }
@@ -402,9 +402,9 @@ private struct WeatherPlacePicker: View {
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
             .background(Palette.canvas)
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search towns and cities")
+            .alwaysSearchable(text: $query, prompt: "Search towns and cities")
             .navigationTitle("Weather for")
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineTitle()
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
             .task(id: trimmed) { await search() }
         }

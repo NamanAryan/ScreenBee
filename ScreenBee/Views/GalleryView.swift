@@ -8,10 +8,15 @@ struct GalleryView: View {
     @State private var appeared = false
 
     private var columns: [GridItem] {
+        #if os(macOS)
+        // As many cards as fit the window.
+        return [GridItem(.adaptive(minimum: 158, maximum: 158), spacing: 22, alignment: .topLeading)]
+        #else
         // One column once captions no longer fit two.
-        typeSize >= .accessibility1
+        return typeSize >= .accessibility1
             ? [GridItem(.flexible(), alignment: .leading)]
             : [GridItem(.fixed(158), spacing: 22, alignment: .topLeading), GridItem(.fixed(158), alignment: .topLeading)]
+        #endif
     }
 
     var body: some View {
@@ -38,7 +43,7 @@ struct GalleryView: View {
             .clearsTabBar()
             .background(Palette.canvas)
             .navigationTitle("Gallery")
-            .toolbar(.hidden, for: .navigationBar)
+            .hidesSystemBar()
             .navigationDestination(for: String.self) { kind in
                 SetupEditorView(setup: Plugins.newSetup(for: kind), isNew: true, backTitle: "Gallery") {
                     state.galleryPath = []

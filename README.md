@@ -4,7 +4,7 @@
 
 <h1 align="center">ScreenBee</h1>
 
-<p align="center">A playful, hand-drawn <b>Home Screen widget store</b> for iPhone.<br>
+<p align="center">A playful, hand-drawn <b>Home Screen widget store</b> for iPhone and Mac.<br>
 Make a widget setup in the app, then pick it from the widget's <b>Edit Widget</b> screen. No account, no servers.</p>
 
 <p align="center">
@@ -79,11 +79,22 @@ You need a **Mac** and an **iPhone** with iOS 18 or later. It's free; you don't 
 
 > With a free Apple ID the app stops opening after **7 days**. Plug in and press ▶︎ Run again to renew it. Your widgets and events are kept.
 
+## Install on your Mac
+
+You need a Mac with **macOS 15** or later and Xcode. It's free too. The Mac app has every widget except Steps, because the Mac has no Health app. Its setups are separate from your iPhone's; use **Settings › Backup** to copy them across.
+
+1. Do steps **1 to 5** above (Xcode, download, `Config.xcconfig`, open the project, sign in).
+2. **Pick your team** for **ScreenBeeMac** and **ScreenBeeMacWidgets** under *Targets* (Signing & Capabilities › Team).
+3. **Choose the Mac app**: at the top of the Xcode window, set the scheme to **ScreenBeeMac** and the destination to **My Mac**, then press **▶︎ Run**.
+4. **Keep it**: in Xcode choose **Product › Show Build Folder in Finder**, open **Products › Debug**, and drag **ScreenBee** into your **Applications** folder. Open it from there from now on.
+5. **Add a widget**: right-click the desktop, choose **Edit Widgets**, and search for **ScreenBee**. Pick a setup with right-click › **Edit "…"** on the widget.
+
 <details>
 <summary>Developer notes</summary>
 
 - The Xcode project is generated from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen). After changing `project.yml`, run `xcodegen generate`.
 - `BUNDLE_PREFIX` in `Config.xcconfig` sets the bundle IDs and the App Group in one place. You can also put your team ID in `DEVELOPMENT_TEAM` there instead of picking it in Xcode.
+- On the Mac the App Group is `TEAMID.<BUNDLE_PREFIX>.screenbee` (team-prefixed, so it needs no paid account).
 - Tests: `xcodebuild test -project ScreenBee.xcodeproj -scheme ScreenBee -destination 'platform=iOS Simulator,name=iPhone 17e'`
 
 </details>

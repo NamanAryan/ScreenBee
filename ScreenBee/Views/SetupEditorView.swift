@@ -58,6 +58,7 @@ struct SetupEditorView: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
                 .padding(.bottom, 40)
+                .readableWidth(640)
                 .animation(.spring(response: 0.35, dampingFraction: 0.85), value: tab)
             }
             .scrollDismissesKeyboard(.interactively)
@@ -72,7 +73,7 @@ struct SetupEditorView: View {
             }
         }
         .background(Palette.canvas)
-        .toolbar(.hidden, for: .navigationBar)
+        .hidesSystemBar()
         .navigationBarBackButtonHidden()
         .sensoryFeedback(.success, trigger: saved)
         .onAppear {
@@ -356,6 +357,17 @@ private struct StyleTab: View {
         .accessibilityAddTraits(on ? .isSelected : [])
     }
 
+    #if os(macOS)
+    /// The Mac's colour panel; updates live as you pick.
+    private var customAccent: some View {
+        ColorPicker("Custom colour", selection: Binding(
+            get: { RGB(hex: style.accentHex).color },
+            set: { style.accentHex = $0.hexString }
+        ), supportsOpacity: false)
+        .labelsHidden()
+        .overlay { ColorDot(fill: isCustomAccent ? RGB(hex: style.accentHex).color : nil, selected: isCustomAccent, seed: 99).allowsHitTesting(false) }
+    }
+    #else
     private var customAccent: some View {
         Button { showColorPicker = true } label: {
             ColorDot(fill: isCustomAccent ? RGB(hex: style.accentHex).color : nil, selected: isCustomAccent, seed: 99)
@@ -369,8 +381,10 @@ private struct StyleTab: View {
                 .ignoresSafeArea()
         }
     }
+    #endif
 }
 
+#if os(iOS)
 /// Apple's full colour picker; updates live as you pick.
 private struct ColorPickerSheet: UIViewControllerRepresentable {
     @Binding var hex: String
@@ -378,7 +392,7 @@ private struct ColorPickerSheet: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UIColorPickerViewController {
         let vc = UIColorPickerViewController()
         vc.supportsAlpha = false
-        vc.selectedColor = RGB(hex: hex).uiColor
+        vc.selectedColor = RGB(hex: hex).platformColor
         vc.title = "Accent colour"
         vc.delegate = context.coordinator
         return vc
@@ -397,6 +411,8 @@ private struct ColorPickerSheet: UIViewControllerRepresentable {
         }
     }
 }
+
+#endif
 
 private struct ChoosePhotoLabel: View {
     let photo: String?

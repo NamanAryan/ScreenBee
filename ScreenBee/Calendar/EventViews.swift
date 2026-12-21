@@ -61,7 +61,7 @@ struct EventDetailView: View {
                                 } label: {
                                     HStack(spacing: 8) {
                                         Image(systemName: "arrow.up.forward.app")
-                                        Text("Move to an iPhone calendar")
+                                        Text("Move to an \(Platform.device) calendar")
                                         Spacer()
                                     }
                                     .appFont(16, .medium)
@@ -199,7 +199,7 @@ struct EventEditorView: View {
             .scrollDismissesKeyboard(.interactively)
             .background(Palette.canvas)
             .navigationTitle(isNew ? "New event" : "Edit event")
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineTitle()
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
@@ -261,7 +261,7 @@ struct EventEditorView: View {
                 DestinationPicker(title: "Calendar", selection: $draft.destination, calendars: model.writableCalendars)
             }
             if model.status == .notDetermined {
-                FormButtonRow(title: "Connect iPhone calendars", systemImage: "calendar.badge.plus") {
+                FormButtonRow(title: "Connect \(Platform.device) calendars", systemImage: "calendar.badge.plus") {
                     Task { await model.connect() }
                 }
             }
@@ -270,8 +270,8 @@ struct EventEditorView: View {
 
     private var footer: String {
         switch draft.destination {
-        case .local: "Kept on this iPhone only. No calendar access needed."
-        case .phone: "Saved in your iPhone calendar; its account syncs it to your other devices."
+        case .local: "Kept on this \(Platform.device) only. No calendar access needed."
+        case .phone: "Saved in your \(Platform.device) calendar; its account syncs it to your other devices."
         }
     }
 

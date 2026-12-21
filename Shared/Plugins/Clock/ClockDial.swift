@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 import WidgetKit
 
 /// A round clock face with hands: plain, the bee's, or a flower. Fills the square it's given.
@@ -202,7 +201,7 @@ struct ClockDial: View {
     private func bee(_ d: CGFloat) -> some View {
         Group {
             if let img = BeeMark.small {
-                Image(uiImage: img).resizable().widgetAccentedRenderingMode(.desaturated).scaledToFit()
+                img.resizable().widgetAccentedRenderingMode(.desaturated).scaledToFit()
             } else {
                 Text("🐝").font(.system(size: d * 0.18))
             }

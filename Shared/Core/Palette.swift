@@ -1,6 +1,5 @@
 import CoreText
 import SwiftUI
-import UIKit
 
 /// sRGB colour with the maths the handoff needs (mixing, WCAG contrast).
 struct RGB: Hashable, Sendable {
@@ -40,14 +39,13 @@ struct RGB: Hashable, Sendable {
     }
 
     var color: Color { Color(.sRGB, red: r, green: g, blue: b) }
-    var uiColor: UIColor { UIColor(red: r, green: g, blue: b, alpha: 1) }
+    var platformColor: PlatformColor { Platform.color(r, g, b) }
 }
 
 extension Color {
     /// sRGB hex of a picked colour (clamped).
     var hexString: String {
-        var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
-        UIColor(self).getRed(&r, green: &g, blue: &b, alpha: &a)
+        let (r, g, b) = Platform.rgba(self)
         func byte(_ x: CGFloat) -> Int { Int((min(max(x, 0), 1) * 255).rounded()) }
         return String(format: "#%02X%02X%02X", byte(r), byte(g), byte(b))
     }
@@ -82,13 +80,11 @@ enum Palette {
     }
 
     static func dynamic(_ light: RGB, _ dark: RGB) -> Color {
-        let l = light.uiColor, d = dark.uiColor
-        return Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? d : l })
+        Platform.dynamic(light: light.platformColor, dark: dark.platformColor)
     }
 
     static func dynamic(_ light: Color, _ dark: Color) -> Color {
-        let l = UIColor(light), d = UIColor(dark)
-        return Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? d : l })
+        Platform.dynamic(light: PlatformColor(light), dark: PlatformColor(dark))
     }
 }
 
@@ -233,7 +229,7 @@ struct WidgetBackground: View {
         if let name = look.photo, let image = PhotoStore.load(name, maxPixel: maxPixel) {
             ZStack {
                 Color.black
-                    .overlay { Image(uiImage: image).resizable().scaledToFill() }
+                    .overlay { Image(platformImage: image).resizable().scaledToFill() }
                     .clipped()
                 LinearGradient(stops: [.init(color: .clear, location: 0.4), .init(color: .black.opacity(0.5), location: 1)],
                                startPoint: .top, endPoint: .bottom)

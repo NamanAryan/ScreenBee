@@ -67,7 +67,7 @@ struct CalendarScreen: View {
             }
         }
         .background(Palette.canvas)
-        .toolbar(.hidden, for: .navigationBar)
+        .hidesSystemBar()
         .navigationBarBackButtonHidden()
         .sheet(item: $detail) { e in
             EventDetailView(event: e).environment(model)
@@ -244,7 +244,7 @@ struct CalendarScreen: View {
                 .sketchCard(radius: 16, seed: 78)
             }
             if !model.hasAccess && model.status != .notDetermined && config.phoneCalendarFilter?.isEmpty != true {
-                Text("iPhone calendars are off for ScreenBee, so only ScreenBee events show. Turn on Full Access in Settings › Apps › ScreenBee › Calendars.")
+                Text("\(Platform.device) calendars are off for ScreenBee, so only ScreenBee events show. Turn on Full Access in \(Platform.calendarSettings).")
                     .appFont(12.5, relativeTo: .caption)
                     .foregroundStyle(Palette.ink2)
                     .padding(.horizontal, 6)

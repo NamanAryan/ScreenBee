@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 // Hand-drawn look, from the logo: ink outlines that wobble a little, and a flat fill
 // printed slightly off-register behind them.
@@ -152,27 +151,28 @@ struct BeeMark: View {
     var bobbing = false
     @State private var up = false
 
-    static let image: UIImage? = {
+    static let image: Image? = full.map { Image(decorative: $0, scale: 3) }
+
+    private static let full: CGImage? = {
         guard let url = Bundle.main.url(forResource: "bee", withExtension: "png"),
-              let data = try? Data(contentsOf: url),
-              let cg = UIImage(data: data)?.cgImage else { return nil }
-        return UIImage(cgImage: cg, scale: 3, orientation: .up)
+              let src = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        return CGImageSourceCreateImageAtIndex(src, 0, nil)
     }()
 
     /// Small copy of the logo bee: a widget holds hours of clock faces at once.
-    static let small: UIImage? = {
-        guard let full = image else { return nil }
-        let h: CGFloat = 180
-        let size = CGSize(width: h * full.size.width / full.size.height, height: h)
-        let format = UIGraphicsImageRendererFormat()
-        format.scale = 1
-        return UIGraphicsImageRenderer(size: size, format: format).image { _ in full.draw(in: CGRect(origin: .zero, size: size)) }
+    static let small: Image? = {
+        guard let full, let src = CGImageSourceCreateWithURL(Bundle.main.url(forResource: "bee", withExtension: "png")! as CFURL, nil),
+              let cg = CGImageSourceCreateThumbnailAtIndex(src, 0, [
+                  kCGImageSourceCreateThumbnailFromImageAlways: true,
+                  kCGImageSourceThumbnailMaxPixelSize: 180 * max(full.width, full.height) / full.height,
+              ] as CFDictionary) else { return nil }
+        return Image(decorative: cg, scale: 1)
     }()
 
     var body: some View {
         Group {
             if let img = Self.image {
-                Image(uiImage: img).resizable().scaledToFit()
+                img.resizable().scaledToFit()
             } else {
                 Text("🐝").font(.system(size: height * 0.7))
             }

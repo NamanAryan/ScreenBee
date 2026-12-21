@@ -451,7 +451,7 @@ struct ClockEditor: View {
         switch status {
         case .fullAccess: EmptyView()
         case .notDetermined:
-            FormButtonRow(title: "Connect iPhone calendars", systemImage: "calendar.badge.plus") {
+            FormButtonRow(title: "Connect \(Platform.device) calendars", systemImage: "calendar.badge.plus") {
                 Task {
                     _ = await CalendarData.requestAccess()
                     ClockEvents.forget()
@@ -460,7 +460,7 @@ struct ClockEditor: View {
             }
         default:
             FormButtonRow(title: "Allow calendars in Settings", systemImage: "gearshape") {
-                if let u = URL(string: UIApplication.openSettingsURLString) { openURL(u) }
+                if let u = Platform.settingsURL { openURL(u) }
             }
         }
     }
@@ -557,7 +557,7 @@ private struct CityPicker: View {
         NavigationStack {
             List {
                 if offersHere && query.isEmpty {
-                    row("Wherever I am", detail: "Follows your iPhone") { pick(nil) }
+                    row("Wherever I am", detail: "Follows your \(Platform.device)") { pick(nil) }
                 }
                 ForEach(results) { c in
                     row(c.name, detail: ClockTime(.now, zone: c.timeZone).format(.dateTime.hour().minute())) { pick(c) }
@@ -567,9 +567,9 @@ private struct CityPicker: View {
             .scrollContentBackground(.hidden)
             .background(Palette.canvas)
             .overlay { if results.isEmpty { Text("No city called “\(query)”").appFont(16).foregroundStyle(Palette.ink2) } }
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Search cities")
+            .alwaysSearchable(text: $query, prompt: "Search cities")
             .navigationTitle("Pick a city")
-            .navigationBarTitleDisplayMode(.inline)
+            .inlineTitle()
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
         }
         .tint(Palette.actionText)

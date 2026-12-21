@@ -52,7 +52,7 @@ struct ClockConfig: Codable, Hashable, Sendable {
         var id: String { rawValue }
         var label: String {
             switch self {
-            case .phone: "Like iPhone"
+            case .phone: "Like \(Platform.device)"
             case .h12: "12-hour"
             case .h24: "24-hour"
             }

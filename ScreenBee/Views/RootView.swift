@@ -33,6 +33,7 @@ struct RootView: View {
         .overlay(alignment: .bottom) {
             if state.showsTabBar {
                 TabBar()
+                    .frame(maxWidth: Platform.isMac ? 460 : .infinity)
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { state.tabBarHeight = $0 }
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
@@ -250,6 +251,7 @@ struct RootView: View {
                 print("SBWEATHER ready")
             }
         }
+        #if os(iOS)
         if d.bool(forKey: "sbBottom") {
             // Dev only: scrolls every screen as far down as a finger could.
             Task {
@@ -267,6 +269,7 @@ struct RootView: View {
                 }
             }
         }
+        #endif
         if let link = d.string(forKey: "sbOpen").flatMap(URL.init(string:)) { open(link) }
         // `-sbSeedSetups 1` adds one sample of each widget; `-sbCalendar yyyy-MM-dd[,agenda]` opens the first calendar.
         if d.bool(forKey: "sbSeedSetups") && library.setups.isEmpty {

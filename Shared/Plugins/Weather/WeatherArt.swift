@@ -139,7 +139,7 @@ struct WeatherBee: View {
                     .stroke(look.ink, style: StrokeStyle(lineWidth: max(1.4, h * 0.022), lineCap: .round))
                 }
                 if let img = BeeMark.small {
-                    Image(uiImage: img).resizable().widgetAccentedRenderingMode(.desaturated).scaledToFit()
+                    img.resizable().widgetAccentedRenderingMode(.desaturated).scaledToFit()
                         .frame(height: h * (wet ? 0.66 : 0.8))
                         .position(x: w * 0.46, y: h * (wet ? 0.66 : 0.55))
                 }
