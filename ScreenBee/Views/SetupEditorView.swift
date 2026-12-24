@@ -201,7 +201,7 @@ private struct PreviewStage: View {
                 .accessibilityLabel("\(family.label) preview")
             if families.count > 1 {
                 SketchSegmented(options: families, selection: $family, label: { $0.label }, font: AppFonts.hand(14, weight: 650))
-                    .frame(width: families.contains(where: \.isAccessory) ? 300 : 230)
+                    .frame(width: families.count > 3 ? 350 : (families.contains(where: \.isAccessory) ? 300 : 230))
             }
         }
         .frame(maxWidth: .infinity)

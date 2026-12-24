@@ -28,7 +28,12 @@
 | <img src="docs/screenshots/clock-faces.png" width="250"> | <img src="docs/screenshots/clock-cities.png" width="250"> | <img src="docs/screenshots/weather.png" width="250"> |
 | Five faces, from analog to a bee | Up to four more cities | Any town, or where you are |
 
-Also **Photos** (your pictures on rotation) and **Steps** (a Lock Screen ring for your daily step goal, iPhone only).
+| Steps | Steps on the Lock Screen |
+|:---:|:---:|
+| <img src="docs/screenshots/steps-home.png" width="300"> | <img src="docs/screenshots/steps-lock.png" width="300"> |
+| Your step goal as a ring, with your week on medium. Tap once for ↻ to update now | Ring, bar or one line under the clock (iPhone only) |
+
+Also **Photos**: your pictures on rotation.
 
 ## Make it yours
 

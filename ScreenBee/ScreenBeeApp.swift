@@ -8,7 +8,12 @@ struct ScreenBeeApp: App {
     @State private var calendar = CalendarModel()
     @Environment(\.scenePhase) private var phase
 
-    init() { _ = AppFonts.registered }
+    init() {
+        _ = AppFonts.registered
+        #if os(iOS)
+        StepsStore.watch()
+        #endif
+    }
 
     var body: some Scene {
         WindowGroup {

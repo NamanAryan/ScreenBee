@@ -27,11 +27,11 @@ enum StepsPlugin: WidgetPlugin {
     static let info = PluginInfo(
         kind: "steps",
         title: "Steps",
-        blurb: "Your steps today, on the Lock Screen.",
+        blurb: "Your steps today, on any screen.",
         detail: "A ring that fills as you walk\ntowards your daily goal.",
         symbol: "shoeprints.fill",
-        families: [.accessoryCircular, .accessoryRectangular, .accessoryInline],
-        photoBackground: false
+        families: [.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline],
+        defaultTheme: .mint
     )
 
     static var defaultConfig: StepsConfig { StepsConfig() }
@@ -44,15 +44,17 @@ enum StepsPlugin: WidgetPlugin {
 
     static func prepare(_ config: StepsConfig, setupID: UUID, now: Date) async { await StepsStore.refresh(now: now) }
 
-    /// Now, and midnight so the count starts again even if iOS is slow to refresh.
+    /// Now, when the refresh button hides again, and midnight so the count starts again even if iOS is slow to refresh.
     static func refreshDates(_ config: StepsConfig, setupID: UUID, now: Date) -> [Date] {
+        var dates = [now]
+        if let hide = StepsReveal.until(setupID), hide > now { dates.append(hide) }
         let today = Calendar.current.startOfDay(for: now)
-        guard let midnight = Calendar.current.date(byAdding: .day, value: 1, to: today) else { return [now] }
-        return [now, midnight]
+        if let midnight = Calendar.current.date(byAdding: .day, value: 1, to: today) { dates.append(midnight) }
+        return dates
     }
 
-    /// iOS decides in the end; asking every 15 minutes keeps the count close.
-    static func reloadDate(_ config: StepsConfig, now: Date) -> Date? { now.addingTimeInterval(15 * 60) }
+    /// iOS decides in the end; asking every 5 minutes keeps the count close when it has refreshes to spare.
+    static func reloadDate(_ config: StepsConfig, now: Date) -> Date? { now.addingTimeInterval(5 * 60) }
 }
 
 /// Lock Screen views. iOS tints them, so they use plain primary/secondary styles.
@@ -71,6 +73,7 @@ struct StepsView: View {
     var body: some View {
         Group {
             switch ctx.family {
+            case .systemSmall, .systemMedium: StepsHomeView(config: config, ctx: ctx, steps: steps)
             case .accessoryRectangular: rectangle
             case .accessoryInline: inline
             default: circle
@@ -187,10 +190,10 @@ struct StepsEditor: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
         }
-        FormSection(footer: "Shows just the ring on your wallpaper, without the soft circle behind it.") {
+        FormSection(footer: "Lock Screen circle: just the ring on your wallpaper, without the soft circle behind it.") {
             FormToggleRow("Transparent", isOn: $config.transparent)
         }
-        FormSection("Health", footer: "Steps come from the Health app. iPhone keeps Health locked while the phone is, so the widget shows the count from when you last unlocked.") {
+        FormSection("Health", footer: "Steps come from the Health app. iPhone keeps Health locked while the phone is, so the widget shows the count from when you last unlocked. On the Home Screen, tap the widget once to show ↻, then tap ↻ to update now.") {
             if !StepsStore.isAvailable {
                 FormRow("Health") { Text("Not on this device") }
             } else if needsAsking {
@@ -222,6 +225,9 @@ struct StepsEditor: View {
             today = n
         }
         StepsChanges.shared.bump()
-        if !ask { WidgetCenter.shared.reloadTimelines(ofKind: StepsPlugin.info.kind) }
+        if !ask {
+            StepsStore.watch()
+            WidgetCenter.shared.reloadTimelines(ofKind: StepsPlugin.info.kind)
+        }
     }
 }

@@ -1,5 +1,6 @@
 import EventKit
 import SwiftUI
+import WidgetKit
 
 /// How the app itself looks; widgets have their own themes.
 enum Appearance: String, CaseIterable, Identifiable {
@@ -143,6 +144,9 @@ struct RootView: View {
                     .padding(.top, 50).padding(.horizontal, 8)
                 }
                 .background(Palette.canvas)
+            } else if let arg = UserDefaults.standard.string(forKey: "sbSteps") {
+                // Dev only: `-sbSteps home|lock` shows the Steps sample at Home Screen or Lock Screen sizes.
+                StepsDebugSheet(lock: arg == "lock")
             } else if let kind = UserDefaults.standard.string(forKey: "sbLarge") {
                 // Dev only: `-sbLarge <kind>` shows one widget's large + medium at full size.
                 VStack(spacing: 12) {
@@ -518,5 +522,46 @@ enum DebugEvents {
         all.append(gym)
         try? store.save(store.load() + all)
     }
+}
+#endif
+
+#if DEBUG
+/// Dev only: the Steps sample in a few styles, for README screenshots.
+struct StepsDebugSheet: View {
+    let lock: Bool
+
+    var body: some View {
+        #if os(iOS)
+        VStack(spacing: 14) {
+            if lock {
+                ForEach([.accessoryCircular, .accessoryRectangular, .accessoryInline] as [WidgetFamily], id: \.self) { f in
+                    WidgetPreview(setup: Self.sample(.mint), family: f, scale: f == .accessoryInline ? 1.3 : 1.6)
+                }
+            } else {
+                WidgetPreview(setup: Self.sample(.mint), family: .systemMedium, scale: 0.9)
+                HStack(spacing: 14) {
+                    WidgetPreview(setup: Self.sample(.honey, steps: 10_480), family: .systemSmall, scale: 0.9)
+                    WidgetPreview(setup: Self.sample(.navy, clean: true, steps: 3_150), family: .systemSmall, scale: 0.9)
+                }
+                WidgetPreview(setup: Self.sample(.peach, clean: true, steps: 8_020), family: .systemMedium, scale: 0.9)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Palette.canvas)
+        #else
+        EmptyView()
+        #endif
+    }
+
+    #if os(iOS)
+    static func sample(_ theme: SetupStyle.Theme, clean: Bool = false, steps: Int = 6_240) -> Setup {
+        var s = Plugins.sample(for: "steps")
+        s.id = UUID()
+        s.setConfig(StepsConfig(goal: 10_000, sample: steps))
+        s.style.theme = theme
+        if clean { s.style.finish = .clean; s.style.typeface = .rounded }
+        return s
+    }
+    #endif
 }
 #endif
