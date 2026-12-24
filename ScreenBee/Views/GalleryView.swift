@@ -49,6 +49,7 @@ struct GalleryView: View {
                     state.galleryPath = []
                     state.tab = .widgets
                 }
+                .id(kind)
             }
             .onAppear { appeared = true }
             .transaction { if reduceMotion { $0.animation = nil } }

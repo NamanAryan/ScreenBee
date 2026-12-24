@@ -34,6 +34,8 @@ struct MyWidgetsView: View {
                 case .edit(let id):
                     if let setup = library.setups.first(where: { $0.id == id }) {
                         SetupEditorView(setup: setup, isNew: false, backTitle: state.widgetsPath.count > 1 ? "Calendar" : "My Widgets")
+                            // A new editor per setup: jumping from one setup to another (e.g. a widget tap) must not keep the old one's draft.
+                            .id(setup.id)
                     }
                 case .calendar(let r):
                     CalendarScreen(route: r)

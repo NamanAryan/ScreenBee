@@ -23,6 +23,7 @@ struct RootView: View {
     @Environment(CalendarModel.self) private var calendarModel
     @AppStorage("appearance") private var appearance: Appearance = .light
     @State private var debugMatrix: String?
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         ZStack {
@@ -43,6 +44,12 @@ struct RootView: View {
         .background(Palette.canvas.ignoresSafeArea())
         .preferredColorScheme(appearance.scheme)
         .onOpenURL(perform: open)
+        #if os(iOS)
+        .onChange(of: scenePhase, initial: true) { _, new in
+            // A double tap on a Steps widget opens its setup, also when it starts the app.
+            if new == .active, let id = StepsTaps.takeOpenRequest() { open(DeepLink.setup(id)) }
+        }
+        #endif
         #if DEBUG
         .overlay {
             if let theme = UserDefaults.standard.string(forKey: "sbLayouts").flatMap(SetupStyle.Theme.init(rawValue:)) {

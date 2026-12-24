@@ -74,13 +74,24 @@ struct StepsView: View {
         Group {
             switch ctx.family {
             case .systemSmall, .systemMedium: StepsHomeView(config: config, ctx: ctx, steps: steps)
-            case .accessoryRectangular: rectangle
+            case .accessoryRectangular: lockTap(rectangle)
             case .accessoryInline: inline
-            default: circle
+            default: lockTap(circle)
             }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(steps.formatted()) of \(config.goal.formatted()) steps")
+    }
+
+    @Environment(\.widgetLinksEnabled) private var interactive
+
+    /// Lock Screen: one tap reads Health, a double tap opens the setup. iOS asks to unlock first.
+    @ViewBuilder private func lockTap(_ content: some View) -> some View {
+        if interactive {
+            Button(intent: StepsLockTapIntent(ctx.setupID)) { content }.buttonStyle(.plain)
+        } else {
+            content
+        }
     }
 
     private var circle: some View {
@@ -200,7 +211,7 @@ struct StepsEditor: View {
         FormSection(footer: "Lock Screen circle: just the ring on your wallpaper, without the soft circle behind it.") {
             FormToggleRow("Transparent", isOn: $config.transparent)
         }
-        FormSection("Health", footer: "Steps come from the Health app. iPhone keeps Health locked while the phone is, so the widget shows the count from when you last unlocked. On the Home Screen, tap the widget once to show ↻, then tap ↻ to update now.") {
+        FormSection("Health", footer: "Steps come from the Health app. iPhone keeps Health locked while the phone is, so the widget shows the count from when you last unlocked. Home Screen: tap once to show ↻, then tap ↻ to update now. Lock Screen: tap to update. Double-tap either to open this setup.") {
             if !StepsStore.isAvailable {
                 FormRow("Health") { Text("Not on this device") }
             } else if needsAsking {
