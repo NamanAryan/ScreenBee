@@ -101,7 +101,7 @@ struct StepsView: View {
                 Image(systemName: reached ? "checkmark" : info.symbol)
                     .font(.system(size: 11, weight: .bold))
                 Text(Self.short(steps))
-                    .font(AppFonts.hand(17, weight: 750))
+                    .font(number(17))
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
             }
@@ -114,7 +114,7 @@ struct StepsView: View {
             HStack(alignment: .firstTextBaseline, spacing: 4) {
                 Image(systemName: info.symbol).font(.system(size: 13, weight: .semibold))
                 Text(steps.formatted())
-                    .font(AppFonts.hand(24, weight: 750))
+                    .font(number(24))
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                 Text("steps").font(.system(size: 13, weight: .medium)).foregroundStyle(.secondary)
@@ -142,6 +142,13 @@ struct StepsView: View {
     }
 
     private var info: PluginInfo { StepsPlugin.info }
+
+    /// The count in the setup's font: hand-lettered for Hand-drawn, SF for Clean.
+    private func number(_ size: CGFloat) -> Font {
+        let face = ctx.look.face
+        if face.isPlayful { return face.words(size, weight: 750) }
+        return .system(size: size, weight: .bold, design: face == .rounded ? .rounded : (face == .serif ? .serif : (face == .mono ? .monospaced : .default)))
+    }
 
     /// 6,240 → "6.2k" only when it wouldn't fit.
     static func short(_ n: Int) -> String {

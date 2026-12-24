@@ -69,7 +69,16 @@ struct StepsHomeView: View {
     // MARK: Pieces
 
     private func text(_ size: CGFloat, _ weight: CGFloat = 600) -> Font {
-        face.isPlayful ? face.words(size, weight: weight) : .system(size: size, weight: weight > 650 ? .bold : .semibold, design: face == .rounded ? .rounded : .default)
+        face.isPlayful ? face.words(size, weight: weight) : .system(size: size, weight: weight > 650 ? .bold : .semibold, design: design)
+    }
+
+    private var design: Font.Design {
+        switch face {
+        case .rounded: .rounded
+        case .serif: .serif
+        case .mono: .monospaced
+        default: .default
+        }
     }
 
     private var circle: AnyShape { look.sketch ? AnyShape(SketchCircle(wobble: 0.035, seed: seed)) : AnyShape(Circle()) }

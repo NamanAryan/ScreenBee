@@ -145,8 +145,8 @@ struct RootView: View {
                 }
                 .background(Palette.canvas)
             } else if let arg = UserDefaults.standard.string(forKey: "sbSteps") {
-                // Dev only: `-sbSteps home|lock` shows the Steps sample at Home Screen or Lock Screen sizes.
-                StepsDebugSheet(lock: arg == "lock")
+                // Dev only: `-sbSteps home|lock[,clean]` shows the Steps sample at Home Screen or Lock Screen sizes.
+                StepsDebugSheet(lock: arg.hasPrefix("lock"), clean: arg.contains("clean"))
             } else if let kind = UserDefaults.standard.string(forKey: "sbLarge") {
                 // Dev only: `-sbLarge <kind>` shows one widget's large + medium at full size.
                 VStack(spacing: 12) {
@@ -529,13 +529,14 @@ enum DebugEvents {
 /// Dev only: the Steps sample in a few styles, for README screenshots.
 struct StepsDebugSheet: View {
     let lock: Bool
+    var clean = false
 
     var body: some View {
         #if os(iOS)
         VStack(spacing: 14) {
             if lock {
                 ForEach([.accessoryCircular, .accessoryRectangular, .accessoryInline] as [WidgetFamily], id: \.self) { f in
-                    WidgetPreview(setup: Self.sample(.mint), family: f, scale: f == .accessoryInline ? 1.3 : 1.6)
+                    WidgetPreview(setup: Self.sample(.mint, clean: clean), family: f, scale: f == .accessoryInline ? 1.3 : 1.6)
                 }
             } else {
                 WidgetPreview(setup: Self.sample(.mint), family: .systemMedium, scale: 0.9)
