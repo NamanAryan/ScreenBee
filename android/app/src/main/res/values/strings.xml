@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ScreenBee</string>
+    <string name="desc_countdown">Days until, or since</string>
+    <string name="desc_quote">A line for your day</string>
+    <string name="desc_photos">An album on rotation</string>
+    <string name="desc_calendar">Your month at a glance</string>
+    <string name="desc_clock">The time, here and there</string>
+    <string name="desc_weather">Umbrella or sunglasses?</string>
+    <string name="desc_steps">Your steps today</string>
+</resources>

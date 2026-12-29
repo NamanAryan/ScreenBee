@@ -1,0 +1,33 @@
+{
+  "note": "Shared by the Apple app (apple/Shared/Core/Palette.swift) and the Android app (android/app/src/main/java/com/namanaryan/screenbee/core/Look.kt). Change both when you change this.",
+  "app": {
+    "canvas": ["#FFFEFA", "#191815"],
+    "surface": ["#FFFFFF", "#24231F"],
+    "ink": ["#1E1B16", "#F4EFE4"],
+    "ink2": ["#5F5A50", "#B5AFA2"],
+    "ink3": ["#8A8476", "#8C8677"],
+    "separator": ["#E6E2D8", "#3A3833"],
+    "bed": ["#F6F3EA", "#2A2925"],
+    "actionText": ["#8A5F00", "#F6C445"],
+    "honey": "#F6C445",
+    "shadow": ["#F6C445", "#8A6A14"],
+    "onHoney": "#1E1B16"
+  },
+  "accents": { "Honey": "#F5B700", "Coral": "#E8553D", "Lavender": "#B9A6E8", "Sage": "#9DC3A5", "Sky": "#7FB7E6", "Ink": "#1E1B16" },
+  "themes": {
+    "paper":     { "solid": "#FFFEFA", "ink": "#1E1B16", "ink2": "#635E54", "dark": false, "label": "Light" },
+    "ink":       { "solid": "#1F1E1B", "ink": "#F4EFE4", "ink2": "#ABA597", "dark": true,  "label": "Dark" },
+    "honey":     { "solid": "#F6C445", "ink": "#1E1B16", "ink2": "#5A4410", "dark": false },
+    "sage":      { "solid": "#E3EDDD", "ink": "#1F2A22", "ink2": "#52625A", "dark": false },
+    "mist":      { "solid": "#E8EFF4", "ink": "#1B2128", "ink2": "#5A6571", "dark": false },
+    "peach":     { "solid": "#FFE3CF", "ink": "#2B1A10", "ink2": "#77482A", "dark": false },
+    "lilac":     { "solid": "#E9E0FA", "ink": "#221A33", "ink2": "#5B4D77", "dark": false },
+    "sky":       { "solid": "#DCEBFB", "ink": "#13233A", "ink2": "#475C77", "dark": false },
+    "mint":      { "solid": "#D8F3E6", "ink": "#12291F", "ink2": "#40665A", "dark": false },
+    "bubblegum": { "solid": "#FFD6E8", "ink": "#331423", "ink2": "#7A4460", "dark": false, "label": "Candy" },
+    "cherry":    { "solid": "#A82830", "ink": "#FFFFFF", "ink2": "#FFEAEA", "dark": true },
+    "navy":      { "solid": "#1C2541", "ink": "#F1F4FA", "ink2": "#A9B4CC", "dark": true,  "label": "Night" },
+    "cocoa":     { "solid": "#3B2A22", "ink": "#F6EDE6", "ink2": "#D6C4B8", "dark": true }
+  },
+  "fonts": "apple/Shared/Resources/Fonts (the Android build copies them from there)"
+}

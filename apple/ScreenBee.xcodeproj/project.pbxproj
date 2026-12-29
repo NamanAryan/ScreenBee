@@ -321,6 +321,7 @@
 		6FB13106B29C9899C93393AC /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
 		755860442AA76ED1E5FC779C /* CalendarLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarLayoutTests.swift; sourceTree = "<group>"; };
 		77DA5225CC8445E4956DF6A2 /* Plugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Plugin.swift; sourceTree = "<group>"; };
+		80C45431F4A55FD7988BCE89 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		8240D9DCE095AF7EBA31FBEA /* Clock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Clock.swift; sourceTree = "<group>"; };
 		82FA5BC46FE6B1FDB9050B84 /* WeatherData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherData.swift; sourceTree = "<group>"; };
 		8352B25C4F27A7F9A1F42D6F /* CountdownWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownWidget.swift; sourceTree = "<group>"; };
@@ -336,7 +337,6 @@
 		AE1011C38642155B5007F8FE /* ScreenBeeWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = ScreenBeeWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		B0DC0AC30BE0C63157108E19 /* StepsWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StepsWidget.swift; sourceTree = "<group>"; };
 		B44BC450526B1CD9C7CA308B /* ScreenBeeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenBeeApp.swift; sourceTree = "<group>"; };
-		B65B4ACFD113C24D1199970A /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		B816A5B66C241F83412E1253 /* PhotoStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoStore.swift; sourceTree = "<group>"; };
 		B86F55E307EE0C165FB90A85 /* Palette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Palette.swift; sourceTree = "<group>"; };
 		BD7D3E49F7E05FFCB3CF6EBD /* PhotoWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoWidget.swift; sourceTree = "<group>"; };
@@ -380,6 +380,15 @@
 				D7B0860766BB59C6FD97E938 /* CalendarModels.swift */,
 			);
 			path = Calendar;
+			sourceTree = "<group>";
+		};
+		1B4B96045AA1D06F1ADFB309 /* apple */ = {
+			isa = PBXGroup;
+			children = (
+				80C45431F4A55FD7988BCE89 /* Config.xcconfig */,
+			);
+			name = apple;
+			path = .;
 			sourceTree = "<group>";
 		};
 		1DE6462438A667EB135FF6D6 /* ScreenBee */ = {
@@ -474,15 +483,6 @@
 			path = Plugins;
 			sourceTree = "<group>";
 		};
-		A3C81D6AC5BF64B300CEC7BF /* WidgetApp */ = {
-			isa = PBXGroup;
-			children = (
-				B65B4ACFD113C24D1199970A /* Config.xcconfig */,
-			);
-			name = WidgetApp;
-			path = .;
-			sourceTree = "<group>";
-		};
 		A7C4642F207B7386B9624783 /* Views */ = {
 			isa = PBXGroup;
 			children = (
@@ -570,11 +570,11 @@
 		DF8961FC4B18AD0FF2E784DA = {
 			isa = PBXGroup;
 			children = (
+				1B4B96045AA1D06F1ADFB309 /* apple */,
 				1DE6462438A667EB135FF6D6 /* ScreenBee */,
 				DEC1688C1C7F6E6607F94122 /* ScreenBeeTests */,
 				C9382DCCFBB37D4310826B1A /* ScreenBeeWidgets */,
 				E12C42BF33AC023C837DCC95 /* Shared */,
-				A3C81D6AC5BF64B300CEC7BF /* WidgetApp */,
 				5B15D356CE30242617610DDD /* Products */,
 			);
 			sourceTree = "<group>";
@@ -1087,7 +1087,7 @@
 		};
 		24F6016D9548E706DE8BD56F /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B65B4ACFD113C24D1199970A /* Config.xcconfig */;
+			baseConfigurationReference = 80C45431F4A55FD7988BCE89 /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -1190,7 +1190,7 @@
 		};
 		5ADA479E1B30E3DE6F056DFE /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = B65B4ACFD113C24D1199970A /* Config.xcconfig */;
+			baseConfigurationReference = 80C45431F4A55FD7988BCE89 /* Config.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;

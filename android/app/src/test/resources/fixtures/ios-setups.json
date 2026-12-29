@@ -1,0 +1,118 @@
+{
+  "setups": [
+    {
+      "createdAt": 787000000.5,
+      "id": "11111111-1111-1111-1111-111111111111",
+      "kind": "countdown",
+      "name": "Goa trip",
+      "payload": "eyJhbGlnbiI6ImNlbnRlciIsImRhdGUiOjc4ODkxODQwMCwiZW1vamkiOiJcdTI3MDhcdWZlMGYiLCJsYWJlbCI6InRpbGwgYmVhY2giLCJsYXlvdXQiOiJyaW5nIiwicmVwZWF0WWVhcmx5Ijp0cnVlLCJzaG93RGF0ZSI6dHJ1ZSwic2hvd0hlYWQiOmZhbHNlLCJzaG93UHJvZ3Jlc3MiOmZhbHNlLCJzdGFydERhdGUiOjc4ODAwMDAwMCwidGl0bGUiOiJHb2EgdHJpcCIsInVuaXQiOiJ3ZWVrcyJ9",
+      "style": {
+        "accentHex": "#F5B700",
+        "background": "solid",
+        "finish": "sketch",
+        "padding": 16,
+        "theme": "honey",
+        "typeface": "hand"
+      },
+      "updatedAt": 787100000.25
+    },
+    {
+      "createdAt": 787000000,
+      "id": "22222222-2222-2222-2222-222222222222",
+      "kind": "quote",
+      "name": "Morning notes",
+      "payload": "eyJldmVyeSI6ImhhbGZEYXkiLCJxdW90ZXMiOlt7ImF1dGhvciI6Ik1lIiwiaWQiOiJBQUFBQUFBQS0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDEiLCJ0ZXh0IjoiU3RheSBjdXJpb3VzLiJ9LHsiYXV0aG9yIjoiIiwiaWQiOiJBQUFBQUFBQS0wMDAwLTAwMDAtMDAwMC0wMDAwMDAwMDAwMDIiLCJ0ZXh0IjoiICAifV0sInJvdGF0aW9uIjp7ImRhaWx5TWludXRlIjo0MjAsIm1pbnV0ZXMiOjMwLCJtb2RlIjoiZGFpbHkiLCJvcmRlciI6InNodWZmbGVkIiwicmFuZG9tTWF4Ijo5MCwicmFuZG9tTWluIjoxMH0sInNvdXJjZSI6InJhbmRvbSJ9",
+      "style": {
+        "accentHex": "#F5B700",
+        "background": "solid",
+        "finish": "clean",
+        "padding": 20,
+        "theme": "sage",
+        "typeface": "serif"
+      },
+      "updatedAt": 787000000
+    },
+    {
+      "createdAt": 787000000,
+      "id": "33333333-3333-3333-3333-333333333333",
+      "kind": "photos",
+      "name": "In bloom",
+      "payload": "eyJmaWxsIjpmYWxzZSwicGhvdG9zIjpbImEuanBnIiwiYi5qcGciXSwicm90YXRpb24iOnsiZGFpbHlNaW51dGUiOjQ4MCwibWludXRlcyI6NjAsIm1vZGUiOiJtYW51YWwiLCJvcmRlciI6InJhbmRvbSIsInJhbmRvbU1heCI6MTIwLCJyYW5kb21NaW4iOjE1fSwic2hvd05hbWUiOnRydWV9",
+      "style": {
+        "accentHex": "#F5B700",
+        "background": "photo",
+        "finish": "sketch",
+        "padding": 16,
+        "photo": "bg-1.jpg",
+        "theme": "paper",
+        "typeface": "hand"
+      },
+      "updatedAt": 787000000
+    },
+    {
+      "createdAt": 787000000,
+      "id": "44444444-4444-4444-4444-444444444444",
+      "kind": "calendar",
+      "name": "Month",
+      "payload": "eyJjYWxlbmRhcklEcyI6WyJpb3MtY2FsLTEiXSwiZ3JpZCI6eyJiYWNrZ3JvdW5kT3BhY2l0eSI6MSwiYm9yZGVyIjp0cnVlLCJib3JkZXJXZWlnaHQiOiJyZWd1bGFyIiwiY2hpcE9wYWNpdHkiOjAuMjQsImV2ZW50cyI6ImRvdHMiLCJob3Jpem9udGFsT3BhY2l0eSI6MC4zNSwibGluZXMiOiJ3ZWVrcyIsIm9wYWNpdHkiOjAuMjUsInNwYWNpbmciOiJyb29teSIsInZlcnRpY2FsT3BhY2l0eSI6MC4yNSwid2VpZ2h0IjoiYm9sZCJ9LCJzaG93QWxsRGF5IjpmYWxzZSwic2hvd0xvY2FsIjp0cnVlfQ==",
+      "style": {
+        "accentHex": "#F5B700",
+        "background": "solid",
+        "finish": "sketch",
+        "padding": 16,
+        "theme": "ink",
+        "typeface": "hand"
+      },
+      "updatedAt": 787000000
+    },
+    {
+      "createdAt": 787000000,
+      "id": "55555555-5555-5555-5555-555555555555",
+      "kind": "clock",
+      "name": "Clock",
+      "payload": "eyJjaXRpZXMiOlt7Im5hbWUiOiJMb25kb24iLCJ6b25lIjoiRXVyb3BlL0xvbmRvbiJ9LHsibmFtZSI6IlRva3lvIiwiem9uZSI6IkFzaWEvVG9reW8ifSx7Im5hbWUiOiJOZXcgWW9yayIsInpvbmUiOiJBbWVyaWNhL05ld19Zb3JrIn0seyJuYW1lIjoiUGFyaXMiLCJ6b25lIjoiRXVyb3BlL1BhcmlzIn0seyJuYW1lIjoiU3lkbmV5Iiwiem9uZSI6IkF1c3RyYWxpYS9TeWRuZXkifV0sImZhY2UiOiJhbmFsb2ciLCJncmVldGluZ05hbWUiOiJOYW1hbiIsImhvbWUiOnsibmFtZSI6IkJlbmdhbHVydSIsInpvbmUiOiJBc2lhL0tvbGthdGEifSwiaG91cnMiOiJoMjQiLCJudW1lcmFscyI6ImFsbCIsInNob3dEYXRlIjpmYWxzZSwic2hvd0V2ZW50Ijp0cnVlLCJzaG93R3JlZXRpbmciOnRydWUsInNob3dQcm9ncmVzcyI6dHJ1ZSwic2hvd1dlYXRoZXIiOnRydWUsInN0YWNrZWQiOnRydWUsInVuaXRzIjoiY2Vsc2l1cyIsIndlYXRoZXIiOnsiaGVyZSI6ZmFsc2UsInBsYWNlIjp7ImRldGFpbCI6Ik1haGFyYXNodHJhLCBJbmRpYSIsImxhdGl0dWRlIjoxOC41MiwibG9uZ2l0dWRlIjo3My44NiwibmFtZSI6IlB1bmUifX19",
+      "style": {
+        "accentHex": "#F5B700",
+        "background": "solid",
+        "finish": "sketch",
+        "padding": 16,
+        "theme": "navy",
+        "typeface": "hand"
+      },
+      "updatedAt": 787000000
+    },
+    {
+      "createdAt": 787000000,
+      "id": "66666666-6666-6666-6666-666666666666",
+      "kind": "weather",
+      "name": "Your city",
+      "payload": "eyJzaG93QmVlIjpmYWxzZSwic2hvd0ZlZWxzIjp0cnVlLCJzaG93UmFpbiI6dHJ1ZSwic2hvd1JhbmdlIjpmYWxzZSwic3BvdCI6eyJoZXJlIjp0cnVlfSwic3RyaXAiOiJkYXlzIiwidW5pdHMiOiJmYWhyZW5oZWl0In0=",
+      "style": {
+        "accentHex": "#F5B700",
+        "background": "gradient",
+        "finish": "sketch",
+        "padding": 16,
+        "theme": "sky",
+        "typeface": "hand"
+      },
+      "updatedAt": 787000000
+    },
+    {
+      "createdAt": 787000000,
+      "id": "77777777-7777-7777-7777-777777777777",
+      "kind": "steps",
+      "name": "StepsHome",
+      "payload": "eyJnb2FsIjoxMjAwMCwidHJhbnNwYXJlbnQiOnRydWV9",
+      "style": {
+        "accentHex": "#F5B700",
+        "background": "solid",
+        "finish": "sketch",
+        "padding": 16,
+        "theme": "mint",
+        "typeface": "hand"
+      },
+      "updatedAt": 787000000
+    }
+  ],
+  "version": 1
+}

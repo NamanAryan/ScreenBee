@@ -1,0 +1,59 @@
+{
+  "setups": [
+    {
+      "id": "88888888-8888-8888-8888-888888888888",
+      "kind": "countdown",
+      "name": "Old countdown",
+      "style": {
+        "theme": "accent",
+        "accentHex": "#FF0000"
+      },
+      "payload": "eyJkYXRlIjo3ODg5MTg0MDAsImxheW91dCI6ImNlbnRlcmVkIiwidGl0bGUiOiJFeGFtIn0=",
+      "futureField": {
+        "x": 1
+      }
+    },
+    {
+      "id": "99999999-9999-9999-9999-999999999999",
+      "kind": "quote",
+      "name": "Old quote",
+      "style": {
+        "theme": "dark",
+        "padding": 99
+      },
+      "payload": "eyJxdW90ZXMiOlt7InRleHQiOiJIaSJ9XSwicm90YXRpb24iOnsic2h1ZmZsZWQiOnRydWV9fQ=="
+    },
+    {
+      "id": "AAAAAAAA-AAAA-AAAA-AAAA-AAAAAAAAAAAA",
+      "kind": "timer",
+      "name": "From a newer app",
+      "style": {
+        "theme": "glitter",
+        "finish": "neon",
+        "typeface": "comic",
+        "background": "video"
+      },
+      "payload": "eyJhbnl0aGluZyI6MX0="
+    },
+    {
+      "kind": "steps",
+      "name": "No id"
+    },
+    {
+      "id": "BBBBBBBB-BBBB-BBBB-BBBB-BBBBBBBBBBBB",
+      "name": "No kind"
+    },
+    {
+      "id": "CCCCCCCC-CCCC-CCCC-CCCC-CCCCCCCCCCCC",
+      "kind": "steps",
+      "name": "Bad payload",
+      "payload": "!!!not base64 json!!!"
+    },
+    {
+      "id": "DDDDDDDD-DDDD-DDDD-DDDD-DDDDDDDDDDDD",
+      "kind": "countdown",
+      "name": "Old number layout",
+      "payload": "eyJsYXlvdXQiOiJudW1iZXIifQ=="
+    }
+  ]
+}
