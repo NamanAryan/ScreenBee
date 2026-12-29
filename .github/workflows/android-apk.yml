@@ -1,5 +1,6 @@
 # Builds the Android app on every push to main and puts it behind one fixed link:
 # https://github.com/NamanAryan/ScreenBee/releases/latest/download/ScreenBee.apk
+# It also attaches ScreenBee-play.aab, the bundle to upload to Google Play.
 name: Android APK
 
 on:
@@ -36,13 +37,14 @@ jobs:
           SB_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$SB_STORE_FILE"
-          ./gradlew --no-daemon assembleRelease
-          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/ScreenBee.apk"
+          ./gradlew --no-daemon assembleDirectRelease bundlePlayRelease
+          cp app/build/outputs/apk/direct/release/app-direct-release.apk "$RUNNER_TEMP/ScreenBee.apk"
+          cp app/build/outputs/bundle/playRelease/app-play-release.aab "$RUNNER_TEMP/ScreenBee-play.aab"
 
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view apk >/dev/null 2>&1 || gh release create apk --title "ScreenBee for Android" --notes "Latest Android build. Updated on every push." --latest
-          gh release upload apk "$RUNNER_TEMP/ScreenBee.apk" --clobber
+          gh release upload apk "$RUNNER_TEMP/ScreenBee.apk" "$RUNNER_TEMP/ScreenBee-play.aab" --clobber
           gh release edit apk --notes "Latest Android build, from ${GITHUB_SHA::7}. Updated on every push." --latest

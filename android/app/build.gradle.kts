@@ -15,7 +15,14 @@ android {
         targetSdk = 36
         // GitHub builds number each APK by its run, so a new one always installs over the old one.
         versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
-        versionName = "0.1"
+        versionName = "1.0"
+    }
+
+    // direct: the APK on GitHub. play: the bundle for Google Play (no exact alarms).
+    flavorDimensions += "store"
+    productFlavors {
+        create("direct") { dimension = "store" }
+        create("play") { dimension = "store" }
     }
 
     // Release signing: from ~/.android/screenbee-release.properties on your Mac, or SB_* environment

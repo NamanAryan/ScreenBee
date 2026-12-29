@@ -137,7 +137,7 @@ Your setups stay either way.
 
 ## Privacy
 
-Everything stays on your device. Only two things go online: **random quotes** (nothing about you is sent) and **weather** (the place you pick, or roughly where you are).
+Everything stays on your device. Only two things go online: **random quotes** (nothing about you is sent) and **weather** (the place you pick, or roughly where you are). Full details: [privacy policy](PRIVACY.md).
 
 ## Credits
 
@@ -149,7 +149,7 @@ Weather by [Open-Meteo.com](https://open-meteo.com) (CC BY 4.0) · Quotes from [
 - The Xcode project comes from `apple/project.yml` via [XcodeGen](https://github.com/yonaskolb/XcodeGen): run `xcodegen generate` in `apple/` after changing it.
 - `BUNDLE_PREFIX` in `apple/Config.xcconfig` sets every bundle ID and the App Group. On the Mac the App Group is `TEAMID.<BUNDLE_PREFIX>.screenbee`.
 - iPhone tests: `cd apple && xcodebuild test -project ScreenBee.xcodeproj -scheme ScreenBee -destination 'platform=iOS Simulator,name=iPhone 17e'`
-- Android tests: `cd android && ./gradlew testDebugUnitTest`
+- Android tests: `cd android && ./gradlew testDirectDebugUnitTest`
 
 ```
 apple/ScreenBee/          App: Gallery, My Widgets, Settings, editor, calendar
