@@ -30,6 +30,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
 import com.namanaryan.screenbee.MainActivity
+import com.namanaryan.screenbee.shop.Entitlements
+import com.namanaryan.screenbee.shop.Gate
 import com.namanaryan.screenbee.core.Library
 import com.namanaryan.screenbee.core.Setup
 import com.namanaryan.screenbee.core.WidgetLinks
@@ -55,6 +57,7 @@ class SetupPickerActivity : ComponentActivity() {
         val kind = provider?.let { ScreenBeeWidget.kindOf(it) }
         if (widgetId == AppWidgetManager.INVALID_APPWIDGET_ID || kind == null) { finish(); return }
         val library = Library(applicationContext)
+        Entitlements.load(applicationContext)
         val info = Plugins.info(kind)!!
 
         fun pick(s: Setup) {
@@ -89,6 +92,16 @@ class SetupPickerActivity : ComponentActivity() {
                     }
                     Spacer(Modifier.height(12.dp))
                     SketchButton(if (mine.isEmpty()) "Make one" else "Make a new one", primary = mine.isEmpty(), modifier = Modifier.fillMaxWidth()) {
+                        // Past the free limit, or a Pro widget type: the app shows the Pro sheet instead.
+                        val why = when {
+                            Gate.kindLocked(kind, Entitlements.unlimited) -> "steps"
+                            !Gate.canAddSetup(library.setups.size, Entitlements.unlimited) -> "limit"
+                            else -> null
+                        }
+                        if (why != null) {
+                            startActivity(MainActivity.open(applicationContext, null, null).putExtra(MainActivity.EXTRA_PRO, why))
+                            return@SketchButton
+                        }
                         val s = Plugins.sample(applicationContext, kind).let { it.copy(name = if (mine.isEmpty()) it.name else "${info.title} ${mine.size + 1}") }
                         library.save(s)
                         pick(s)

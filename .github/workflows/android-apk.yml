@@ -35,6 +35,9 @@ jobs:
           SB_STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           SB_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           SB_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          # AdMob ids for the Play bundle; without these secrets it uses Google's test ids (test ads only).
+          SB_ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+          SB_ADMOB_REWARDED_ID: ${{ secrets.ADMOB_REWARDED_ID }}
         run: |
           echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$SB_STORE_FILE"
           ./gradlew --no-daemon assembleDirectRelease bundlePlayRelease

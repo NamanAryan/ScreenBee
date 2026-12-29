@@ -65,6 +65,8 @@ import com.namanaryan.screenbee.core.Library
 import com.namanaryan.screenbee.core.Setup
 import com.namanaryan.screenbee.plugins.Family
 import com.namanaryan.screenbee.plugins.Plugins
+import com.namanaryan.screenbee.shop.Entitlements
+import com.namanaryan.screenbee.shop.Gate
 import com.namanaryan.screenbee.widget.ScreenBeeWidget
 import org.json.JSONObject
 
@@ -92,7 +94,7 @@ fun App(library: Library, state: AppState) {
             Column(Modifier.fillMaxSize().statusBarsPadding()) {
                 Box(Modifier.weight(1f)) {
                     when (state.tab) {
-                        Tab.GALLERY -> GalleryScreen { kind -> state.editing = Plugins.newSetup(kind) to true }
+                        Tab.GALLERY -> GalleryScreen { kind -> if (canStartNew(library, kind)) state.editing = Plugins.newSetup(kind) to true }
                         Tab.WIDGETS -> MyWidgetsScreen(library, onOpen = { state.editing = it to false }, onGallery = { state.tab = Tab.GALLERY })
                         Tab.SETTINGS -> SettingsScreen(library)
                     }
@@ -100,7 +102,15 @@ fun App(library: Library, state: AppState) {
                 TabBar(state.tab) { state.tab = it }
             }
         }
+        ShopOverlays()
     }
+}
+
+/** Whether a new setup of this kind can be made; if not, opens the Pro sheet. */
+fun canStartNew(library: Library, kind: String): Boolean = when {
+    Gate.kindLocked(kind, Entitlements.unlimited) -> { askForPro("steps"); false }
+    !Gate.canAddSetup(library.setups.size, Entitlements.unlimited) -> { askForPro("limit"); false }
+    else -> true
 }
 
 @Composable
@@ -145,7 +155,10 @@ fun GalleryScreen(onPick: (String) -> Unit) {
         }
         items(samples) { (info, sample) ->
             Column(Modifier.clickable { onPick(info.kind) }) {
-                WidgetPicture(sample, Family.SMALL, 160.dp)
+                Box {
+                    WidgetPicture(sample, Family.SMALL, 160.dp)
+                    if (Gate.kindLocked(info.kind, Entitlements.unlimited)) LockBadge()
+                }
                 Spacer(Modifier.height(10.dp))
                 HandText(info.title, 19)
                 Body(info.blurb, size = 13)
@@ -189,7 +202,7 @@ fun MyWidgetsScreen(library: Library, onOpen: (Setup) -> Unit, onGallery: () -> 
                     IconButton({ menu = true }) { Icon(Icons.Filled.MoreVert, "More", tint = cs.ink2) }
                     DropdownMenu(menu, { menu = false }) {
                         if (info != null) DropdownMenuItem({ Text("Add to home screen") }, { menu = false; pin(ctx, s) })
-                        DropdownMenuItem({ Text("Duplicate") }, { menu = false; library.duplicate(s) })
+                        DropdownMenuItem({ Text("Duplicate") }, { menu = false; if (canStartNew(library, s.kind)) library.duplicate(s) })
                         DropdownMenuItem({ Text("Delete", color = androidx.compose.ui.graphics.Color(0xFFC0392B)) }, { menu = false; confirm = s })
                     }
                 }
@@ -247,6 +260,7 @@ fun SettingsScreen(library: Library) {
             Body("1. Touch and hold an empty spot on your home screen.\n2. Tap Widgets and find ScreenBee.\n3. Drag one out and pick which setup it shows.\n\nTo switch later, touch and hold the widget and tap its settings.",
                 color = colors.ink, size = 15, modifier = Modifier.padding(vertical = 10.dp))
         }
+        ShopSettings()
         SectionTitle("Backup")
         FormCard {
             ValueRow("Save a backup", "Save…") { export.launch("ScreenBee backup.json") }

@@ -65,6 +65,8 @@ The same widgets, looks and setups, on your Android Home Screen. Lock Screen wid
 
 To update, download and install it again. Your setups stay.
 
+This APK is free with everything unlocked and no ads. The Google Play version is the same app with ScreenBee Pro (₹499, once), optional tips, and an optional ad to try Pro styles for a day.
+
 - No 7-day limit: once installed, it keeps working.
 - **Steps** reads from **Health Connect** (built into Android 14+; on older phones install it from the Play Store).
 - Lock Screen widgets are iPhone only.

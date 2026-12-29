@@ -65,6 +65,9 @@ import com.namanaryan.screenbee.core.Library
 import com.namanaryan.screenbee.core.Palette
 import com.namanaryan.screenbee.core.PhotoStore
 import com.namanaryan.screenbee.core.Setup
+import com.namanaryan.screenbee.core.SetupStyle
+import com.namanaryan.screenbee.shop.Entitlements
+import com.namanaryan.screenbee.shop.Gate
 import com.namanaryan.screenbee.core.StepsStore
 import com.namanaryan.screenbee.core.Theme
 import com.namanaryan.screenbee.core.WeatherStore
@@ -116,7 +119,11 @@ fun EditorScreen(library: Library, initial: Setup, isNew: Boolean, backTitle: St
             Spacer(Modifier.weight(1f))
             HandText(info?.title ?: setup.kind, 22)
             Spacer(Modifier.weight(1f))
-            SketchButton("Save") { library.save(setup); onDone(true) }
+            SketchButton("Save") {
+                // A new setup past the free limit asks for Pro (the gallery already checks; this covers other ways in).
+                if (isNew && !Gate.canAddSetup(library.setups.size, Entitlements.unlimited)) askForPro("limit")
+                else { library.save(setup); onDone(true) }
+            }
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 18.dp)) {
             Column(Modifier.fillMaxWidth().padding(top = 6.dp).sketch(24.dp, cs.bed, cs.ink, cs.shadow.copy(alpha = 0.6f)).padding(14.dp),
@@ -146,7 +153,7 @@ fun EditorScreen(library: Library, initial: Setup, isNew: Boolean, backTitle: St
                         "steps" -> StepsContent(setup, update) { revision++ }
                     }
                 }
-                EditorTab.STYLE -> StyleTab(setup, info?.photoBackground != false, update)
+                EditorTab.STYLE -> StyleTab(setup, if (isNew) null else initial.style, info?.photoBackground != false, update)
                 EditorTab.LAYOUT -> LayoutTab(setup, update)
             }
             if (!isNew) {
@@ -163,23 +170,29 @@ fun EditorScreen(library: Library, initial: Setup, isNew: Boolean, backTitle: St
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun StyleTab(setup: Setup, allowPhoto: Boolean, update: (Setup) -> Unit) {
+private fun StyleTab(setup: Setup, had: SetupStyle?, allowPhoto: Boolean, update: (Setup) -> Unit) {
     val st = setup.style
+    // Pro styles (Google Play version): locked ones open the Pro sheet. What the setup already had stays allowed.
+    val styles = Entitlements.styles
     val ctx = LocalContext.current
     val pickBg = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) PhotoStore.add(ctx, uri)?.let { update(setup.copy(style = st.copy(background = Background.PHOTO, photo = it))) }
     }
     SectionTitle("Look")
     Segmented(Finish.entries, st.finish, { it.label }) { f ->
-        val face = if (st.typeface.playful == (f == Finish.SKETCH)) st.typeface else FontFace.options(f).first()
+        val face = if (st.typeface.playful == (f == Finish.SKETCH)) st.typeface
+            else FontFace.options(f).first { Gate.fontAllowed(it, had, styles) }
         update(setup.copy(style = st.copy(finish = f, typeface = face)))
     }
     SectionTitle("Mode")
     FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Theme.entries.forEach { t ->
             val l = WidgetLook.make(st.copy(theme = t, background = Background.SOLID), false)
-            Swatch(Color(if (t == Theme.AUTO) -1 else l.solid), st.theme == t, t.label,
-                split = if (t == Theme.AUTO) Color(0xFF1F1E1B) else null) { update(setup.copy(style = st.copy(theme = t))) }
+            val ok = Gate.themeAllowed(t, had, styles)
+            Swatch(Color(if (t == Theme.AUTO) -1 else l.solid), st.theme == t, if (ok) t.label else "🔒 ${t.label}",
+                split = if (t == Theme.AUTO) Color(0xFF1F1E1B) else null) {
+                if (ok) update(setup.copy(style = st.copy(theme = t))) else askForPro("style")
+            }
         }
     }
     SectionTitle("Accent")
@@ -190,8 +203,10 @@ private fun StyleTab(setup: Setup, allowPhoto: Boolean, update: (Setup) -> Unit)
     }
     SectionTitle("Background")
     val bgs = if (allowPhoto) Background.entries else listOf(Background.SOLID, Background.GRADIENT)
-    Segmented(bgs, if (st.background in bgs) st.background else Background.SOLID, { it.label }) { b ->
-        if (b == Background.PHOTO && st.photo == null) pickBg.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    Segmented(bgs, if (st.background in bgs) st.background else Background.SOLID,
+        { if (Gate.backgroundAllowed(it, had, styles)) it.label else "🔒 ${it.label}" }) { b ->
+        if (!Gate.backgroundAllowed(b, had, styles)) askForPro("style")
+        else if (b == Background.PHOTO && st.photo == null) pickBg.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         else update(setup.copy(style = st.copy(background = b)))
     }
     if (st.background == Background.PHOTO && allowPhoto) {
@@ -199,7 +214,9 @@ private fun StyleTab(setup: Setup, allowPhoto: Boolean, update: (Setup) -> Unit)
         SketchButton("Choose another photo", primary = false) { pickBg.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
     }
     SectionTitle("Font")
-    Chips(FontFace.options(st.finish), st.typeface, { it.label }) { update(setup.copy(style = st.copy(typeface = it))) }
+    Chips(FontFace.options(st.finish), st.typeface, { if (Gate.fontAllowed(it, had, styles)) it.label else "🔒 ${it.label}" }) {
+        if (Gate.fontAllowed(it, had, styles)) update(setup.copy(style = st.copy(typeface = it))) else askForPro("style")
+    }
 }
 
 // MARK: Layout

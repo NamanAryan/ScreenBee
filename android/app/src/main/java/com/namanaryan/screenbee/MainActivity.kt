@@ -14,6 +14,9 @@ import com.namanaryan.screenbee.ui.App
 import com.namanaryan.screenbee.ui.AppState
 import com.namanaryan.screenbee.ui.ScreenBeeTheme
 import com.namanaryan.screenbee.ui.Tab
+import com.namanaryan.screenbee.ui.askForPro
+import com.namanaryan.screenbee.ui.canStartNew
+import com.namanaryan.screenbee.shop.Shop
 import com.namanaryan.screenbee.widget.Refresh
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -26,6 +29,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         library = Library(applicationContext)
+        Shop.current.start(this)
         debugLaunch()
         handle(intent)
         setContent { ScreenBeeTheme { App(library, state) } }
@@ -78,14 +82,21 @@ class MainActivity : ComponentActivity() {
         val setup = id?.let { i -> library.setups.firstOrNull { it.id == i } }
         when {
             setup != null -> { state.tab = Tab.WIDGETS; state.editing = setup to false }
-            kind != null && Plugins.info(kind) != null -> { state.tab = Tab.GALLERY; state.editing = Plugins.newSetup(kind) to true }
+            kind != null && Plugins.info(kind) != null -> {
+                state.tab = Tab.GALLERY
+                if (canStartNew(library, kind)) state.editing = Plugins.newSetup(kind) to true
+            }
         }
+        intent.getStringExtra(EXTRA_PRO)?.let { askForPro(it) }
+        intent.removeExtra(EXTRA_PRO)
         intent.removeExtra(EXTRA_SETUP); intent.removeExtra(EXTRA_KIND)
     }
 
     companion object {
         const val EXTRA_SETUP = "setup"
         const val EXTRA_KIND = "kind"
+        /** Opens the Pro sheet, with its reason ("limit", "steps"). */
+        const val EXTRA_PRO = "pro"
         fun open(ctx: Context, setupId: String?, kind: String?): Intent = Intent(ctx, MainActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             .putExtra(EXTRA_SETUP, setupId).putExtra(EXTRA_KIND, kind)
