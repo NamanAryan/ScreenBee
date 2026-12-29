@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
@@ -11,15 +13,33 @@ android {
         applicationId = "com.namanaryan.screenbee"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
+        // GitHub builds number each APK by its run, so a new one always installs over the old one.
+        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
         versionName = "0.1"
     }
 
+    // Release signing: from ~/.android/screenbee-release.properties on your Mac, or SB_* environment
+    // variables on GitHub. Without either, the release build falls back to the debug key.
+    val signing = Properties().apply {
+        val f = file(System.getProperty("user.home") + "/.android/screenbee-release.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+        System.getenv("SB_STORE_FILE")?.let { setProperty("storeFile", it) }
+        System.getenv("SB_STORE_PASSWORD")?.let { setProperty("storePassword", it) }
+        System.getenv("SB_KEY_ALIAS")?.let { setProperty("keyAlias", it) }
+        System.getenv("SB_KEY_PASSWORD")?.let { setProperty("keyPassword", it) }
+    }
+    signingConfigs {
+        if (signing.getProperty("storeFile") != null) create("release") {
+            storeFile = file(signing.getProperty("storeFile"))
+            storePassword = signing.getProperty("storePassword")
+            keyAlias = signing.getProperty("keyAlias")
+            keyPassword = signing.getProperty("keyPassword")
+        }
+    }
     buildTypes {
         release {
             isMinifyEnabled = false
-            // Signed with the debug key so a release APK installs without extra setup.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
     compileOptions {

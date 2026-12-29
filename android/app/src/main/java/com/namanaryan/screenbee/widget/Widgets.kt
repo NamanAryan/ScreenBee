@@ -70,9 +70,13 @@ abstract class ScreenBeeWidget(val kind: String) : GlanceAppWidget() {
             // Read so a bump (see Refresh.redraw) recomposes a widget whose session is still running.
             @Suppress("UNUSED_VARIABLE") val rev = currentState<Preferences>()[Rev]
             val setup = WidgetLinks.resolve(context, widgetId, kind)
-            val w = size.width.value.coerceAtLeast(40f); val h = size.height.value.coerceAtLeast(40f)
-            val family = Family.of(w, h).let { f -> if (Plugins.info(kind)?.families?.contains(f) == false) Family.MEDIUM else f }
-            val scale = context.resources.displayMetrics.density.coerceAtMost(2.6f)
+            val cw = size.width.value.coerceAtLeast(40f); val ch = size.height.value.coerceAtLeast(40f)
+            val family = Family.of(cw, ch).let { f -> if (Plugins.info(kind)?.families?.contains(f) == false) Family.MEDIUM else f }
+            // Keep the iPhone shapes (square small, wide medium, tall large): fit that shape inside the cell
+            // instead of stretching the picture to whatever shape the launcher's cells have.
+            val fit = minOf(cw / family.w, ch / family.h)
+            val w = family.w * fit; val h = family.h * fit
+            val scale = context.resources.displayMetrics.density
             val rc = RenderContext(night = Palette.isDark(context), revealed = setup != null && StepsStore.isRevealed(context, "$widgetId"),
                 taps = Taps.count(context, widgetId))
             val bmp = if (setup == null) {
@@ -86,7 +90,7 @@ abstract class ScreenBeeWidget(val kind: String) : GlanceAppWidget() {
                 else -> actionStartActivity(MainActivity.open(context, setup.id, kind))
             }
             Image(ImageProvider(bmp), contentDescription = setup?.name ?: "ScreenBee",
-                modifier = GlanceModifier.fillMaxSize().clickable(tap), contentScale = ContentScale.FillBounds)
+                modifier = GlanceModifier.fillMaxSize().clickable(tap), contentScale = ContentScale.Fit)
         }
     }
 

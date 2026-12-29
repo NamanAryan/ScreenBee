@@ -52,12 +52,24 @@ The same widgets, looks and setups, on your Android Home Screen. Lock Screen wid
 
 ## Install
 
-- [iPhone and Mac](#iphone-and-mac)
-- [Android](#android)
+- [Android](#android): just download the APK.
+- [iPhone and Mac](#iphone-and-mac): build it yourself with Xcode.
 
-### Get the code
+### Android
 
-Both apps are in the same download.
+**[⬇️ Download ScreenBee.apk](https://github.com/NamanAryan/ScreenBee/releases/latest/download/ScreenBee.apk)**: this link always gives the newest version.
+
+1. Open the link on your Android phone (Android 8+) and download the APK.
+2. Open it. If asked, allow **Install unknown apps** for your browser, then tap **Install**.
+3. Long-press the Home Screen › **Widgets** › **ScreenBee**, drag one out, then pick which setup it shows.
+
+To update, download and install it again. Your setups stay.
+
+- No 7-day limit: once installed, it keeps working.
+- **Steps** reads from **Health Connect** (built into Android 14+; on older phones install it from the Play Store).
+- Lock Screen widgets are iPhone only.
+
+### Get the code (iPhone and Mac)
 
 Pick one:
 
@@ -80,7 +92,7 @@ cd ScreenBee
 </td></tr>
 </table>
 
-You now have a **ScreenBee** folder with `apple/` (iPhone and Mac) and `android/` inside.
+You now have a **ScreenBee** folder with `apple/` (iPhone and Mac) inside.
 
 ### iPhone and Mac
 
@@ -116,33 +128,9 @@ The free signing lasts 7 days. After that, plug in and press **▶︎** again. Y
 2. To keep it: **Product › Show Build Folder in Finder**, open **Products › Debug**, and drag **ScreenBee** into **Applications**.
 3. Right-click the desktop › **Edit Widgets** › **ScreenBee**.
 
-### Android
-
-You need **Android Studio** (free, on Mac, Windows or Linux) and an **Android phone with Android 8+**.
-
-1. Open **Android Studio › Open**, and pick the `android` folder inside ScreenBee. Wait for it to finish loading.
-2. On the phone, turn on **USB debugging**: Settings › About phone, tap **Build number** 7 times, then Settings › System › **Developer options › USB debugging**.
-3. Plug in the phone and tap **Allow** on it.
-4. In Android Studio's top bar, choose your phone and press **▶︎**.
-5. Long-press the Home Screen › **Widgets** › **ScreenBee**, drag one out, then pick which setup it shows.
-
-Or from Terminal, without opening Android Studio:
-
-```sh
-cd android
-./gradlew assembleDebug
-adb install -r app/build/outputs/apk/debug/app-debug.apk
-```
-
-To install on a phone that isn't plugged in, copy `app-debug.apk` to it and open it. Allow **Install unknown apps** for your Files app when asked.
-
-- No 7-day limit: once installed, it keeps working.
-- **Steps** reads from **Health Connect** (built into Android 14+; on older phones install it from the Play Store).
-- Lock Screen widgets are iPhone only.
-
 ### Update
 
-- **With Git:** in the ScreenBee folder run `git pull --autostash`, then press **▶︎** again (Xcode or Android Studio).
+- **With Git:** in the ScreenBee folder run `git pull --autostash`, then press **▶︎** in Xcode again.
 - **Without Git:** download the ZIP again, redo the steps in the new folder, then press **▶︎**.
 
 Your setups stay either way.
